@@ -1,0 +1,118 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "gs:actor",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "gs:kind": {
+     "type": "int",
+     "range": [
+      0,
+      19
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "gs:size": {
+     "type": "float",
+     "range": [
+      0.0,
+      40.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "gs:shadow": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "gs:pose": {
+     "type": "int",
+     "range": [
+      0,
+      3
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:physics": {
+    "has_gravity": false,
+    "has_collision": false
+   },
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:breathable": {
+    "breathes_water": true,
+    "breathes_lava": true
+   },
+   "minecraft:custom_hit_test": {
+    "hitboxes": [
+     {
+      "width": 0,
+      "height": 0,
+      "pivot": [
+       0,
+       0,
+       0
+      ]
+     }
+    ]
+   },
+   "minecraft:collision_box": {
+    "width": 0.1,
+    "height": 0.1
+   },
+   "minecraft:health": {
+    "value": 1,
+    "max": 1
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "all",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:type_family": {
+    "family": [
+     "gs_fx",
+     "inanimate"
+    ]
+   },
+   "minecraft:timer": {
+    "time": 240,
+    "looping": false,
+    "time_down_event": {
+     "event": "gs:gone"
+    }
+   }
+  },
+  "component_groups": {
+   "gs:gone": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "events": {
+   "gs:gone": {
+    "add": {
+     "component_groups": [
+      "gs:gone"
+     ]
+    }
+   }
+  }
+ }
+}

@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_pillar"},"tags":["crafting_table"],"pattern":["B","B"],"key":{"B":{"item":"gs:celestial_brick"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_pillar","count":2}}}

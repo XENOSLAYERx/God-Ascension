@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_brick"},"tags":["crafting_table"],"pattern":["QQ","QE"],"key":{"Q":{"item":"minecraft:quartz_block"},"E":{"item":"gs:essence_shard"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_brick","count":16}}}

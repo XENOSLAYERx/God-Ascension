@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:block": {
+  "description": {
+   "identifier": "gs:lore_tablet",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:display_name": "tile.gs:lore_tablet.name",
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "gs_lore_tablet"
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 12
+   },
+   "minecraft:light_emission": 5,
+   "gs:touch": {}
+  }
+ }
+}

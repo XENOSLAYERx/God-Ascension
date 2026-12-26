@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.gs.regalia_clock":{"animation_length":360,"bones":{"cape":{"rotation":[0,0,"-query.anim_time*18"]},"halo":{"rotation":[0,0,"query.anim_time*30"]}},"loop":true}}}

@@ -1,0 +1,21 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:structure_set": {
+  "description": {
+   "identifier": "gs:fallen_village_set"
+  },
+  "placement": {
+   "type": "minecraft:random_spread",
+   "salt": 771174,
+   "spacing": 30,
+   "separation": 10,
+   "spread_type": "linear"
+  },
+  "structures": [
+   {
+    "structure": "gs:fallen_village",
+    "weight": 1
+   }
+  ]
+ }
+}

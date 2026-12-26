@@ -1,0 +1,480 @@
+{
+ "resource_pack_name": "gs",
+ "texture_name": "atlas.items",
+ "texture_data": {
+  "gs_weapon_thunder": {
+   "textures": "textures/gs/items/weapon_thunder"
+  },
+  "gs_regalia_thunder": {
+   "textures": "textures/gs/items/regalia_thunder"
+  },
+  "gs_sigil_thunder_spear": {
+   "textures": "textures/gs/items/sigil_thunder_spear"
+  },
+  "gs_sigil_thunder_step": {
+   "textures": "textures/gs/items/sigil_thunder_step"
+  },
+  "gs_sigil_thunder_domain": {
+   "textures": "textures/gs/items/sigil_thunder_domain"
+  },
+  "gs_sigil_thunder_prison": {
+   "textures": "textures/gs/items/sigil_thunder_prison"
+  },
+  "gs_sigil_thunder_judgment": {
+   "textures": "textures/gs/items/sigil_thunder_judgment"
+  },
+  "gs_sigil_thunder_ult": {
+   "textures": "textures/gs/items/sigil_thunder_ult"
+  },
+  "gs_weapon_fire": {
+   "textures": "textures/gs/items/weapon_fire"
+  },
+  "gs_regalia_fire": {
+   "textures": "textures/gs/items/regalia_fire"
+  },
+  "gs_sigil_fire_lash": {
+   "textures": "textures/gs/items/sigil_fire_lash"
+  },
+  "gs_sigil_fire_dive": {
+   "textures": "textures/gs/items/sigil_fire_dive"
+  },
+  "gs_sigil_fire_wall": {
+   "textures": "textures/gs/items/sigil_fire_wall"
+  },
+  "gs_sigil_fire_meteor": {
+   "textures": "textures/gs/items/sigil_fire_meteor"
+  },
+  "gs_sigil_fire_detonate": {
+   "textures": "textures/gs/items/sigil_fire_detonate"
+  },
+  "gs_sigil_fire_ult": {
+   "textures": "textures/gs/items/sigil_fire_ult"
+  },
+  "gs_weapon_water": {
+   "textures": "textures/gs/items/weapon_water"
+  },
+  "gs_regalia_water": {
+   "textures": "textures/gs/items/regalia_water"
+  },
+  "gs_sigil_water_sphere": {
+   "textures": "textures/gs/items/sigil_water_sphere"
+  },
+  "gs_sigil_water_riptide": {
+   "textures": "textures/gs/items/sigil_water_riptide"
+  },
+  "gs_sigil_water_wall": {
+   "textures": "textures/gs/items/sigil_water_wall"
+  },
+  "gs_sigil_water_drown": {
+   "textures": "textures/gs/items/sigil_water_drown"
+  },
+  "gs_sigil_water_rain": {
+   "textures": "textures/gs/items/sigil_water_rain"
+  },
+  "gs_sigil_water_ult": {
+   "textures": "textures/gs/items/sigil_water_ult"
+  },
+  "gs_weapon_nature": {
+   "textures": "textures/gs/items/weapon_nature"
+  },
+  "gs_regalia_nature": {
+   "textures": "textures/gs/items/regalia_nature"
+  },
+  "gs_sigil_nature_thorns": {
+   "textures": "textures/gs/items/sigil_nature_thorns"
+  },
+  "gs_sigil_nature_snare": {
+   "textures": "textures/gs/items/sigil_nature_snare"
+  },
+  "gs_sigil_nature_bloom": {
+   "textures": "textures/gs/items/sigil_nature_bloom"
+  },
+  "gs_sigil_nature_spores": {
+   "textures": "textures/gs/items/sigil_nature_spores"
+  },
+  "gs_sigil_nature_wild": {
+   "textures": "textures/gs/items/sigil_nature_wild"
+  },
+  "gs_sigil_nature_ult": {
+   "textures": "textures/gs/items/sigil_nature_ult"
+  },
+  "gs_weapon_light": {
+   "textures": "textures/gs/items/weapon_light"
+  },
+  "gs_regalia_light": {
+   "textures": "textures/gs/items/regalia_light"
+  },
+  "gs_sigil_light_lance": {
+   "textures": "textures/gs/items/sigil_light_lance"
+  },
+  "gs_sigil_light_prism": {
+   "textures": "textures/gs/items/sigil_light_prism"
+  },
+  "gs_sigil_light_ward": {
+   "textures": "textures/gs/items/sigil_light_ward"
+  },
+  "gs_sigil_light_sigil": {
+   "textures": "textures/gs/items/sigil_light_sigil"
+  },
+  "gs_sigil_light_flare": {
+   "textures": "textures/gs/items/sigil_light_flare"
+  },
+  "gs_sigil_light_ult": {
+   "textures": "textures/gs/items/sigil_light_ult"
+  },
+  "gs_weapon_darkness": {
+   "textures": "textures/gs/items/weapon_darkness"
+  },
+  "gs_regalia_darkness": {
+   "textures": "textures/gs/items/regalia_darkness"
+  },
+  "gs_sigil_darkness_tendrils": {
+   "textures": "textures/gs/items/sigil_darkness_tendrils"
+  },
+  "gs_sigil_darkness_swap": {
+   "textures": "textures/gs/items/sigil_darkness_swap"
+  },
+  "gs_sigil_darkness_field": {
+   "textures": "textures/gs/items/sigil_darkness_field"
+  },
+  "gs_sigil_darkness_embrace": {
+   "textures": "textures/gs/items/sigil_darkness_embrace"
+  },
+  "gs_sigil_darkness_mark": {
+   "textures": "textures/gs/items/sigil_darkness_mark"
+  },
+  "gs_sigil_darkness_ult": {
+   "textures": "textures/gs/items/sigil_darkness_ult"
+  },
+  "gs_weapon_war": {
+   "textures": "textures/gs/items/weapon_war"
+  },
+  "gs_regalia_war": {
+   "textures": "textures/gs/items/regalia_war"
+  },
+  "gs_sigil_war_cleave": {
+   "textures": "textures/gs/items/sigil_war_cleave"
+  },
+  "gs_sigil_war_charge": {
+   "textures": "textures/gs/items/sigil_war_charge"
+  },
+  "gs_sigil_war_banner": {
+   "textures": "textures/gs/items/sigil_war_banner"
+  },
+  "gs_sigil_war_rain": {
+   "textures": "textures/gs/items/sigil_war_rain"
+  },
+  "gs_sigil_war_challenge": {
+   "textures": "textures/gs/items/sigil_war_challenge"
+  },
+  "gs_sigil_war_ult": {
+   "textures": "textures/gs/items/sigil_war_ult"
+  },
+  "gs_weapon_earth": {
+   "textures": "textures/gs/items/weapon_earth"
+  },
+  "gs_regalia_earth": {
+   "textures": "textures/gs/items/regalia_earth"
+  },
+  "gs_sigil_earth_fault": {
+   "textures": "textures/gs/items/sigil_earth_fault"
+  },
+  "gs_sigil_earth_pillar": {
+   "textures": "textures/gs/items/sigil_earth_pillar"
+  },
+  "gs_sigil_earth_crystal": {
+   "textures": "textures/gs/items/sigil_earth_crystal"
+  },
+  "gs_sigil_earth_boulder": {
+   "textures": "textures/gs/items/sigil_earth_boulder"
+  },
+  "gs_sigil_earth_bastion": {
+   "textures": "textures/gs/items/sigil_earth_bastion"
+  },
+  "gs_sigil_earth_ult": {
+   "textures": "textures/gs/items/sigil_earth_ult"
+  },
+  "gs_weapon_death": {
+   "textures": "textures/gs/items/weapon_death"
+  },
+  "gs_regalia_death": {
+   "textures": "textures/gs/items/regalia_death"
+  },
+  "gs_sigil_death_reap": {
+   "textures": "textures/gs/items/sigil_death_reap"
+  },
+  "gs_sigil_death_grasp": {
+   "textures": "textures/gs/items/sigil_death_grasp"
+  },
+  "gs_sigil_death_wisps": {
+   "textures": "textures/gs/items/sigil_death_wisps"
+  },
+  "gs_sigil_death_door": {
+   "textures": "textures/gs/items/sigil_death_door"
+  },
+  "gs_sigil_death_sentence": {
+   "textures": "textures/gs/items/sigil_death_sentence"
+  },
+  "gs_sigil_death_ult": {
+   "textures": "textures/gs/items/sigil_death_ult"
+  },
+  "gs_weapon_soul": {
+   "textures": "textures/gs/items/weapon_soul"
+  },
+  "gs_regalia_soul": {
+   "textures": "textures/gs/items/regalia_soul"
+  },
+  "gs_sigil_soul_double": {
+   "textures": "textures/gs/items/sigil_soul_double"
+  },
+  "gs_sigil_soul_tether": {
+   "textures": "textures/gs/items/sigil_soul_tether"
+  },
+  "gs_sigil_soul_flames": {
+   "textures": "textures/gs/items/sigil_soul_flames"
+  },
+  "gs_sigil_soul_astral": {
+   "textures": "textures/gs/items/sigil_soul_astral"
+  },
+  "gs_sigil_soul_exchange": {
+   "textures": "textures/gs/items/sigil_soul_exchange"
+  },
+  "gs_sigil_soul_ult": {
+   "textures": "textures/gs/items/sigil_soul_ult"
+  },
+  "gs_weapon_space": {
+   "textures": "textures/gs/items/weapon_space"
+  },
+  "gs_regalia_space": {
+   "textures": "textures/gs/items/regalia_space"
+  },
+  "gs_sigil_space_fold": {
+   "textures": "textures/gs/items/sigil_space_fold"
+  },
+  "gs_sigil_space_portal": {
+   "textures": "textures/gs/items/sigil_space_portal"
+  },
+  "gs_sigil_space_lens": {
+   "textures": "textures/gs/items/sigil_space_lens"
+  },
+  "gs_sigil_space_rend": {
+   "textures": "textures/gs/items/sigil_space_rend"
+  },
+  "gs_sigil_space_banish": {
+   "textures": "textures/gs/items/sigil_space_banish"
+  },
+  "gs_sigil_space_ult": {
+   "textures": "textures/gs/items/sigil_space_ult"
+  },
+  "gs_weapon_creation": {
+   "textures": "textures/gs/items/weapon_creation"
+  },
+  "gs_regalia_creation": {
+   "textures": "textures/gs/items/regalia_creation"
+  },
+  "gs_sigil_creation_constellation": {
+   "textures": "textures/gs/items/sigil_creation_constellation"
+  },
+  "gs_sigil_creation_bridge": {
+   "textures": "textures/gs/items/sigil_creation_bridge"
+  },
+  "gs_sigil_creation_threads": {
+   "textures": "textures/gs/items/sigil_creation_threads"
+  },
+  "gs_sigil_creation_golem": {
+   "textures": "textures/gs/items/sigil_creation_golem"
+  },
+  "gs_sigil_creation_aegis": {
+   "textures": "textures/gs/items/sigil_creation_aegis"
+  },
+  "gs_sigil_creation_ult": {
+   "textures": "textures/gs/items/sigil_creation_ult"
+  },
+  "gs_weapon_destruction": {
+   "textures": "textures/gs/items/weapon_destruction"
+  },
+  "gs_regalia_destruction": {
+   "textures": "textures/gs/items/regalia_destruction"
+  },
+  "gs_sigil_destruction_fist": {
+   "textures": "textures/gs/items/sigil_destruction_fist"
+  },
+  "gs_sigil_destruction_beam": {
+   "textures": "textures/gs/items/sigil_destruction_beam"
+  },
+  "gs_sigil_destruction_wave": {
+   "textures": "textures/gs/items/sigil_destruction_wave"
+  },
+  "gs_sigil_destruction_core": {
+   "textures": "textures/gs/items/sigil_destruction_core"
+  },
+  "gs_sigil_destruction_pact": {
+   "textures": "textures/gs/items/sigil_destruction_pact"
+  },
+  "gs_sigil_destruction_ult": {
+   "textures": "textures/gs/items/sigil_destruction_ult"
+  },
+  "gs_weapon_fate": {
+   "textures": "textures/gs/items/weapon_fate"
+  },
+  "gs_regalia_fate": {
+   "textures": "textures/gs/items/regalia_fate"
+  },
+  "gs_sigil_fate_needle": {
+   "textures": "textures/gs/items/sigil_fate_needle"
+  },
+  "gs_sigil_fate_reweave": {
+   "textures": "textures/gs/items/sigil_fate_reweave"
+  },
+  "gs_sigil_fate_omen": {
+   "textures": "textures/gs/items/sigil_fate_omen"
+  },
+  "gs_sigil_fate_sever": {
+   "textures": "textures/gs/items/sigil_fate_sever"
+  },
+  "gs_sigil_fate_shift": {
+   "textures": "textures/gs/items/sigil_fate_shift"
+  },
+  "gs_sigil_fate_ult": {
+   "textures": "textures/gs/items/sigil_fate_ult"
+  },
+  "gs_weapon_time": {
+   "textures": "textures/gs/items/weapon_time"
+  },
+  "gs_regalia_time": {
+   "textures": "textures/gs/items/regalia_time"
+  },
+  "gs_sigil_time_tempo": {
+   "textures": "textures/gs/items/sigil_time_tempo"
+  },
+  "gs_sigil_time_rewind": {
+   "textures": "textures/gs/items/sigil_time_rewind"
+  },
+  "gs_sigil_time_stasis": {
+   "textures": "textures/gs/items/sigil_time_stasis"
+  },
+  "gs_sigil_time_haste": {
+   "textures": "textures/gs/items/sigil_time_haste"
+  },
+  "gs_sigil_time_ageing": {
+   "textures": "textures/gs/items/sigil_time_ageing"
+  },
+  "gs_sigil_time_ult": {
+   "textures": "textures/gs/items/sigil_time_ult"
+  },
+  "gs_weapon_void": {
+   "textures": "textures/gs/items/weapon_void"
+  },
+  "gs_regalia_void": {
+   "textures": "textures/gs/items/regalia_void"
+  },
+  "gs_sigil_void_bolt": {
+   "textures": "textures/gs/items/sigil_void_bolt"
+  },
+  "gs_sigil_void_vstep": {
+   "textures": "textures/gs/items/sigil_void_vstep"
+  },
+  "gs_sigil_void_horizon": {
+   "textures": "textures/gs/items/sigil_void_horizon"
+  },
+  "gs_sigil_void_devour": {
+   "textures": "textures/gs/items/sigil_void_devour"
+  },
+  "gs_sigil_void_unmake": {
+   "textures": "textures/gs/items/sigil_void_unmake"
+  },
+  "gs_sigil_void_ult": {
+   "textures": "textures/gs/items/sigil_void_ult"
+  },
+  "gs_essence_shard": {
+   "textures": "textures/gs/items/essence_shard"
+  },
+  "gs_celestial_ingot": {
+   "textures": "textures/gs/items/celestial_ingot"
+  },
+  "gs_silence_fragment": {
+   "textures": "textures/gs/items/silence_fragment"
+  },
+  "gs_god_core": {
+   "textures": "textures/gs/items/god_core"
+  },
+  "gs_starsilk": {
+   "textures": "textures/gs/items/starsilk"
+  },
+  "gs_system_interface": {
+   "textures": "textures/gs/items/system_interface"
+  },
+  "gs_divine_focus": {
+   "textures": "textures/gs/items/divine_focus"
+  },
+  "gs_dormant_artifact": {
+   "textures": "textures/gs/items/dormant_artifact"
+  },
+  "gs_ring_storms": {
+   "textures": "textures/gs/items/ring_storms"
+  },
+  "gs_ring_embers": {
+   "textures": "textures/gs/items/ring_embers"
+  },
+  "gs_ring_roots": {
+   "textures": "textures/gs/items/ring_roots"
+  },
+  "gs_ring_hours": {
+   "textures": "textures/gs/items/ring_hours"
+  },
+  "gs_lantern_mourne": {
+   "textures": "textures/gs/items/lantern_mourne"
+  },
+  "gs_orivane_letter": {
+   "textures": "textures/gs/items/orivane_letter"
+  },
+  "gs_silent_bell": {
+   "textures": "textures/gs/items/silent_bell"
+  },
+  "gs_realm_key": {
+   "textures": "textures/gs/items/realm_key"
+  },
+  "gs_divine_nectar": {
+   "textures": "textures/gs/items/divine_nectar"
+  },
+  "gs_celestial_blade": {
+   "textures": "textures/gs/items/celestial_blade"
+  },
+  "gs_silence_edge": {
+   "textures": "textures/gs/items/silence_edge"
+  },
+  "gs_novice_staff": {
+   "textures": "textures/gs/items/novice_staff"
+  },
+  "gs_celestial_staff": {
+   "textures": "textures/gs/items/celestial_staff"
+  },
+  "gs_celestial_helmet": {
+   "textures": "textures/gs/items/celestial_helmet"
+  },
+  "gs_celestial_chestplate": {
+   "textures": "textures/gs/items/celestial_chestplate"
+  },
+  "gs_celestial_leggings": {
+   "textures": "textures/gs/items/celestial_leggings"
+  },
+  "gs_celestial_boots": {
+   "textures": "textures/gs/items/celestial_boots"
+  },
+  "gs_silence_helmet": {
+   "textures": "textures/gs/items/silence_helmet"
+  },
+  "gs_silence_chestplate": {
+   "textures": "textures/gs/items/silence_chestplate"
+  },
+  "gs_silence_leggings": {
+   "textures": "textures/gs/items/silence_leggings"
+  },
+  "gs_silence_boots": {
+   "textures": "textures/gs/items/silence_boots"
+  },
+  "gs_interface": {
+   "textures": "textures/gs/items/interface"
+  }
+ }
+}

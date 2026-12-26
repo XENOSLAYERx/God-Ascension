@@ -1,0 +1,19 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:divine_dungeon_pool"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/divine_dungeon",
+     "projection": "minecraft:rigid",
+     "processors": "gs:keep"
+    },
+    "weight": 1
+   }
+  ]
+ }
+}

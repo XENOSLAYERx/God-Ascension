@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:silence_edge"},"tags":["crafting_table"],"pattern":["FF","CF","S "],"key":{"F":{"item":"gs:silence_fragment"},"C":{"item":"gs:god_core"},"S":{"item":"minecraft:stick"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:silence_edge","count":1}}}

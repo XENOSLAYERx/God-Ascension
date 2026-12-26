@@ -1,0 +1,21 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:structure_set": {
+  "description": {
+   "identifier": "gs:forgotten_temple_set"
+  },
+  "placement": {
+   "type": "minecraft:random_spread",
+   "salt": 771248,
+   "spacing": 36,
+   "separation": 12,
+   "spread_type": "linear"
+  },
+  "structures": [
+   {
+    "structure": "gs:forgotten_temple",
+    "weight": 1
+   }
+  ]
+ }
+}

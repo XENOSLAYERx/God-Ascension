@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"gs:ring_hours","menu_category":{"category":"items"}},"components":{"minecraft:icon":"gs_ring_hours","minecraft:display_name":{"value":"item.gs:ring_hours"},"minecraft:max_stack_size":1,"minecraft:rarity":"rare","minecraft:should_despawn":false}}}

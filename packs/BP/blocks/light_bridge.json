@@ -1,0 +1,32 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:block": {
+  "description": {
+   "identifier": "gs:light_bridge",
+   "menu_category": {
+    "category": "none"
+   }
+  },
+  "components": {
+   "minecraft:display_name": "tile.gs:light_bridge.name",
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "gs_light_bridge",
+     "render_method": "blend",
+     "ambient_occlusion": false,
+     "face_dimming": false
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 12
+   },
+   "minecraft:light_emission": 10,
+   "minecraft:light_dampening": 0,
+   "minecraft:loot": "loot_tables/empty.json"
+  }
+ }
+}

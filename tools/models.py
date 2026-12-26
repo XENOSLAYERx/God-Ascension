@@ -84,6 +84,10 @@ def regalia(k):
     wings(m, look[6], c); crown(m, look[5] if look[5] != 'hood' else 'halo2', c, 'gs_head')
     B = m.cube; B('gs_body', (-5, 21, -3), (10, 3, 6), ('plate', c[1] if k not in ('void', 'darkness') else '#3a2a5a', trim, 'b')); B('gs_body', (-2, 18, -4), (4, 4, 1), ('gold', trim)); B('gs_body', (-1, 19, -4.5), (2, 2, 1), ('glow', c[0])); B('gs_body', (-5, 11, -3), (10, 2, 6), ('gold', trim)); B('gs_body', (-3, 0, -3.4), (6, 12, 0), S('tabard', 6, 12, c[1], trim, c[0]), (-5, 0, 0), (0, 12, -3))
     pauldrons(m, {'robe': 'spike'}.get(TR[a['god']][2], TR[a['god']][2]), c, trim, c[1] if k not in ('void', 'darkness') else '#3a2a5a', 'gs_armL', 'gs_armR'); m.pair('gs_armL', 'gs_armR', (3.5, 12, -2.5), (5, 5, 5), ('plate', c[1] if k not in ('void', 'darkness') else '#3a2a5a', trim, 'bt')); return m
+HELD = {**{f'weapon_{k}': (a['wshape'], a['c']) for k, a in AUTH.items()}, 'celestial_blade': ('sword', ('#fff0c0', '#ffd447', '#6a4a10')), 'silence_edge': ('greatsword', ('#a070e0', '#5a3a9a', '#0a0410')), 'novice_staff': ('staff', ('#c8e8ff', '#7ab8e8', '#2a1a10')), 'celestial_staff': ('staff', ('#ffe9a8', '#ffb84a', '#4a3010'))}
+def held(k):
+    """3D weapon in the player's hand (bone binding, same resting pose as Mojang's sample wrench)"""
+    w, c = HELD[k]; m = Model('gs.held_'+k, vis=(4, 4, 1)); m.bone('held', (0, 24, 0), None, (35, 0, 0), 'q.item_slot_to_bone_name(context.item_slot)'); weapon(m, w, c, 'held', (0, 24, 0)); return m
 def follower(k):
     nm, robe, trim, _ = FOLLOWERS[k]; m = Model('gs.follower_'+k, vis=(3, 3, 1)); rig(m); B = m.cube; [(m.bones.pop(x), m.order.remove(x)) for x in ('wingL2', 'wingR2', 'wingL', 'wingR')]
     sk, hr, face, hs = {'worshipper': ('#c08a62', '#4a3020', 'calm', 'short'), 'priest': ('#e8b890', '#d8d0c0', 'closed', None), 'guardian': ('#9a6a48', '#2a1c14', 'stern', None), 'knight': ('#d8a27a', '#8a4a20', 'stern', None), 'champion': ('#7a4a30', '#1a1210', 'war', None), 'apostle': ('#b89ac8', '#e8e0f0', 'glow', 'long')}[k]; arm = k in ('guardian', 'knight', 'champion')
@@ -196,13 +200,14 @@ def all_models():
     for k in ('hollow', 'hollow_knight', 'shade', 'choirling'): ms[k] = hollow(k)
     for k in FOLLOWERS: ms['follower_'+k] = follower(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
+    for k in HELD: ms['held_'+k] = held(k)
     for k in FXK: ms['fx_'+k] = fx(k)
     return ms
 def build():
     ms = all_models(); groups = {}
     for k, m in ms.items():
         for b in m.bones.values(): b['cubes'] = [c for c in b['cubes'] if c['m']]
-        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') else 'creatures', []).append(m.geo())
+        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') else 'creatures', []).append(m.geo())
     os.makedirs(f'{RP}/models/entity', exist_ok=True)
     for g, l in groups.items(): json.dump({'format_version': '1.16.0', 'minecraft:geometry': l}, open(f'{RP}/models/entity/gs_{g}.geo.json', 'w'), separators=(',', ':'))
     return ms

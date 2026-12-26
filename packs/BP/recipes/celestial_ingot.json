@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_ingot"},"tags":["crafting_table"],"pattern":["EGE","GIG","EGE"],"key":{"E":{"item":"gs:essence_shard"},"G":{"item":"minecraft:gold_ingot"},"I":{"item":"minecraft:iron_ingot"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_ingot","count":2}}}

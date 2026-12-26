@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"gs:sigil_space_portal","menu_category":{"category":"none"}},"components":{"minecraft:icon":"gs_sigil_space_portal","minecraft:display_name":{"value":"item.gs:sigil_space_portal"},"minecraft:max_stack_size":1,"minecraft:rarity":"rare","minecraft:tags":{"tags":["gs:sigil"]}}}}

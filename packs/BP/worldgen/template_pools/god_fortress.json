@@ -1,0 +1,19 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:god_fortress_pool"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/god_fortress",
+     "projection": "minecraft:rigid",
+     "processors": "gs:keep"
+    },
+    "weight": 1
+   }
+  ]
+ }
+}

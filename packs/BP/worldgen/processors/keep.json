@@ -1,0 +1,16 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:processor_list": {
+  "description": {
+   "identifier": "gs:keep"
+  },
+  "processors": [
+   {
+    "processor_type": "minecraft:block_ignore",
+    "blocks": [
+     "minecraft:structure_void"
+    ]
+   }
+  ]
+ }
+}

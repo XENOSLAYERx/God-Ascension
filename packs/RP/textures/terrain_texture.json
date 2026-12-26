@@ -1,0 +1,59 @@
+{
+ "resource_pack_name": "gs",
+ "texture_name": "atlas.terrain",
+ "padding": 8,
+ "num_mip_levels": 4,
+ "texture_data": {
+  "gs_celestial_brick": {
+   "textures": "textures/gs/blocks/celestial_brick"
+  },
+  "gs_void_brick": {
+   "textures": "textures/gs/blocks/void_brick"
+  },
+  "gs_celestial_tile": {
+   "textures": "textures/gs/blocks/celestial_tile"
+  },
+  "gs_void_tile": {
+   "textures": "textures/gs/blocks/void_tile"
+  },
+  "gs_celestial_pillar": {
+   "textures": "textures/gs/blocks/celestial_pillar"
+  },
+  "gs_celestial_pillar_top": {
+   "textures": "textures/gs/blocks/celestial_pillar_top"
+  },
+  "gs_celestial_lamp": {
+   "textures": "textures/gs/blocks/celestial_lamp"
+  },
+  "gs_celestial_roof": {
+   "textures": "textures/gs/blocks/celestial_roof"
+  },
+  "gs_celestial_trim": {
+   "textures": "textures/gs/blocks/celestial_trim"
+  },
+  "gs_altar_top": {
+   "textures": "textures/gs/blocks/altar_top"
+  },
+  "gs_altar_top_spent": {
+   "textures": "textures/gs/blocks/altar_top_spent"
+  },
+  "gs_altar_side": {
+   "textures": "textures/gs/blocks/altar_side"
+  },
+  "gs_lore_tablet": {
+   "textures": "textures/gs/blocks/lore_tablet"
+  },
+  "gs_temple_heart": {
+   "textures": "textures/gs/blocks/temple_heart"
+  },
+  "gs_forge_top": {
+   "textures": "textures/gs/blocks/forge_top"
+  },
+  "gs_gate_core": {
+   "textures": "textures/gs/blocks/gate_core"
+  },
+  "gs_light_bridge": {
+   "textures": "textures/gs/blocks/light_bridge"
+  }
+ }
+}

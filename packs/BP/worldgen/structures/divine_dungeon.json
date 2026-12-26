@@ -1,0 +1,35 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:jigsaw": {
+  "description": {
+   "identifier": "gs:divine_dungeon"
+  },
+  "step": "underground_structures",
+  "terrain_adaptation": "beard_box",
+  "start_pool": "gs:divine_dungeon_pool",
+  "max_depth": 1,
+  "start_height": {
+   "type": "constant",
+   "value": {
+    "absolute": -24
+   }
+  },
+  "biome_filters": [
+   {
+    "test": "has_biome_tag",
+    "operator": "==",
+    "value": "overworld"
+   },
+   {
+    "test": "has_biome_tag",
+    "operator": "!=",
+    "value": "ocean"
+   },
+   {
+    "test": "has_biome_tag",
+    "operator": "!=",
+    "value": "river"
+   }
+  ]
+ }
+}

@@ -1,0 +1,1 @@
+{"pools":[{"rolls":1,"entries":[{"type":"item","name":"gs:essence_shard","weight":80,"functions":[{"function":"set_count","count":{"min":1,"max":2}}]},{"type":"empty","weight":20}]},{"rolls":1,"entries":[{"type":"item","name":"gs:starsilk","weight":25,"functions":[{"function":"set_count","count":{"min":1,"max":1}}]},{"type":"empty","weight":75}]}]}

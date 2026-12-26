@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_staff"},"tags":["crafting_table"],"pattern":[" C","S "],"key":{"C":{"item":"gs:celestial_ingot"},"S":{"item":"gs:novice_staff"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_staff","count":1}}}

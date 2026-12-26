@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:void_brick"},"tags":["crafting_table"],"pattern":["DD","DS"],"key":{"D":{"item":"minecraft:deepslate_bricks"},"S":{"item":"gs:silence_fragment"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:void_brick","count":16}}}

@@ -1,0 +1,21 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:structure_set": {
+  "description": {
+   "identifier": "gs:god_fortress_set"
+  },
+  "placement": {
+   "type": "minecraft:random_spread",
+   "salt": 771322,
+   "spacing": 48,
+   "separation": 18,
+   "spread_type": "linear"
+  },
+  "structures": [
+   {
+    "structure": "gs:god_fortress",
+    "weight": 1
+   }
+  ]
+ }
+}

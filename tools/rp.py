@@ -1,7 +1,7 @@
 """Client side JSON: entities, render controllers, attachables, particles, fog, text."""
 import json, os
 from content import *
-from models import FXK
+from models import FXK, HELD
 import art2d
 from art2d import hx
 def w(p, o, compact=False): os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(o, open(p, 'w'), ensure_ascii=False, **({'separators': (',', ':')} if compact else {'indent': 1}))
@@ -50,13 +50,16 @@ def entities():
      'controller.render.gs.actor': {'arrays': {'geometries': arr('geo', 'Geometry', ak), 'textures': arr('tex', 'Texture', ak)}, 'geometry': "Array.geo[query.property('gs:kind')]", 'materials': [{'*': 'Material.default'}], 'textures': ["Array.tex[query.property('gs:kind')]"], 'color': {c: "query.property('gs:shadow') ? 0.03 : 1.0" for c in 'rgb'} | {'a': 1.0}},
      'controller.render.gs.fx': {'arrays': {'geometries': arr('geo', 'Geometry', FXK), 'textures': arr('tex', 'Texture', FXK)}, 'geometry': "Array.geo[query.property('gs:kind')]", 'materials': [{'*': 'Material.default'}], 'textures': ["Array.tex[query.property('gs:kind')]"], 'color': {'r': "query.property('gs:r')", 'g': "query.property('gs:g')", 'b': "query.property('gs:b')", 'a': 1.0}, 'ignore_lighting': True}}
     w(f'{RP}/render_controllers/gs.render_controllers.json', {'format_version': '1.8.0', 'render_controllers': rc})
-    json.dump(ak, open(f'{BP}/scripts/data/_actors.json', 'w')) if False else None
     return ak
 def attachables():
     orbit = {'space', 'earth', 'creation', 'time'}
     for k in AUTH:
         w(f'{RP}/attachables/regalia_{k}.json', {'format_version': '1.10.0', 'minecraft:attachable': {'description': {'identifier': f'gs:regalia_{k}', 'materials': {'default': MATL, 'enchanted': 'armor_enchanted'}, 'textures': {'default': f'textures/gs/entity/regalia_{k}', 'enchanted': 'textures/misc/enchanted_actor_glint'}, 'geometry': {'default': f'geometry.gs.regalia_{k}'},
-          'animations': {'live': 'animation.gs.regalia_orbit' if k in orbit else 'animation.gs.regalia', 'fp': 'animation.gs.regalia_fp'}, 'scripts': {'animate': ['live', {'fp': 'context.is_first_person'}]}, 'render_controllers': ['controller.render.gs.default']}}}, True)
+          'animations': {'live': 'animation.gs.regalia_clock' if k == 'time' else 'animation.gs.regalia_orbit' if k in orbit else 'animation.gs.regalia', 'fp': 'animation.gs.regalia_fp'}, 'scripts': {'animate': ['live', {'fp': 'context.is_first_person'}]}, 'render_controllers': ['controller.render.gs.default']}}}, True)
+    for k, (shape, c) in HELD.items():
+        pole = shape in ('spear', 'trident', 'glaive', 'staff', 'scythe', 'axe', 'hammer')
+        w(f'{RP}/attachables/held_{k}.json', {'format_version': '1.10.0', 'minecraft:attachable': {'description': {'identifier': f'gs:{k}', 'materials': {'default': MATL, 'enchanted': 'entity_alphatest_glint'}, 'textures': {'default': f'textures/gs/entity/held_{k}', 'enchanted': 'textures/misc/enchanted_item_glint'}, 'geometry': {'default': f'geometry.gs.held_{k}'},
+          'animations': {'tp': 'animation.gs.held_pole' if pole else 'animation.gs.held_blade'}, 'scripts': {'animate': [{'tp': 'context.is_first_person == 0.0'}]}, 'render_controllers': ['controller.render.item_default']}}}, True)
     G = {'helmet': 'helmet', 'chestplate': 'chestplate', 'leggings': 'leggings', 'boots': 'boots'}
     for k in ARMOR:
         for p, g in G.items():
@@ -107,7 +110,7 @@ def particles():
     ptcl('dot', 'atlas', C['glow'], {**I(1), **ONCE, 'minecraft:emitter_shape_point': {}, **LIFE('0.5'), '_bb': CAM(f'0.28 * {SHR}'), **TINT}); ptcl('flash', 'atlas', C['glow'], {**I(1), **ONCE, 'minecraft:emitter_shape_point': {}, **LIFE('0.35'), '_bb': CAM('variable.radius * math.min(1.0, variable.particle_age * 12)'), **TINT})
     ptcl('ringburst', 'atlas', C['ring'], {**I(1), **ONCE, 'minecraft:emitter_shape_point': {}, **LIFE('0.5'), '_bb': CAM('variable.radius * variable.particle_age / variable.particle_lifetime'), **TINT})
     runes = {f'rune{i}': C[f'rune{i}'] for i in range(1, 7)}
-    ptcl('runes', 'atlas', None, {**I(6), **ONCE, 'minecraft:emitter_shape_disc': {'radius': 1.6, 'plane_normal': [0, 1, 0], 'surface_only': True, 'direction': [0, 1, 0]}, 'minecraft:particle_initialization': {'per_render_expression': ''} if False else {}, **LIFE('math.random(0.9, 1.6)'), **SP('math.random(0.6, 1.4)'), **DYN((0, .4, 0), .4), '_bb': CAM(f'0.2 * {SHR} + 0.05'), '_uv': ['math.floor(variable.particle_random_1 * 5.99) * 32 + 32', runes['rune1'][1]], **TINT})
+    ptcl('runes', 'atlas', None, {**I(6), **ONCE, 'minecraft:emitter_shape_disc': {'radius': 1.6, 'plane_normal': [0, 1, 0], 'surface_only': True, 'direction': [0, 1, 0]}, **LIFE('math.random(0.9, 1.6)'), **SP('math.random(0.6, 1.4)'), **DYN((0, .4, 0), .4), '_bb': CAM(f'0.2 * {SHR} + 0.05'), '_uv': ['math.floor(variable.particle_random_1 * 5.99) * 32 + 32', runes['rune1'][1]], **TINT})
     ptcl('soulmote', 'atlas', C['glow'], {**I(5), **ONCE, **SPH(1.2), **LIFE('math.random(1, 2)'), **SP('math.random(0.2, 0.7)'), **DYN((0, 1.2, 0), .5), '_bb': CAM(f'0.16 * {SHR}'), **TINT}); ptcl('feather', 'atlas', C['feather'], {**I(5), **ONCE, **SPH(1.6), **LIFE('math.random(2, 4)'), **SP('0.4'), **DYN(('math.sin(variable.particle_age * 120) * 1.2', -.7, 0), .7), 'minecraft:particle_initial_spin': {'rotation': 'math.random(0, 360)', 'rotation_rate': 'math.random(-60, 60)'}, '_bb': CAM(.22), **grad('#ffffff', '#fff0c0')}, 'particles_blend')
     ptcl('stars', 'atlas', C['star'], {**I(14), **ONCE, 'minecraft:emitter_shape_box': {'half_dimensions': [12, 7, 12], 'direction': 'outwards'}, **LIFE('math.random(2, 4)'), **SP('0.1'), '_bb': CAM('0.22 * math.sin(180 * variable.particle_age / variable.particle_lifetime)'), 'minecraft:particle_appearance_tinting': {'color': [.9, .92, 1, 1]}})
     ptcl('ash', 'atlas', C['ember'], {**I(8), **ONCE, 'minecraft:emitter_shape_box': {'half_dimensions': [9, 5, 9], 'direction': 'outwards'}, **LIFE('math.random(2, 4)'), **SP('0.2'), **DYN((.4, -.6, .2), .2), '_bb': CAM(f'0.09 * {SHR}'), 'minecraft:particle_appearance_tinting': {'color': [.5, .4, .62, SHR]}}, 'particles_blend')

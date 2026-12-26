@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"gs:god_core","menu_category":{"category":"items"}},"components":{"minecraft:icon":"gs_god_core","minecraft:display_name":{"value":"item.gs:god_core"},"minecraft:max_stack_size":64,"minecraft:rarity":"uncommon"}}}

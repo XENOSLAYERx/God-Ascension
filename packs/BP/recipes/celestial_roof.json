@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_roof"},"tags":["crafting_table"],"pattern":["PP","PB"],"key":{"P":{"item":"minecraft:prismarine"},"B":{"item":"gs:celestial_brick"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_roof","count":8}}}

@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:celestial_trim"},"tags":["crafting_table"],"pattern":["GB","BG"],"key":{"G":{"item":"minecraft:gold_ingot"},"B":{"item":"gs:celestial_brick"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:celestial_trim","count":8}}}

@@ -16,10 +16,11 @@ class Model:
         s.cube(br, (-(o[0]+size[0]), o[1], o[2]), size, mat, rot and (rot[0], -rot[1], -rot[2]), (-p[0], p[1], p[2]), inflate)
     def declash(s):
         """two boxes sharing a face plane flicker in game: grow the later one by a hair until no plane is shared"""
-        seen = []
+        groups = {}
         for n in s.order:
+            seen = groups.setdefault(n if s.bones[n]['rot'] else '', [])
             for c in s.bones[n]['cubes']:
-                if c['r'] or 0 in c['s'] or s.bones[n]['rot']: continue
+                if c['r'] or 0 in c['s']: continue
                 for _ in range(12):
                     i = c['i']; lo = [o-i for o in c['o']]; hi = [o+z+i for o, z in zip(c['o'], c['s'])]
                     if not any((abs(lo[a]-l[a]) < .04 or abs(hi[a]-h[a]) < .04) and all(lo[b] < h[b]-.1 and hi[b] > l[b]+.1 for b in range(3) if b != a) for l, h in seen for a in range(3)): break
@@ -47,15 +48,17 @@ class Model:
             for face, x0, y0, fw, fh in (('up', u+d, v, w, d), ('down', u+d+w, v, w, d), ('east', u, v+d, d, h), ('north', u+d, v+d, w, h), ('west', u+d+w, v+d, d, h), ('south', u+2*d+w, v+d, w, h)):
                 if fw and fh: im[y0:y0+fh, x0:x0+fw] = getattr(pix, m[0])(face, fw, fh, pix.R(s.name, m, sz, face), *m[1:])
         os.makedirs(os.path.dirname(path), exist_ok=True); s.img = Image.fromarray(im.clip(0, 255).astype('uint8'), 'RGBA'); s.img.save(path, optimize=True)
+    # A bound bone is placed so that the parent's pivot lands on (0,24,0) of the attachable, hence the arm offsets.
+    SH = {"'leftArm'": (-5, 2, 0), "'rightArm'": (5, 2, 0)}
     def geo(s):
         out = []
         for n in s.order:
-            b = s.bones[n]; e = {'name': n, 'pivot': list(b['pivot'])}
+            b = s.bones[n]; dx, dy, dz = s.SH.get(b['binding'], (0, 0, 0)); mv = lambda q: [round(q[0]+dx, 3), round(q[1]+dy, 3), round(q[2]+dz, 3)]; e = {'name': n, 'pivot': mv(b['pivot'])}
             if b['parent']: e['parent'] = b['parent']
             if b['rot']: e['rotation'] = list(b['rot'])
             if b['binding']: e['binding'] = b['binding']
             if b['loc']: e['locators'] = b['loc']
-            if b['cubes']: e['cubes'] = [{k: v for k, v in dict(origin=[round(q, 3) for q in c['o']], size=list(c['s']), uv=list(c['uv']), pivot=[round(q, 3) for q in c['p']] if c['r'] else None, rotation=list(c['r']) if c['r'] else None, inflate=c['i'] or None).items() if v is not None} for c in b['cubes']]
+            if b['cubes']: e['cubes'] = [{k: v for k, v in dict(origin=mv(c['o']), size=list(c['s']), uv=list(c['uv']), pivot=mv(c['p']) if c['r'] else None, rotation=list(c['r']) if c['r'] else None, inflate=c['i'] or None).items() if v is not None} for c in b['cubes']]
             out.append(e)
         return {'description': {'identifier': 'geometry.'+s.name, 'texture_width': s.tw, 'texture_height': s.th, 'visible_bounds_width': s.vis[0], 'visible_bounds_height': s.vis[1], 'visible_bounds_offset': [0, s.vis[2], 0]}, 'bones': out}
     # --- preview (orthographic, z-buffered). Same rotation conventions as Blockbench's Bedrock importer.

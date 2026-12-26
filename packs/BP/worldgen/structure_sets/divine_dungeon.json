@@ -1,0 +1,21 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:structure_set": {
+  "description": {
+   "identifier": "gs:divine_dungeon_set"
+  },
+  "placement": {
+   "type": "minecraft:random_spread",
+   "salt": 771359,
+   "spacing": 34,
+   "separation": 12,
+   "spread_type": "linear"
+  },
+  "structures": [
+   {
+    "structure": "gs:divine_dungeon",
+    "weight": 1
+   }
+  ]
+ }
+}

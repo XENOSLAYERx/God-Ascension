@@ -175,10 +175,18 @@ def build():
     out['rank.2'] = out['p.awaken_rise']
     for n, (k, l, lp) in G.items(): out[f'g.{n}'] = clip(k, l, bool(lp))
     out['g.look'] = raw({'head': {'rotation': ['query.target_x_rotation', 'query.target_y_rotation', 0]}}, 1, True)
-    out['regalia'] = raw({'wingL': {'rotation': ['math.sin(query.anim_time*90)*2', '-14-math.sin(query.anim_time*90)*10-query.modified_move_speed*24', 'math.sin(query.anim_time*90)*4']}, 'wingR': {'rotation': ['math.sin(query.anim_time*90)*2', '14+math.sin(query.anim_time*90)*10+query.modified_move_speed*24', '-math.sin(query.anim_time*90)*4']}, 'halo': {'rotation': [0, 0, 'query.anim_time*12']}, 'back': {'rotation': [0, 0, '-query.anim_time*20']}}, 360, True)
+    out['regalia'] = raw({'wingL': {'rotation': ['math.sin(query.anim_time*90)*2', '-14-math.sin(query.anim_time*90)*10-query.modified_move_speed*24', 'math.sin(query.anim_time*90)*4']}, 'wingR': {'rotation': ['math.sin(query.anim_time*90)*2', '14+math.sin(query.anim_time*90)*10+query.modified_move_speed*24', '-math.sin(query.anim_time*90)*4']}, 'halo': {'rotation': [0, 0, 'query.anim_time*12']}, 'cape': {'rotation': [0, 0, 0]}}, 360, True)
     out['regalia_orbit'] = raw({'wingL': {'rotation': [0, '-10-query.modified_move_speed*20', 'math.sin(query.anim_time*60)*7']}, 'wingR': {'rotation': [0, '10+query.modified_move_speed*20', '-math.sin(query.anim_time*60)*7']}, 'halo': {'rotation': [0, 'query.anim_time*40', 0]}}, 360, True)
     out['regalia_fp'] = raw({b: {'scale': 0} for b in ('gs_body', 'gs_head', 'gs_armL', 'gs_armR')}, 1, True)
+    out['held_blade'] = raw({'held': {'rotation': [-48, 0, 0]}}, 1, True); out['held_pole'] = raw({'held': {'rotation': [-88, 0, 0]}}, 1, True); out['regalia_clock'] = raw({'cape': {'rotation': [0, 0, '-query.anim_time*18']}, 'halo': {'rotation': [0, 0, 'query.anim_time*30']}}, 360, True)
     out.update(creature_anims()); groups = {}
+    def outer(ch, k=.7):  # the outer wing panel follows the shoulder with a softer copy of its motion
+        f = lambda v: [round(x*k, 2) if isinstance(x, (int, float)) else f'({x})*{k}' for x in v]
+        return {t: ({**v, 'post': f(v['post'])} if isinstance(v, dict) and 'post' in v else f(v)) for t, v in ch.items()} if isinstance(ch, dict) else f(ch)
+    for a in out.values():
+        for b in ('wingL', 'wingR'):
+            r = a['bones'].get(b, {}).get('rotation')
+            if r and 'tipL' not in a['bones']: a['bones'][b+'2'] = {'rotation': outer(r)}
     for n, a in out.items(): groups.setdefault(n.split('.')[0], {})['animation.gs.'+n] = a
     os.makedirs(f'{RP}/animations', exist_ok=True); os.makedirs(f'{RP}/animation_controllers', exist_ok=True)
     for g, d in groups.items(): json.dump({'format_version': '1.8.0', 'animations': d}, open(f'{RP}/animations/gs_{g}.animation.json', 'w'), separators=(',', ':'))

@@ -1,0 +1,45 @@
+{
+ "format_version": "1.21.40",
+ "gs:celestial_brick": {
+  "sound": "stone"
+ },
+ "gs:celestial_tile": {
+  "sound": "stone"
+ },
+ "gs:void_brick": {
+  "sound": "stone"
+ },
+ "gs:void_tile": {
+  "sound": "stone"
+ },
+ "gs:celestial_roof": {
+  "sound": "stone"
+ },
+ "gs:celestial_trim": {
+  "sound": "stone"
+ },
+ "gs:celestial_pillar": {
+  "sound": "stone"
+ },
+ "gs:celestial_lamp": {
+  "sound": "glass"
+ },
+ "gs:divine_altar": {
+  "sound": "stone"
+ },
+ "gs:lore_tablet": {
+  "sound": "stone"
+ },
+ "gs:temple_heart": {
+  "sound": "stone"
+ },
+ "gs:gate_core": {
+  "sound": "stone"
+ },
+ "gs:divine_forge": {
+  "sound": "stone"
+ },
+ "gs:light_bridge": {
+  "sound": "glass"
+ }
+}

@@ -1,0 +1,19 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:ruined_city_pool"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/ruined_city",
+     "projection": "minecraft:rigid",
+     "processors": "gs:keep"
+    },
+    "weight": 1
+   }
+  ]
+ }
+}

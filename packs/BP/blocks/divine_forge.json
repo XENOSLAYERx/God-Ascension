@@ -1,0 +1,31 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:block": {
+  "description": {
+   "identifier": "gs:divine_forge",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:display_name": "tile.gs:divine_forge.name",
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "gs_celestial_tile"
+    },
+    "up": {
+     "texture": "gs_forge_top"
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 12
+   },
+   "minecraft:light_emission": 8,
+   "gs:touch": {}
+  }
+ }
+}
