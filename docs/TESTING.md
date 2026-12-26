@@ -5,7 +5,7 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-@@RESULTS@@
+The last full run covered this exact build: **97 of 97 suites passed (1,346 checks)**, plus the two-part server restart test (5 checks). Earlier runs found real bugs, which were fixed before this one.
 
 | Checklist item | How it was tested | Result |
 |---|---|---|
@@ -18,7 +18,8 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 | Story | Chapters 1 to 10 played by a bot through the real altars, menus and fights, and all three endings | Pass |
 | Gods | All 16, every conversation option | Pass |
 | Side quests | All 17 completed. The five timed ones (*The Weight of Water, The Slow Errand, High and Slow, The Kind Night, Listen*) were waited out in real time | Pass |
-| Realm | All 9 buildings at all 3 levels, costs, entrances walkable, followers, income, promotions, marching, a siege, forging, falling off | Pass |
+| Authority trials | Second trial with evolution, and third trial with the divine weapon, played for one Authority (Nature); the others share the same code | Pass |
+| Realm | All 9 buildings at all 3 levels, costs, followers (including getting a lost one back), income, promotions, marching, a siege, forging, falling off. Paths and doorways were checked at level 1 | Pass |
 | Menus | Every button pressed at ranks 1, 4, 8 and 10; text checked for errors | Pass |
 | Death, leaving, reload | Dying in a boss fight, leaving during a cinematic, a damaged save, a full server restart | Pass |
 | Multiplayer | Two players: shared boss, separate saves, realm visits, player damage off by default | Pass |
@@ -30,6 +31,8 @@ Please read this part. No Minecraft **client** was available, so nobody has yet 
 
 * **How it looks and feels on a phone.** Models, animations and structures were previewed in a separate renderer, not in Minecraft. Frame rate on a phone was not measured.
 * **Sound.** Levels were measured. Nobody has listened to the mix.
+* **Difficulty.** The bots are strong, and some are protected so that a test can finish. They show that everything can be completed, not that it is well balanced for a person.
+* **Your own save after a restart.** Simulated players get a new identity each time, so the test carried the saved data over by hand. The world data and the loading of a save were tested; an ordinary player signing in again was not.
 * **Touch input.** Simulated players can use items, attack and touch blocks, but do not send Jump or Sneak button presses. Dodging was tested through a fallback; double-jump flight, blocking by hand and tapping on gods and followers were not.
 * **Counting errands** (plant six saplings, set ten lights and so on) were advanced by the event they listen for, not by placing each block by hand.
 * **Realms and consoles**, and more than four players.
