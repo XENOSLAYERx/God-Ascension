@@ -9,7 +9,7 @@
     "element": {
      "element_type": "minecraft:single_pool_element",
      "location": "gs/god_fortress",
-     "projection": "minecraft:rigid",
+     "projection": "rigid",
      "processors": "gs:keep"
     },
     "weight": 1

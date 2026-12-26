@@ -472,9 +472,6 @@
   },
   "gs_silence_boots": {
    "textures": "textures/gs/items/silence_boots"
-  },
-  "gs_interface": {
-   "textures": "textures/gs/items/interface"
   }
  }
 }

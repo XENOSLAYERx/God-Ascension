@@ -210,4 +210,6 @@ item.spawn_egg.entity.gs:hollow.name=Spawn Hollow
 item.spawn_egg.entity.gs:hollow_knight.name=Spawn Hollow Knight
 item.spawn_egg.entity.gs:shade.name=Spawn Silent Shade
 item.spawn_egg.entity.gs:choirling.name=Spawn Lost Choirling
-itemGroup.name.gs=Divine Artifacts
+action.interact.talk=Talk
+tile.gs:celestial_roof.name=Celestial Roof
+tile.gs:celestial_trim.name=Celestial Trim

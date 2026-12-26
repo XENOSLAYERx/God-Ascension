@@ -22,7 +22,8 @@ class Session {
   async wait(t) { t = Math.max(1, Math.round(t / this.accel * (this.short ? .6 : 1))); while (t > 0) { this.check(); const n = Math.min(3, t); await system.waitTicks(n); t -= n; } this.check(); }
   // camera ---------------------------------------------------------------
   cam(pos, look, t = 0, ease = 'InOutSine') { this.check(); const o = { location: pos }; if (look) o.facingLocation = look; if (t) o.easeOptions = { easeTime: Math.max(.05, t / 20 / this.accel * (this.short ? .6 : 1)), easeType: ease }; this.last = { pos, look }; safe(() => this.p.camera.setCamera('minecraft:free', o)); }
-  async shot(pos, look, t, ease) { this.cam(pos, look, t, ease); await this.wait(t); }
+  /** Awaited, it holds the scene; not awaited, the camera keeps moving while dialogue goes on. */
+  shot(pos, look, t, ease) { this.cam(pos, look, t, ease); const q = this.wait(t); q.catch(() => { }); return q; }
   async cut(pos, look, hold = 20) { this.cam(pos, look); await this.wait(hold); }
   /** Orbits c at radius r from angle a0 to a1 (degrees). */
   async orbit(c, r, h, a0, a1, t, look = 1.4) { const n = Math.max(2, Math.round(t / 12)); for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, e = polar(c, a, r, h); this.cam(e, up(c, look), i ? t / n : 0, 'Linear'); await this.wait(i ? t / n : 1); } }
@@ -85,7 +86,8 @@ export function cineButton(p, button) {
 }
 // Forms -----------------------------------------------------------------
 /** Shows a form even if the player is briefly busy (chat open, another form closing). */
-export async function show(p, form) { for (let i = 0; i < 40; i++) { if (!p.isValid) return { canceled: true }; const r = await form.show(p); if (r.cancelationReason !== 'UserBusy') return r; await wait(8); } return { canceled: true }; }
+export const io = { show: null }; // replaced by the automated tests, which cannot tap a screen
+export async function show(p, form) { if (io.show) return io.show(p, form); for (let i = 0; i < 40; i++) { if (!p.isValid) return { canceled: true }; const r = await form.show(p); if (r.cancelationReason !== 'UserBusy') return r; await wait(8); } return { canceled: true }; }
 /** Forced decision: closing the form asks again (up to 4 times), then takes the first, safest option. */
 export async function ask(p, title, body, opts, must = true) {
   for (let i = 0; i < (must ? 4 : 1); i++) { const f = new ActionFormData().title(title).body(body); for (const o of opts) f.button(typeof o === 'string' ? o : o.t, typeof o === 'string' ? undefined : o.icon); const r = await show(p, f); if (!r.canceled && r.selection !== undefined) return r.selection; if (!p.isValid) return 0; await wait(4); }

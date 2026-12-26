@@ -9,7 +9,7 @@
     "element": {
      "element_type": "minecraft:single_pool_element",
      "location": "gs/fallen_village",
-     "projection": "minecraft:rigid",
+     "projection": "rigid",
      "processors": "gs:keep"
     },
     "weight": 1

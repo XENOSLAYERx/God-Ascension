@@ -9,7 +9,7 @@
     "element": {
      "element_type": "minecraft:single_pool_element",
      "location": "gs/divine_dungeon",
-     "projection": "minecraft:rigid",
+     "projection": "rigid",
      "processors": "gs:keep"
     },
     "weight": 1

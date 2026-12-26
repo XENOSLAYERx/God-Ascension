@@ -78,7 +78,7 @@ export function strike(p, e, n, crit, o = {}) {
   if (!ok && alive(e) && !(ts(e)?.guard > now())) { // refused by hurt immunity: rapid hits still count
     const eff_ = n * scaleFor(e, p); if (before - eff_ > 1) safe(() => h.setCurrentValue(before - eff_)); else { safe(() => h.setCurrentValue(1)); later(11, () => { if (alive(e) && p.isValid) { dealing = p; try { e.applyDamage(1000, { cause: Cause.magic, damagingEntity: p }); } finally { dealing = null; } } }); } }
   if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) procs(p, e, n, o); }
-  if (o.kb) shove(e, sub(e.location, o.from ?? p.location), o.kb, o.lift ?? .35); return n;
+  if (isP(p)) ts(e, 1).last = p.id; if (o.kb) shove(e, sub(e.location, o.from ?? p.location), o.kb, o.lift ?? .35); return n;
 }
 const scaleFor = (e, p) => bossScale.get(e.id)?.(p) ?? 1; export const bossScale = new Map();
 /** Damages every foe in a sphere; f customises each target. */
@@ -105,7 +105,7 @@ export function onKill(p, e) {
 /** Reaper's Tithe reacts to every death nearby, not only the player's kills. */
 export function onDeathNear(e, pos, dim) { for (const p of dim.getPlayers({ location: pos, maxDistance: 14 })) if (authOf(p) === 'death' && e.id !== p.id && !isP(e)) { line(dim, 'death', up(pos, 1), up(p.location, 1), 1); heal(p, 2 + data(p).level * .06); energy(p, 6); if (evo(p, 1)) for (const f of friends(p, p.location, 10)) if (f.id !== p.id) heal(f, 3); } }
 // Incoming damage: runs inside the before event, so world changes are deferred ----------------
-export function onHurtBefore(ev) {
+export function onHurtBefore(ev, h) {
   const e = ev.hurtEntity, src = ev.damageSource, by = src.damagingEntity, t = now();
   if (isP(e)) {
     const r = run(e), d = data(e), q = f => system.run(() => safe(f)); if (r.scene) { ev.cancel = true; return; } if (src.cause === 'void' || src.cause === 'selfDestruct') return;
@@ -114,7 +114,7 @@ export function onHurtBefore(ev) {
     if (src.cause === 'fall' && (r.nofall > t || d.rank >= 5)) { ev.cancel = true; return; }
     if (d.auth === 'fire' && ['fire', 'fireTick', 'lava', 'magma', 'campfire'].includes(src.cause)) { ev.cancel = true; q(() => e.extinguishFire(false)); return; }
     if (has(e, 'shift') && Math.random() < .5) { ev.cancel = true; q(() => part(e.dimension, 'fate_burst', up(e.location, 1))); return; }
-    let n = ev.damage, h = hp(e).currentValue; if (d.auth === 'void' && h < hp(e).effectiveMax * .3 && Math.random() < .35) { ev.cancel = true; q(() => part(e.dimension, 'void_burst', up(e.location, 1))); return; }
+    let n = ev.damage; if (d.auth === 'void' && h < hp(e).effectiveMax * .3 && Math.random() < .35) { ev.cancel = true; q(() => part(e.dimension, 'void_burst', up(e.location, 1))); return; }
     if (has(e, 'devour')) { r.devoured = (r.devoured ?? 0) + n; ev.cancel = true; q(() => part(e.dimension, 'void_aura', up(e.location, 1))); return; }
     if (by && has(e, 'taunt')) { const v = n; n *= .3; q(() => { if (alive(by)) { strike(e, by, v * 1.5 + 4, false, { dot: true }); line(e.dimension, 'war', up(e.location, 1), mid(by), 1); } }); }
     if (has(e, 'bastion')) { n *= .12; if (by) q(() => { if (alive(by)) { const f = fx(e.dimension, 'shardrock', up(e.location, 1.4), { size: .5, life: 12, auth: 'earth' }); later(4, () => { if (alive(by)) { hit(e, by, 5); burst(e.dimension, 'earth', mid(by)); } }); } }); }
@@ -126,8 +126,8 @@ export function onHurtBefore(ev) {
     r.hurtAcc = (r.hurtAcc ?? 0) + n; ev.damage = n; if (n > 3 && !r.lock) q(() => data(e).set.body && anim(e, pick(['p.hurt_a', 'p.hurt_b']))); if (h - n < hp(e).effectiveMax * .22) q(() => remark(e, 'lowhp', 1200)); return;
   }
   const p = isP(by) ? by : isP(dealing) ? dealing : null; const m = ts(e);
-  if (m?.guard > t) { ev.cancel = true; if (p) system.run(() => { ringb(e.dimension, mid(e), 3, [.8, .8, 1]); snd(e.dimension, 'block', e.location, .5, .7); }); return; }
-  if (p && !dealing) { if (run(p).scene) { ev.cancel = true; return; } melee(p, e, ev); }
+  if (m?.guard > t) { ev.cancel = true; if (p) system.run(() => { if (!e.isValid) return; ringb(e.dimension, mid(e), 3, [.8, .8, 1]); snd(e.dimension, 'block', e.location, .5, .7); }); return; }
+  if (p && !dealing) { if (run(p).scene) { ev.cancel = true; return; } melee(p, e, ev, h); }
   if (p && isBoss(e)) ev.damage *= bossScale.get(e.id)?.(p) ?? 1; else if (isBoss(e) && !p) ev.damage *= .5;
   if (isP(by) === false && by && family(by, 'gs_ally') && !isBoss(e)) ev.damage *= 1.5;
 }
@@ -135,6 +135,7 @@ function wardBreak(p) { const r = run(p); r.ward = 0; if (authOf(p) === 'light' 
 /** Effects that refuse death, in order. Each has its own long recharge. */
 function cheat(p, r, d, t) {
   if (has(p, 'door')) return () => { hp(p).setCurrentValue(1); aura(p.dimension, 'death', up(p.location, 1)); };
+  if (has(p, 'mercy')) { delete r.buff.mercy; return () => { heal(p, 8); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; p.sendMessage('§2Someone held a door shut. §7"Not through here. Not today."'); }; }
   if (d.auth === 'fate' && (r.last.fate ?? -1e9) + 3600 < t) { r.last.fate = t; return () => { heal(p, 6); circle(p.dimension, 'fate_burst', p.location, 1.2, 8, 1); psnd(p, 'cast_fate'); r.iframe = now() + 20; p.sendMessage('§dA thread that should have been cut was not.'); }; }
   if (carry(p, 'lantern_mourne') && (r.last.lantern ?? -1e9) + 12000 < t) { r.last.lantern = t; return () => { heal(p, 14); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; p.sendMessage('§2Mourne\'s lantern gutters. §7"Not tonight."'); }; }
 }

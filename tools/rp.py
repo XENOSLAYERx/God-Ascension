@@ -127,6 +127,6 @@ def fog_and_text(anims):
     L += [f'tile.gs:{k}.name={v}' for k, v in {'celestial_brick': 'Celestial Brick', 'celestial_tile': 'Celestial Tile', 'celestial_pillar': 'Celestial Pillar', 'celestial_lamp': 'Celestial Lamp', 'void_brick': 'Void Brick', 'void_tile': 'Void Tile', 'divine_altar': 'Divine Altar', 'lore_tablet': 'Lore Tablet', 'temple_heart': 'Temple Heart', 'divine_forge': 'Divine Forge', 'light_bridge': 'Woven Light', 'gate_core': 'Heavenly Gate Core'}.items()]
     E = {**{f'god_{k}': f'{g["name"]}, {g["title"]}' for k, g in GODS.items()}, **{f'boss_{k}': b[1] for k, b in BOSSES.items()}, **{k: b[1] for k, b in {**MOBS, **ALLIES}.items()}, 'follower': 'Worshipper', 'actor': 'Memory', 'fx': 'Divine Energy'}
     L += [f'entity.gs:{k}.name={v}' for k, v in E.items()]+[f'item.spawn_egg.entity.gs:{k}.name=Spawn {b[1]}' for k, b in MOBS.items()]
-    L += ['itemGroup.name.gs=Divine Artifacts']
+    L += ['action.interact.talk=Talk', 'tile.gs:celestial_roof.name=Celestial Roof', 'tile.gs:celestial_trim.name=Celestial Trim']
     os.makedirs(f'{RP}/texts', exist_ok=True)
     for p in (RP, BP): os.makedirs(f'{p}/texts', exist_ok=True); open(f'{p}/texts/en_US.lang', 'w').write('\n'.join(L if p == RP else L[:2])+'\n'); w(f'{p}/texts/languages.json', ['en_US'])

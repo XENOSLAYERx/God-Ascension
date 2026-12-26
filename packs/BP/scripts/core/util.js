@@ -98,6 +98,6 @@ export function groundAt(dim, pos, down = 24) {
   try { for (let b = dim.getBlock(V(pos.x, Math.floor(pos.y) + .5, pos.z)), i = 0; b && i < down; b = b.below(), i++) if (!b.isAir && !b.isLiquid && !/grass$|flower|fern|sapling|snow_layer|tulip|allium|bluet|daisy|vine/.test(b.typeId)) return V(pos.x, b.location.y + 1, pos.z); } catch { }
   return pos;
 }
-export function topAt(dim, x, z) { try { const b = dim.getTopmostBlock({ x, z }); return b ? V(x, b.location.y + 1, z) : undefined; } catch { } }
+export function topAt(dim, x, z) { try { if (!dim.isChunkLoaded({ x, y: 64, z })) return; const b = dim.getTopmostBlock({ x, z }); return b ? V(x, b.location.y + 1, z) : undefined; } catch { } }
 export const airy = (dim, pos) => { try { const b = dim.getBlock(pos); return b ? b.isAir || !b.isSolid && !b.isLiquid : false; } catch { return false; } };
 export const Cause = EntityDamageCause;

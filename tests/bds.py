@@ -8,7 +8,7 @@ import nbt
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BDS = os.environ.get('BDS_HOME', '/opt/gd/bds')
 a = argparse.ArgumentParser(); a.add_argument('name'); a.add_argument('--seconds', type=float, default=60)
-a.add_argument('--suite', default=''); a.add_argument('--keep', action='store_true'); a.add_argument('--port', type=int, default=19140)
+a.add_argument('--suite', default=''); a.add_argument('--arg', default=''); a.add_argument('--keep', action='store_true'); a.add_argument('--port', type=int, default=19140)
 a.add_argument('--until', default='[GS-TEST] DONE'); a.add_argument('--nohar', action='store_true')
 a.add_argument('--cmd', action='append', default=[], help='"<seconds>:<console command>"'); a.add_argument('--flat', action='store_true')
 o = a.parse_args()
@@ -26,9 +26,10 @@ if fresh:
     json.dump({'allowed_modules': ['@minecraft/server', '@minecraft/server-ui', '@minecraft/server-gametest', '@minecraft/server-admin', '@minecraft/common']}, open(f'{W}/config/default/permissions.json', 'w'))
 def sync(src, dst): shutil.rmtree(dst, ignore_errors=True); shutil.copytree(src, dst)
 sync(f'{ROOT}/packs/BP', f'{W}/behavior_packs/gs_bp'); sync(f'{ROOT}/packs/RP', f'{W}/resource_packs/gs_rp')
+if o.suite:  # tests run inside a copy of the shipped pack, on the same stable API versions
+    shutil.copytree(f'{ROOT}/tests/suites', f'{W}/behavior_packs/gs_bp/scripts/test'); open(f'{W}/behavior_packs/gs_bp/scripts/test/config.js', 'w').write(f'export const SUITES = {json.dumps(o.suite.split(","))}, ARG = {json.dumps(o.arg)};\n'); open(f'{W}/behavior_packs/gs_bp/scripts/main.js', 'a').write("\nimport './test/index.js';\n")
 if not o.nohar:
     sync(f'{ROOT}/tests/harness', f'{W}/behavior_packs/gs_har')
-    open(f'{W}/behavior_packs/gs_har/scripts/config.js', 'w').write(f'export const SUITES={json.dumps([x for x in o.suite.split(",") if x])};\n')
 P = open(f'{BDS}/server.properties').read()
 for k, v in {'server-port': o.port, 'server-portv6': o.port+1, 'level-name': 'w', 'allow-cheats': 'true', 'online-mode': 'false', 'allow-list': 'false',
   'content-log-console-output-enabled': 'true', 'content-log-file-enabled': 'false', 'view-distance': 10, 'tick-distance': 4, 'enable-lan-visibility': 'false', 'level-seed': '4242', 'max-threads': 2, 'default-player-permission-level': 'operator'}.items():

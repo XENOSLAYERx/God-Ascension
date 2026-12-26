@@ -1,7 +1,12 @@
-import {world,system} from '@minecraft/server';
+// Test-only companion: owns the simulated players, because only the beta gametest module can create them.
+import { world, system } from '@minecraft/server';
 import * as gt from '@minecraft/server-gametest';
-console.warn('[GS-TEST] exports '+Object.keys(gt).join(','));
-world.afterEvents.worldLoad.subscribe(()=>system.runTimeout(()=>{
- try{const p=gt.spawnSimulatedPlayer({dimension:world.getDimension('overworld'),x:0,y:100,z:0},'Tester');console.warn('[GS-TEST] sp',p.name,p.isValid);
- system.runTimeout(()=>{ try{p.camera.setCamera('minecraft:free',{location:{x:0,y:120,z:0},rotation:{x:10,y:0}});p.playAnimation('animation.x');console.warn('[GS-TEST] cam ok',JSON.stringify(p.location))}catch(e){console.warn('[GS-TEST] '+e)} console.warn('[GS-TEST] DONE')},40);
- }catch(e){console.warn('[GS-TEST] ERR '+e);console.warn('[GS-TEST] DONE')}},40));
+const P = new Map();
+system.afterEvents.scriptEventReceive.subscribe(e => {
+  try {
+    const m = JSON.parse(e.message || '{}');
+    if (e.id === 'har:spawn') { const p = gt.spawnSimulatedPlayer({ dimension: world.getDimension(m.dim ?? 'overworld'), x: m.x, y: m.y, z: m.z }, m.name); P.set(m.name, p); }
+    if (e.id === 'har:do') { const p = P.get(m.name); if (p?.isValid) p[m.f](...(m.a ?? [])); }
+    if (e.id === 'har:leave') { const p = P.get(m.name); P.delete(m.name); p?.disconnect(); }
+  } catch (x) { console.warn('[GS-TEST] harness ' + e.id + ' ' + x); }
+});

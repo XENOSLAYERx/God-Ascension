@@ -127,7 +127,7 @@ def build_items():
     for k, m in ARMOR.items():
         for p, rows in AS.items():
             o = np.zeros((16, 16, 4)); pix.stamp(o, rows, {'a': (m[1], 5), 'b': (m[1], 4 if k == 'silence' else 3), 'c': (m[1], 2), 'T': (m[2], 4), 'g': (m[3], 5)}); q = o[..., 3] > 0; P_ = np.pad(q, 1); e = (P_[:-2, 1:-1] | P_[2:, 1:-1] | P_[1:-1, :-2] | P_[1:-1, 2:]) & ~q; o[e] = (*(pix.pal(m[2])[0]*.6), 255); put(f'{k}_{p}', Image.fromarray(o.clip(0, 255).astype('uint8'), 'RGBA'))
-    o = np.zeros((16, 16, 4)); pix.stamp(o, ['.......GG.......', '......GkkG......', '....GGdccdGG....', '...GddddddddG...', '..GdhHHHHHHhdG..', '..GdhccccccHdG..', '..GdHddddddHdG..', '.GkdHccccddHdkG.', '.GkdHddddddHdkG.', '..GdHcccccdHdG..', '..GdHddddddHdG..', '..GdhHHHHHHhdG..', '...GddddddddG...', '....GGdccdGG....', '......GkkG......', '.......GG.......'], {'G': ('#e8b43c', 4), 'k': ('#7fe3ff', 6), 'd': ('#10244a', 3), 'H': ('#4fc8ff', 3), 'h': ('#c8f4ff', 5), 'c': ('#9ff0ff', 5)}); put('interface', Image.fromarray(o.clip(0, 255).astype('uint8'), 'RGBA'))
+    o = np.zeros((16, 16, 4)); pix.stamp(o, ['.......GG.......', '......GkkG......', '....GGdccdGG....', '...GddddddddG...', '..GdhHHHHHHhdG..', '..GdhccccccHdG..', '..GdHddddddHdG..', '.GkdHccccddHdkG.', '.GkdHddddddHdkG.', '..GdHcccccdHdG..', '..GdHddddddHdG..', '..GdhHHHHHHhdG..', '...GddddddddG...', '....GGdccdGG....', '......GkkG......', '.......GG.......'], {'G': ('#e8b43c', 4), 'k': ('#7fe3ff', 6), 'd': ('#10244a', 3), 'H': ('#4fc8ff', 3), 'h': ('#c8f4ff', 5), 'c': ('#9ff0ff', 5)}); put('system_interface', Image.fromarray(o.clip(0, 255).astype('uint8'), 'RGBA'))
     return tex
 
 def build_armor():

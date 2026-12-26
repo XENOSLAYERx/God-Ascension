@@ -1,0 +1,18 @@
+// Training Hall: sparring waves for experience, and a duel against your own reflection.
+import { V, add, up, polar, flat, sub, TAU, rnd, pick, wait, now, safe, alive, dist2, burst, trail, wave, snd, psnd, anim, tele, part, flash, mid, groundAt, yawOf, line, bright } from '../core/util.js';
+import { data, run } from '../core/store.js';
+import { g, bar, say, toast } from '../core/text.js';
+import { AUTH } from '../data/content.js';
+import { activity } from './activity.js';
+import { centre } from './realm.js';
+import { addXp, need, essence } from './progress.js';
+import { hidden } from './quests.js';
+import { ts } from './combat.js';
+export const sparring = p => activity(p, 'spar', async c => { const o = centre(data(p), 'training'); safe(() => p.teleport(up(o, .4))); const last = (run(p).last.spar ?? -1e9) + 6000 > now(); run(p).last.spar = now(); toast(p, 'info', 'Sparring', '§fThree rounds. Nobody is really hurt.'); await wait(40); for (let w = 1; w <= 3; w++) { const n = 2 + w; for (let i = 0; i < n; i++) safe(() => { const e = c.dim.spawnEntity(w === 3 && !i ? 'gs:hollow_knight' : pick(['gs:hollow', 'gs:shade']), groundAt(c.dim, up(polar(o, i / n * TAU, 6), 2), 5)); e.nameTag = '§7Sparring partner'; c.mobs.push(e); }); for (let i = 0; i < 260 && c.mobs.some(alive); i++) { await wait(5); if (!c.ok()) return false; } } addXp(p, need(data(p).level) * (last ? .2 : .6)); toast(p, 'done', 'Well fought', last ? '§7Rest between sessions to learn more' : ''); return true; });
+/** The reflection uses the player's own authority, and copies the last ability they used. */
+export const reflection = p => activity(p, 'mirror', async c => {
+  const d = data(p), o = centre(d, 'training'), a = d.auth; safe(() => p.teleport(add(o, V(0, .4, -5)))); await wait(20); const e = c.dim.spawnEntity('gs:hollow_knight', up(o, .4)); c.mobs.push(e); e.nameTag = `§8${p.name}`; safe(() => e.addEffect('health_boost', 20000, { amplifier: 8 + d.rank * 2, showParticles: false })); await wait(2); safe(() => e.getComponent('minecraft:health').resetToMaxValue()); say(p, 'It fights the way that you do. I would call that unfair, but I am not certain to whom.', true); let next = now() + 60; const dmg = 4 + d.rank * 1.1;
+  const hurt = r => { if (dist2(p.location, e.location) < r) safe(() => p.applyDamage(dmg, { cause: 'entityAttack', damagingEntity: e })); };
+  while (alive(e)) { await wait(4); if (!c.ok()) return false; const h = e.getComponent('minecraft:health'); c.msg(`§8${p.name} ${bar(h.currentValue, h.effectiveMax, 'bh', 10)}`, 12); part(c.dim, a + '_trail', mid(e)); if (now() < next) continue; next = now() + 44 + rnd(24); const k = Math.random(), t = { ...p.location }, u = flat(sub(t, e.location)); safe(() => e.setRotation({ x: 0, y: yawOf(u) })); snd(c.dim, 'cast_' + a, e.location, .8, .7); if (k < .4) { tele(c.dim, groundAt(c.dim, up(t, 1), 5), 2.6, 1); await wait(20); burst(c.dim, a, up(t, .5), 3, .8); wave(c.dim, a, t, 6); snd(c.dim, 'hit_' + a, t); if (dist2(p.location, t) < 2.7) safe(() => p.applyDamage(dmg * 1.4, { cause: 'entityAttack', damagingEntity: e })); } else if (k < .75) { for (let i = 0; i < 5; i++) { const q = add(e.location, u, 1.3); safe(() => e.teleport(groundAt(c.dim, up(q, 1), 4))); trail(c.dim, a, up(q, 1)); await wait(2); } anim(e, 'p.heavy1'); await wait(6); hurt(3.4); wave(c.dim, a, e.location, 7); } else { ts(e, 1).guard = now() + 24; flash(c.dim, mid(e), 3, bright(a)); await wait(24); anim(e, 'p.counter'); hurt(3.6); } }
+  hidden(p, 'mirror'); addXp(p, need(d.level) * .8); essence(p, 10); toast(p, 'done', 'You, but better', '§7It bowed first'); return true;
+});
