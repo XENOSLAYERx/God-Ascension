@@ -14,8 +14,8 @@ function unlight(k) { const [d, x, y, z] = k.split('|'); safe(() => { const b = 
 // Scarred ground: the surface turns into the caster's element, then heals from the rim inwards -----------------
 const NAT = /^minecraft:(grass_block|dirt|coarse_dirt|rooted_dirt|podzol|mycelium|stone|granite|diorite|andesite|deepslate|cobblestone|mossy_cobblestone|sand|red_sand|gravel|sandstone|red_sandstone|snow|netherrack|soul_sand|soul_soil|end_stone|terracotta|\w+_terracotta|moss_block|clay|mud|basalt|blackstone|tuff|calcite|stone_bricks|crimson_nylium|warped_nylium|packed_ice|ice)$/;
 const SCAR = { thunder: [['blackstone', 'blue_ice', 'tuff'], 'sea_lantern'], fire: [['blackstone', 'magma', 'basalt', 'netherrack'], 'magma'], water: [['packed_ice', 'prismarine', 'blue_ice'], 'sea_lantern'], nature: [['moss_block', 'rooted_dirt', 'moss_block'], 'verdant_froglight'], light: [['smooth_quartz', 'quartz_block', 'calcite'], 'ochre_froglight'], darkness: [['blackstone', 'sculk', 'black_concrete'], 'crying_obsidian'], war: [['blackstone', 'red_nether_brick', 'netherrack'], 'magma'], earth: [['cobblestone', 'coarse_dirt', 'dripstone_block', 'gravel'], 'shroomlight'], death: [['soul_soil', 'sculk', 'mossy_cobblestone'], 'verdant_froglight'], soul: [['soul_soil', 'light_blue_terracotta', 'tuff'], 'sea_lantern'], space: [['obsidian', 'purple_concrete', 'black_concrete'], 'pearlescent_froglight'], creation: [['smooth_quartz', 'calcite', 'chiseled_quartz_block'], 'glowstone'], destruction: [['blackstone', 'magma', 'deepslate', 'crimson_hyphae'], 'magma'], fate: [['pink_terracotta', 'amethyst_block', 'calcite'], 'pearlescent_froglight'], time: [['cut_sandstone', 'smooth_sandstone', 'warped_planks'], 'glowstone'], void: [['black_concrete', 'obsidian', 'coal_block'], 'crying_obsidian'] };
-const scars = new Map(); let scarT = 0;
-const saveScars = () => { if (now() - scarT < 10) return; scarT = now(); wset('scars', [...scars.entries()].slice(0, 420).map(([k, s]) => [k, s.id, s.st, s.as])); };
+const scars = new Map(); let scarT = 0, scarQ = false;
+const saveScars = () => { if (now() - scarT < 10) { if (!scarQ) { scarQ = true; later(11, () => { scarQ = false; scarT = 0; saveScars(); }); } return; } scarT = now(); wset('scars', [...scars.entries()].slice(0, 420).map(([k, s]) => [k, s.id, s.st, s.as])); };
 const perm = (id, st) => { try { return BlockPermutation.resolve(id.includes(':') ? id : 'minecraft:' + id, st); } catch { } };
 export function scar(dim, a, pos, r, secs = 9) {
   if (!REACT || Q === 0 || scars.size > 340) return; const [P, L] = SCAR[a], o = fl(pos), R = Math.min(9, Math.ceil(r)), list = [], arms = irnd(5, 8), off = rnd(TAU);
@@ -31,7 +31,8 @@ export function scar(dim, a, pos, r, secs = 9) {
     saveScars(); if (!mine.length) return; await wait(secs * 20); mine.sort((p, q) => q[1] - p[1]); for (let i = 0; i < mine.length; i++) { mend(mine[i][0]); if (i % 7 === 6) await wait(2); } scarT = 0; saveScars();
   });
 }
-function mend(k) { const s = scars.get(k); if (!s) return; scars.delete(k); const [d, x, y, z] = k.split('|'); safe(() => { const b = world.getDimension(d).getBlock(V(+x, +y, +z)); if (!b) { scars.set(k, s); return; } if (b.typeId === s.as) b.setPermutation(s.was ?? perm(s.id, s.st)); }); }
+function mend(k) { const s = scars.get(k); if (!s) return; scars.delete(k); const [d, x, y, z] = k.split('|'); safe(() => { const b = world.getDimension(d).getBlock(V(+x, +y, +z)); if (!b) { s.old = true; scars.set(k, s); return; } // unloaded: healTick finishes the job when somebody comes back
+    if (b.typeId === s.as) b.setPermutation(s.was ?? perm(s.id, s.st)); }); }
 /** After a crash or a restart: put out every light and heal every scar that was still open. Waits for unloaded ground. */
 export function healWorld() { for (const k of wget('lights', [])) if (!lit.has(k)) lit.set(k, 'old'); for (const [k, id, st, as] of wget('scars', [])) if (!scars.has(k)) scars.set(k, { id, st, as, old: true }); }
 const ready = k => { const [d, x, y, z] = k.split('|'); return safe(() => world.getDimension(d).isChunkLoaded(V(+x, +y, +z))); };
