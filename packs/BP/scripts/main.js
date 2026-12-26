@@ -16,7 +16,7 @@ import { onTouch, beacon, unmark } from './systems/sites.js';
 import { stopActivity } from './systems/activity.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
-import { enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
+import { strayFollower, enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
 import { menu } from './systems/ui.js';
 import { TABLETS } from './data/quests.js';
 
@@ -66,8 +66,9 @@ world.afterEvents.entityDie.subscribe(({ deadEntity: e, damageSource: s }) => {
   let p = isP(by) ? by : null; if (!p && by) p = safe(() => by.getComponent('minecraft:tameable')?.tamedToPlayer) ?? null; if (!p) { const h = ts(e)?.last; if (h) p = world.getAllPlayers().find(q => q.id === h) ?? null; } if (!p?.isValid || id.startsWith('gs:boss_')) return; const d = data(p); if (!d.awake) return;
   const extra = { burning: safe(() => burning(e)) || (ts(e)?.burn ?? 0) > now() - 20, held: safe(() => held(e)), dead: id }; onKill(p, e); onKillEvent(p, id, extra); const hp = safe(() => e.getComponent('minecraft:health').effectiveMax) ?? 10; if (hp < 4) return; addXp(p, Math.min(140, hp) ** .72 * (.9 + d.level * .1) * (1 + blv(d, 'library') * .1)); if (d.level > 5 && Math.random() < .12 && id.startsWith('gs:')) essence(p, 1);
 });
-world.afterEvents.entityLoad.subscribe(({ entity: e }) => { const id = safe(() => e.typeId) ?? ''; if (!id.startsWith('gs:')) return; orphan(e); if (id.startsWith('gs:god_')) later(3, () => e.isValid && !isPresent(e) && e.remove()); if (id === 'gs:follower') later(3, () => { if (e.isValid && (e.hasTag('gs_temp') || e.dimension.id !== REALM)) e.remove(); }); });
-world.afterEvents.weatherChange.subscribe(({ newWeather }) => setRain(newWeather !== 'Clear')); world.afterEvents.worldLoad.subscribe(() => { safe(() => world.tickingAreaManager.getAllTickingAreas().forEach(x => x.identifier.startsWith('gs_') && world.tickingAreaManager.removeTickingArea(x.identifier))); safe(() => sweepBridges(world, true)); system.runTimeout(() => { for (const p of world.getAllPlayers()) if (!ready.has(p.id)) go(() => join(p)); }, 20); });
+world.afterEvents.entityLoad.subscribe(({ entity: e }) => { const id = safe(() => e.typeId) ?? ''; if (!id.startsWith('gs:')) return; orphan(e); if (id.startsWith('gs:god_')) later(3, () => e.isValid && !isPresent(e) && e.remove()); if (id === 'gs:follower') later(3, () => { if (e.isValid && (e.hasTag('gs_temp') || e.dimension.id !== REALM)) e.remove(); else if (e.isValid) strayFollower(e); }); });
+world.afterEvents.weatherChange.subscribe(({ newWeather }) => setRain(newWeather !== 'Clear'));
+world.afterEvents.worldLoad.subscribe(() => { safe(() => world.tickingAreaManager.getAllTickingAreas().forEach(x => x.identifier.startsWith('gs_') && world.tickingAreaManager.removeTickingArea(x.identifier))); safe(() => sweepBridges(world, true)); system.runTimeout(() => { for (const p of world.getAllPlayers()) if (!ready.has(p.id)) go(() => join(p)); }, 20); });
 // Tickers. Work is spread across ticks, and everything heavy is per player and per second ------------------------
 let T = 0, saveT = 0; const each = f => { for (const p of world.getAllPlayers()) if (ready.has(p.id)) try { f(p); } catch (e) { log('tick', e); } };
 system.runInterval(() => {
