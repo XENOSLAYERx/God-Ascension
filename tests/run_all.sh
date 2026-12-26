@@ -1,0 +1,15 @@
+#!/bin/bash
+# Every suite against real Bedrock servers, WIDTH at a time. Usage: tests/run_all.sh [results-file]
+cd "$(dirname "$0")/.."; R=${1:-/tmp/gs_results.txt}; : > "$R"; W=${WIDTH:-12}; J=()
+add(){ J+=("$1|$2|$3"); }
+for a in thunder fire water nature light darkness war earth death soul space creation destruction fate time void; do add abil $a 100; done
+for b in herald warden vaelkor karthos elyssar aurelion ignara chronael zerakh silence umbraxis; do add bosses $b:moves 100; add bosses $b:win 100; done
+for i in $(seq 0 13); do add scenes $i/14 110; done; for i in 0 1 2 3; do add gods $i/4 90; done; for i in 1 4 8 10; do add menus $i 100; done
+for s in 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9 10-10:0 10.2-10:1 10.2-10:2; do add story $s 170; done
+for s in race+green+soul choir steps+odds lights+honest appointment+letters+discipline+hearth trial; do add sides $s 200; done
+for s in depth slow climb night listen; do add holds $s 190; done
+add realm build1 200; for s in build2 build3 live; do add realm $s 130; done; for s in boot input perf multi dev; do add $s "" 110; done
+for g in ancient_altar:72:56+hidden_shrine:75:165 fallen_village:198:102+celestial_gateway:161:153 forgotten_temple:100:23+ruined_city:145:65 god_fortress:260:100+divine_dungeon:8:232; do add gen $g 90; done
+one(){ IFS='|' read s a t <<< "$2"; n=all$1; o=$(python3 tests/bds.py $n --suite $s --arg "$a" --seconds $t --port $((21000+$1*4)) 2>&1); r=$(grep -o "RESULT.*" <<< "$o" || echo "DID NOT FINISH"); { echo "$s $a: $r"; grep "FAIL\|\[GS\]\|Error\|ERROR" <<< "$o" | grep -v "RESULT\|corrupt save" | cut -c1-400 | sed 's/^/    /'; } >> "$3"; rm -rf /opt/gd/run/$n/worlds; }
+export -f one; for i in "${!J[@]}"; do echo "$i ${J[$i]}"; done | xargs -P "$W" -d '\n' -I{} bash -c 'x="{}"; one "${x%% *}" "${x#* }" "'"$R"'"'
+echo "suites: ${#J[@]}  clean: $(grep -c ', 0 failed' "$R")"; grep -v ', 0 failed' "$R" | head -60

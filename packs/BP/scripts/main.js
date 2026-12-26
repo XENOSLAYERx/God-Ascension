@@ -5,11 +5,12 @@ import { data, run, touch, flush, flushAll, forget, reset } from './core/store.j
 import { pumpToasts, say, remark, toast, g } from './core/text.js';
 import { play, restore, skip, abort, cineButton, inScene } from './systems/cinematic.js';
 import './data/scenes.js';
+import './systems/dev.js';
 import { onHurtBefore, onKill, onDeathNear, swing, dodge, sneakInput, passives, dismiss, sweepMarks, setRain, caster, armed, mainhand, energy, heal, isP, ts, onDodge, burning, held, isBoss, carry, eff } from './systems/combat.js';
 import { cast, cycle, selected, hud, AB } from './abilities/index.js';
 import { sweepBridges } from './abilities/mystic.js';
 import { transform, revert, strip, formTick, jumpInput, flyTick, land, formed } from './systems/transform.js';
-import { bossHurtBefore, bossDied, orphan, fightOf, sendBack, inArena } from './systems/bosses.js';
+import { bossHurtBefore, bossDied, orphan, fightOf, sendBack, inArena, arenaSafety } from './systems/bosses.js';
 import { addXp, vitals, nametag, kit, need, give, count, take, ascend, grant, essence } from './systems/progress.js';
 import { onTouch, beacon, unmark } from './systems/sites.js';
 import { stopActivity } from './systems/activity.js';
@@ -40,7 +41,7 @@ world.beforeEvents.playerLeave.subscribe(({ player: p }) => { flush(p); dismiss(
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { system.runTimeout(() => { if (!world.getAllPlayers().some(q => q.id === playerId)) forget(playerId); }, 20); });
 world.afterEvents.playerDimensionChange.subscribe(({ player: p }) => { land(p); unmark(p); dismissAll(p); if (!inScene(p)) safe(() => p.camera.clear()); });
 // Input ---------------------------------------------------------------------------------------------------
-world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonState: s }) => { const down = s === 'Pressed'; if (inScene(p)) { if (down) cineButton(p, button); return; } if (button === 'Sneak') sneakInput(p, down); else if (button === 'Jump') jumpInput(p, down); });
+world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonState: s }) => { run(p).buttons = true; const down = s === 'Pressed'; if (inScene(p)) { if (down) cineButton(p, button); return; } if (button === 'Sneak') sneakInput(p, down); else if (button === 'Jump') jumpInput(p, down); });
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => { if (!/Attack|Mine|None/.test(String(swingSource ?? 'Attack'))) return; const r = run(p), t = r.swingT; swing(p); if (r.swingT !== t) { if (r.combo % 4 === 3) emit(p, 'combo'); } });
 formed.push(p => emit(p, 'transform'));
 const USE = {
@@ -70,9 +71,9 @@ world.afterEvents.weatherChange.subscribe(({ newWeather }) => setRain(newWeather
 // Tickers. Work is spread across ticks, and everything heavy is per player and per second ------------------------
 let T = 0, saveT = 0; const each = f => { for (const p of world.getAllPlayers()) if (ready.has(p.id)) try { f(p); } catch (e) { log('tick', e); } };
 system.runInterval(() => {
-  T++; each(p => { const r = run(p); if (r.fly) flyTick(p); if (r.dodgeT && r.dodgeT !== r.dodgeSeen) { r.dodgeSeen = r.dodgeT; emit(p, 'dodge'); } });
+  T++; each(p => { const r = run(p); if (!r.buttons && r.wasSneak !== p.isSneaking) { r.wasSneak = p.isSneaking; if (inScene(p)) { if (r.wasSneak) cineButton(p, 'Sneak'); } else sneakInput(p, r.wasSneak); } /* devices that never report buttons */ if (r.fly) flyTick(p); if (r.dodgeT && r.dodgeT !== r.dodgeSeen) { r.dodgeSeen = r.dodgeT; emit(p, 'dodge'); } });
   if (T % 2 === 0) each(p => { const r = run(p); if (T % 10 === 0 || r.heldS !== p.selectedSlotIndex) { r.heldS = p.selectedSlotIndex; r.held = mainhand(p); r.casterHeld = caster(r.held); } hud(p); pumpToasts(p); });
-  if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); }); reapFx(); }
+  if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); }); reapFx(); }
   if (T % 10 === 5) each(sideTick); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) kit(p); }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); }
   if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
 }, 1);

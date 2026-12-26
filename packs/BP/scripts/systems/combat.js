@@ -175,7 +175,7 @@ export function dodge(p) {
 /** Dodge: two quick sneaks. Block: keep sneaking with a divine weapon in hand. */
 export function sneakInput(p, down) {
   const r = run(p), t = now(), touchMode = safe(() => p.inputInfo.lastInputModeUsed) === 'Touch'; if (down || touchMode) { if (t - r.tap <= (touchMode ? 11 : 8) && t - r.tap > 0) { r.tap = -99; if (dodge(p)) return; } r.tap = t; }
-  if (down && armed(p) && data(p).awake) { r.blockT = t; r.blocking = true; later(5, () => { if (r.blocking && p.isValid && p.isSneaking && !r.scene) { data(p).set.body && anim(p, 'p.block', { controller: 'gs.block', stopExpression: '!query.is_sneaking' }); } }); } else if (!down) r.blocking = false;
+  if (down && armed(p) && data(p).awake) { r.blockT = t; r.blocking = true; later(5, () => { if (r.blocking && p.isValid && p.isSneaking && !r.scene) { data(p).set.body && anim(p, 'p.block', { controller: 'gs.block', stopExpression: '!query.is_sneaking' }); } }); } else if (!down) later(2, () => { if (p.isValid && !p.isSneaking) r.blocking = false; }); // sneak is a toggle on many touch layouts: the stance counts, not the finger
 }
 /** Shield ring in front of a blocking player, passive ticking effects: called every 10 ticks. */
 export function passives(p, tick) {

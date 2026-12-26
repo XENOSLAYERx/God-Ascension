@@ -35,13 +35,13 @@ export async function challenge(p, id, o = {}) {
     for (const q of (f ? [...f.party.values()] : party)) if (q.isValid) { safe(() => q.stopMusic()); safe(() => q.fogSettings.remove('gs:fight')); if (ar && inArena(q) && alive(q)) sendBack(q); } if (ar) later(40, () => freeArena(ar)); }
 }
 export const living = f => [...f.party.values()].filter(q => q.isValid && alive(q) && q.dimension.id === f.dim.id && dist(q.location, f.home) < 90);
+/** Twice a second, whatever the boss is doing: nobody is lost over the edge of an arena, not even the boss. */
+export function arenaSafety(p) { const f = fightOf(p); if (!f?.ar || f.over || !alive(p) || p.dimension.id !== f.dim.id) return; if (p.location.y < f.c.y - 12) { run(p).nofall = now() + 60; safe(() => p.teleport(up(add(f.c, V(0, 0, -8)), 1))); hurt(f, p, 4); } const e = f.e; if (alive(e) && (e.location.y < f.c.y - 8 || dist2(e.location, f.c) > f.R + 6)) safe(() => e.teleport(f.c)); }
 async function loop(f) {
   const { e, def } = f; let empty = 0; nextPhase(f);
   while (true) {
     await wait(4); const L = living(f); if (!alive(e) || f.killed) { if (f.killed) { await finish(f, L); return true; } return false; }
     if (!L.length) { if (++empty > 25) { return false; } continue; } empty = 0; if (now() - f.t0 > 20 * 900) return false;
-    for (const q of L) if (f.ar && q.location.y < f.c.y - 12) { run(q).nofall = now() + 60; safe(() => q.teleport(up(add(f.c, V(0, 0, -8)), 1))); hurt(f, q, 4); }
-    if (f.ar && (e.location.y < f.c.y - 8 || dist2(e.location, f.c) > f.R + 6)) safe(() => e.teleport(f.c));
     const h = hpct(e), nx = def.phases[f.phase + 1]; if (nx && h <= nx.at) { await transition(f); continue; }
     if (f.staggered > now() || f.busy) continue; if (now() > (f.next ?? 0)) { f.busy = true; await act(f, L); f.busy = false; const ph = def.phases[f.phase]; f.next = now() + rnd(...(ph.gap ?? [26, 44])) * (f.enraged ? .6 : 1); if (!f.enraged && now() - f.t0 > (def.enrage ?? 240) * 20) enrage(f); }
   }
