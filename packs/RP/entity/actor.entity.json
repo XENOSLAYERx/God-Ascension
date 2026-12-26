@@ -4,7 +4,8 @@
   "description": {
    "identifier": "gs:actor",
    "materials": {
-    "default": "entity_emissive_alpha"
+    "default": "entity_emissive_alpha",
+    "ghost": "entity_alphablend"
    },
    "textures": {
     "god_vaelkor": "textures/gs/entity/god_vaelkor",

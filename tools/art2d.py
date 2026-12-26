@@ -189,7 +189,7 @@ def build_particles():
     for k, o in G.items(): put(k, white(o))
     save(at, f'{RP}/textures/gs/particle/atlas.png')
     # sigils, one per authority
-    S = Image.new('RGBA', (512, 512)); r128 = 128
+    S = Image.new('RGBA', (1024, 1024)); r256 = 256
     for i, (k, a) in enumerate(AUTH.items()):
         im = Image.new('L', (512, 512)); d = ImageDraw.Draw(im); R = rng('sig', k); cx = 256
         def poly(n, r, rot=0, w=8, step=1):
@@ -206,17 +206,9 @@ def build_particles():
         ring(76, 7)
         core = sprite(IC[{'thunder': 'dash', 'fire': 'dive', 'water': 'wave', 'nature': 'flower', 'light': 'flare', 'darkness': 'eclipse', 'war': 'muster', 'earth': 'crystal', 'death': 'skull', 'soul': 'ghost', 'space': 'star', 'creation': 'genesis', 'destruction': 'burst', 'fate': 'mark', 'time': 'clock', 'void': 'hole'}[k]], ('#ffffff',)*3, outline=False)
         im.paste(core.split()[3].resize((120, 120), Image.NEAREST), (196, 196))
-        g = np.array(im.resize((64, 64), Image.BOX)); hard = g > 95; P_ = np.pad(hard, 1); nb = P_[:-2, 1:-1] | P_[2:, 1:-1] | P_[1:-1, :-2] | P_[1:-1, 2:]; al = np.where(hard, 255, np.where(nb, 80, 0)).repeat(2, 0).repeat(2, 1)
-        o = np.full((r128, r128, 4), 255, 'uint8'); o[..., 3] = al.clip(0, 255); S.paste(Image.fromarray(o, 'RGBA'), (i % 4*128, i//4*128)); CELL['sig_'+k] = (i % 4*128, i//4*128)
+        g = np.array(im.resize((128, 128), Image.BOX)); hard = g > 95; P_ = np.pad(hard, 1); nb = P_[:-2, 1:-1] | P_[2:, 1:-1] | P_[1:-1, :-2] | P_[1:-1, 2:]; al = np.where(hard, 255, np.where(nb, 80, 0)).repeat(2, 0).repeat(2, 1)
+        o = np.full((r256, r256, 4), 255, 'uint8'); o[..., 3] = al.clip(0, 255); S.paste(Image.fromarray(o, 'RGBA'), (i % 4*256, i//4*256)); CELL['sig_'+k] = (i % 4*256, i//4*256)
     save(S, f'{RP}/textures/gs/particle/sigils.png')
-    B = Image.new('RGBA', (128, 128))  # 4 lightning columns, 32x128
-    for i in range(4):
-        R = rng('bolt', i); im = Image.new('L', (128, 512)); d = ImageDraw.Draw(im); p = [(64, 0)]
-        for y in range(40, 513, 40): p.append((64+R.randint(-38, 38) if y < 500 else 64, y))
-        d.line(p, fill=255, width=12, joint='curve')
-        for j in range(3): x, y = p[R.randrange(2, 10)]; d.line([x, y, x+R.choice((-1, 1))*40, y+50, x+R.choice((-1, 1))*55, y+95], fill=190, width=6)
-        g = np.array(im.resize((16, 64), Image.BOX)); hard = g > 110; P_ = np.pad(hard, 1); nb = P_[:-2, 1:-1] | P_[2:, 1:-1] | P_[1:-1, :-2] | P_[1:-1, 2:]; al = np.where(hard, 255, np.where(nb, 110, 0)).repeat(2, 0).repeat(2, 1); o = np.full((128, 32, 4), 255, 'uint8'); o[..., 3] = al.clip(0, 255); B.paste(Image.fromarray(o, 'RGBA'), (i*32, 0))
-    save(B, f'{RP}/textures/gs/particle/bolts.png')
 
 BLOCKS = {}
 def build_blocks():

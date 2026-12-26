@@ -134,18 +134,19 @@
    "geometry": "Array.geo[query.property('gs:kind')]",
    "materials": [
     {
-     "*": "Material.default"
+     "*": "query.property('gs:ghost') ? Material.ghost : Material.default"
     }
    ],
    "textures": [
     "Array.tex[query.property('gs:kind')]"
    ],
    "color": {
-    "r": "query.property('gs:shadow') ? 0.03 : 1.0",
-    "g": "query.property('gs:shadow') ? 0.03 : 1.0",
-    "b": "query.property('gs:shadow') ? 0.03 : 1.0",
-    "a": 1.0
-   }
+    "r": "query.property('gs:shadow') ? 0.03 : query.property('gs:r')",
+    "g": "query.property('gs:shadow') ? 0.03 : query.property('gs:g')",
+    "b": "query.property('gs:shadow') ? 0.03 : query.property('gs:b')",
+    "a": "query.property('gs:ghost') ? 0.5 + math.sin(query.life_time * 160) * 0.08 : 1.0"
+   },
+   "ignore_lighting": "query.property('gs:ghost')"
   },
   "controller.render.gs.fx": {
    "arrays": {

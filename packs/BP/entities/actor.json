@@ -29,6 +29,38 @@
      "default": false,
      "client_sync": true
     },
+    "gs:ghost": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "gs:r": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "gs:g": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
+    "gs:b": {
+     "type": "float",
+     "range": [
+      0.0,
+      1.0
+     ],
+     "default": 1.0,
+     "client_sync": true
+    },
     "gs:pose": {
      "type": "int",
      "range": [

@@ -1,6 +1,7 @@
 // Targeting, the damage pipeline, melee combos, dodge, block and counter, authority passives.
 import { world, system, TextPrimitive, EquipmentSlot, ItemStack } from '@minecraft/server';
 import { V, add, sub, mul, norm, flat, dist, dist2, dot, up, right, rnd, irnd, pick, clamp, now, go, wait, later, safe, log, alive, hp, mid, part, burst, trail, aura, wave, flash, ringb, dots, line, circle, snd, psnd, anim, fx, polar, TAU, bright, Cause } from '../core/util.js';
+import { impact, cut, struck, undone, echo, chunks, pillar, halo as haloAt, punch, light } from '../core/vfx.js';
 import { data, run, has, buff, buffv, touch } from '../core/store.js';
 import { remark, g } from '../core/text.js';
 import { AUTH } from '../data/content.js';
@@ -56,7 +57,7 @@ export function power(p) {
 export const mainhand = p => safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)?.typeId);
 // Floating damage numbers ------------------------------------------------
 let shown = 0;
-export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) return; try { const t = new TextPrimitive(V(pos.x + rnd(-.4, .4), pos.y + rnd(.2), pos.z + rnd(-.4, .4)), text); t.timeLeft = .7; t.visibleTo = [p]; t.depthTest = false; t.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 }; t.scale = 1.1; shown++; world.primitiveShapesManager.addText(t, p.dimension); let i = 0; const h = system.runInterval(() => { try { if (++i > 6) { system.clearRun(h); shown--; t.remove(); } else t.setLocation(up(t.location, .12)); } catch { if (i <= 6) { shown--; i = 99; } system.clearRun(h); } }, 2); } catch { } }
+export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) return; try { const t = new TextPrimitive(V(pos.x + rnd(-.4, .4), pos.y + rnd(.2), pos.z + rnd(-.4, .4)), text); t.timeLeft = .7; t.visibleTo = [p]; t.depthTest = false; t.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 }; t.scale = clamp(1 + (parseFloat(String(text).replace(/§./g, '')) || 0) / 60, 1.1, 2.6); shown++; world.primitiveShapesManager.addText(t, p.dimension); let i = 0; const h = system.runInterval(() => { try { if (++i > 6) { system.clearRun(h); shown--; t.remove(); } else t.setLocation(up(t.location, .12)); } catch { if (i <= 6) { shown--; i = 99; } system.clearRun(h); } }, 2); } catch { } }
 // Damage ------------------------------------------------------------------
 export let dealing = null; const dealt = new Map();
 /** All divine damage. amt is the base value; the caster's power, passives, marks and evolutions are applied here. */
@@ -69,6 +70,7 @@ export function hit(p, e, amt, o = {}) {
     if (a === 'void') { k *= 1 + (1 - d.energy / maxEnergy(p)) * .4; } if (a === 'war') k *= 1 + Math.min(10, r.blood ?? 0) * .03;
     let cc = .06 + (a === 'fate' ? .16 : 0) + buffv(p, 'luck', 0); if (o.crit || Math.random() < cc) { crit = true; k *= a === 'fate' && evo(p, 0) ? 2.1 : 1.7; }
   }
+  if (!isBoss(e) && !isP(e) && !o.raw) k *= 1.5; // mortal things break when a god touches them; the great fights keep their balance
   let n = amt * k; if (isBoss(e) && o.bossCut) n = Math.min(n, o.bossCut * hp(e).effectiveMax);
   if (has(p, 'embrace') && !o.dot) { n *= 3; delete r.buff.embrace; safe(() => p.removeEffect('invisibility')); m.silent = now() + 20; flash(p.dimension, mid(e), 2, RGB.darkness[0]); snd(p.dimension, 'crit', e.location); }
   return strike(p, e, n, crit, o);
@@ -77,7 +79,7 @@ export function strike(p, e, n, crit, o = {}) {
   const h = hp(e); if (!h) return 0; const before = h.currentValue; dealing = p; let ok = false; try { ok = e.applyDamage(n, { cause: o.cause ?? (isP(p) ? Cause.entityAttack : Cause.magic), damagingEntity: p }); } catch (x) { log('dmg', x); } finally { dealing = null; }
   if (!ok && alive(e) && !(ts(e)?.guard > now())) { // refused by hurt immunity: rapid hits still count
     const eff_ = n * scaleFor(e, p); if (before - eff_ > 1) safe(() => h.setCurrentValue(before - eff_)); else { safe(() => h.setCurrentValue(1)); later(11, () => { if (alive(e) && p.isValid) { dealing = p; try { e.applyDamage(1000, { cause: Cause.magic, damagingEntity: p }); } finally { dealing = null; } } }); } }
-  if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) procs(p, e, n, o); }
+  if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) { const a = o.auth ?? data(p).auth; if (a) struck(p.dimension, a, mid(e), crit ? 2 : n > 14 ? 1 : 0); procs(p, e, n, o); if (isBoss(e)) wrath(p, 1); } }
   if (isP(p)) ts(e, 1).last = p.id; if (o.kb) shove(e, sub(e.location, o.from ?? p.location), o.kb, o.lift ?? .35); return n;
 }
 const scaleFor = (e, p) => bossScale.get(e.id)?.(p) ?? 1; export const bossScale = new Map();
@@ -98,8 +100,16 @@ function procs(p, e, n, o) {
   const L = m.tether; if (L && L.until > t && !o.linked) { for (const x of L.set) if (x.id !== e.id && alive(x)) { line(dim, 'soul', mid(e), mid(x), 1.1); strike(p, x, n * L.share, false, { linked: true, dot: true }); } }
   if (m.dread && m.dread.until > t) m.dread.sum += n; if (m.omen) m.omen.sum += n;
 }
+/** Wrath: earned by fighting. When it is full, the next power begins an Overdrive by itself. */
+export function wrath(p, n) { const r = run(p), d = data(p); if (!d.auth || has(p, 'overdrive')) return; const w = r.wrath ?? 0; r.wrath = clamp(w + n, 0, 100); if (w < 100 && r.wrath >= 100) { psnd(p, 'energy_full', .8, .7); haloAt(p.dimension, d.auth, up(p.location, 1), 3); r.msg = { t: now() + 50, m: '§6§lYour wrath is full. §eCast anything.' }; } }
+export function overdrive(p, ticks = 240) {
+  const r = run(p), a = data(p).auth, dim = p.dimension; r.wrath = 0; buff(p, 'overdrive', ticks, 1); buff(p, 'might', ticks, .4); eff(p, 'speed', ticks, 1); impact(dim, a, p.location, 5, 2, { noscar: true }); snd(dim, 'boss_enrage', p.location, .6, 1.4); snd(dim, 'ult_charge', p.location, .7, 1.5); punch(p, 12); shakeNear(p, p.location, .4, .4); safe(() => p.onScreenDisplay.setTitle('§6§lOVERDRIVE', { subtitle: '§ePowers are free. Do not hold back.', fadeInDuration: 2, stayDuration: 26, fadeOutDuration: 10 })); area(p, p.location, 5, 6, { kb: 1.6, lift: .4 });
+  go(async () => { for (let t = 0; t < ticks && p.isValid; t += 6) { aura(p.dimension, a, up(p.location, 1)); if (t % 24 === 0) { haloAt(p.dimension, a, up(p.location, 1), 2.2); wave(p.dimension, a, p.location, 3); } await wait(6); } });
+}
+const CALL = { 3: ['§eTRIPLE', 1], 5: ['§6MASSACRE', 1.1], 8: ['§6§lDIVINE FURY', 1.2], 12: ['§c§lCATACLYSM', 1.3], 20: ['§d§lGOD AMONG MORTALS', 1.5] };
+export const slain = []; // called with every kill: (p, e, streak)
 export function onKill(p, e) {
-  const d = data(p), r = run(p), a = d.auth; d.stats.kills++; r.streak = (r.streakT ?? 0) > now() ? (r.streak ?? 0) + 1 : 1; r.streakT = now() + 200; if (r.streak === 8) remark(p, 'streak'); else if (hp(e)?.effectiveMax > 90) remark(p, 'bigkill'); else if (Math.random() < .06) remark(p, 'kill');
+  const d = data(p), r = run(p), a = d.auth; d.stats.kills++; r.streak = (r.streakT ?? 0) > now() ? (r.streak ?? 0) + 1 : 1; r.streakT = now() + 130; wrath(p, 7); if (a) { const h = hp(e)?.effectiveMax ?? 10; undone(p.dimension, a, e.location, h > 60); energy(p, 2); } const call = CALL[r.streak]; if (call) { r.msg = { t: now() + 40, m: `${call[0]} §r§f×${r.streak}` }; psnd(p, 'crit', .7, call[1]); if (r.streak >= 5) safe(() => p.onScreenDisplay.setTitle(' ', { subtitle: `${call[0]} §r§f×${r.streak}`, fadeInDuration: 1, stayDuration: 20, fadeOutDuration: 8 })); } slain.forEach(f => safe(() => f(p, e, r.streak))); if (r.streak === 8) remark(p, 'streak'); else if (hp(e)?.effectiveMax > 90) remark(p, 'bigkill'); else if (Math.random() < .06) remark(p, 'kill');
   if (a === 'war' && evo(p, 0)) for (const b of ['might', 'taunt', 'banner']) if (has(p, b)) r.buff[b].until += 40; if (a === 'darkness' && evo(p, 0) && (ts(e)?.silent ?? 0) > now()) delete r.cd.darkness_embrace;
 }
 /** Reaper's Tithe reacts to every death nearby, not only the player's kills. */
@@ -153,23 +163,28 @@ export function swing(p) {
   later(3, () => { arc(p, a, i); const reach = 3.2 + (i === 3 ? .8 : 0); let c = 0; for (const e of cone(p, reach, .45)) { if (c++ > 5) break; if ((ts(e)?.meleeT ?? 0) > t) continue; hit(p, e, i === 3 ? 4.2 : 2.4, { kb: i === 3 ? 1.4 : .25, lift: i === 3 ? .4 : .12 }); burst(dim, a, mid(e)); snd(dim, 'hit', e.location, .4, rnd(.9, 1.2)); energy(p, 1.5); } });
 }
 export function cone(p, r, c = .5) { const f = flat(p.getViewDirection()); return foes(p, add(p.location, f, r * .5), r, 10).filter(e => dist2(e.location, p.location) < 1.3 || dot(f, flat(sub(e.location, p.location))) > c); }
-function arc(p, a, i) { const f = flat(p.getViewDirection()), rr = right(f), o = up(p.location, 1.15), s = i % 2 ? -1 : 1; for (let k = -3; k <= 3; k++) { const q = k / 3; trail(p.dimension, a, add(add(add(o, f, 2.1 - q * q * .6), rr, q * 1.7), V(0, 1, 0), i === 2 ? q * .9 : q * .5 * s)); } if (i === 3) wave(p.dimension, a, add(p.location, f, 1.6), 4); }
+/** The cut of each combo step: two level sweeps, a rising cut, and a cross that breaks the ground. */
+function arc(p, a, i) {
+  const f = flat(p.getViewDirection()), dim = p.dimension, o = up(p.location, 1.15), k = run(p).form ? 1.35 : 1, L = add(o, f, .5);
+  if (i < 2) cut(dim, a, L, f, 2.9 * k, { flip: i === 1 }); else if (i === 2) cut(dim, a, add(up(o, .3), f, 1.1), f, 2.7 * k, { v: true }); else { cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: 40 }); cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: -40 }); impact(dim, a, add(p.location, f, 2.4), 2.4 * k, 1, { noscar: true }); }
+  if (run(p).form && data(p).rank >= 4) { const y = { ...L }; go(async () => { for (let j = 1; j <= 5; j++) { cut(dim, a, add(y, f, j * 1.7), f, 2.2 + j * .15, { life: .2, v: i === 2 }); for (const e of foes(p, add(y, f, j * 1.7), 1.9, 5)) if ((ts(e, 1).cutT ?? 0) < now()) { ts(e).cutT = now() + 8; hit(p, e, 2.2, { kb: .3 }); } await wait(1); } }); } // in divine form every swing throws its edge forward
+}
 export function heavy(p) {
   const r = run(p), d = data(p), a = d.auth ?? 'soul', dim = p.dimension; if ((r.cd.heavy ?? 0) > now()) return; r.cd.heavy = now() + 24; energy(p, -8); r.lock = now() + 14; r.combo = 0; const alt = r.alt = !r.alt; d.set.body && anim(p, alt ? 'p.heavy1' : 'p.heavy2'); snd(dim, 'swing_heavy', p.location, .8);
-  later(9, () => { r.heavyT = now() + 6; const c = add(p.location, flat(p.getViewDirection()), 2); wave(dim, a, c, 6); burst(dim, a, up(c, .6), 2, .8); snd(dim, 'hit_heavy', c, .8); shakeNear(p, c, .22, .25); for (const e of foes(p, c, 3.6, 10)) { hit(p, e, 7.5, { kb: 1.8, lift: .5 }); ts(e, 1).vuln = now() + 60; crack(e); } });
+  later(9, () => { r.heavyT = now() + 6; const c = add(p.location, flat(p.getViewDirection()), 2); impact(dim, a, c, 3.6, 2, { noscar: d.rank < 4 }); cut(dim, a, add(up(p.location, 1.4), flat(p.getViewDirection()), 1.4), p.getViewDirection(), 3.4, { v: true }); snd(dim, 'hit_heavy', c, .8); shakeNear(p, c, .22, .25); for (const e of foes(p, c, 3.6, 10)) { hit(p, e, 7.5, { kb: 1.8, lift: .5 }); ts(e, 1).vuln = now() + 60; crack(e); } });
 }
 export const cracked = new Map(); /** boss stagger meter is fed by heavy hits and counters */ const crack = (e, n = 1) => cracked.get(e.id)?.(n);
 export { crack as stagger };
 export function shakeNear(p, pos, i, d = .4, r = 24) { for (const q of p.dimension.getPlayers({ location: pos, maxDistance: r })) if (data(q).set.shake) safe(() => q.camera.addShake({ intensity: Math.min(1, i), duration: d, type: 'Positional' })); }
 function counter(p, by) {
-  const d = data(p), r = run(p), a = d.auth ?? 'soul', dim = p.dimension; d.stats.parries++; touch(p); r.iframe = now() + 12; r.blockT = -99; energy(p, 18); snd(dim, 'parry', p.location); flash(dim, up(p.location, 1.2), 3, bright(a)); ringb(dim, up(p.location, 1.2), 4, bright(a)); d.set.body && anim(p, 'p.counter'); remark(p, 'parry', 700);
+  const d = data(p), r = run(p), a = d.auth ?? 'soul', dim = p.dimension; d.stats.parries++; touch(p); r.iframe = now() + 12; r.blockT = -99; energy(p, 18); snd(dim, 'parry', p.location); wrath(p, 12); punch(p, 10, .35); impact(dim, a, up(p.location, .2), 3.2, 1, { noscar: true }); ringb(dim, up(p.location, 1.2), 4, bright(a)); for (const e of foes(p, p.location, 8, 10)) eff(e, 'slowness', 24, 4); d.set.body && anim(p, 'p.counter'); remark(p, 'parry', 700);
   if (!alive(by)) return; const x = by; hit(p, x, 8, { kb: 2.2, lift: .45 }); eff(x, 'slowness', 40, 4); ts(x, 1).vuln = now() + 80; crack(x, 3); onParry.forEach(f => f(p, x));
 }
 export const onParry = [], onDodge = [];
 export function dodge(p) {
   const r = run(p), d = data(p), t = now(); if (!d.awake || r.scene || (r.cd.dodge ?? 0) > t || r.lock > t + 6 || d.energy < 8 || p.isFlying) return false; r.cd.dodge = t + 18; energy(p, -8); r.iframe = t + 9; r.dodgeT = t; const m = safe(() => p.inputInfo.getMovementVector(), { x: 0, y: 0 }), f = flat(p.getViewDirection()), rr = right(f);
   let dir = Math.hypot(m.x, m.y) > .1 ? norm(add(mul(f, m.y), rr, -m.x)) : mul(f, -1); const k = Math.abs(m.x) > Math.abs(m.y) ? (m.x > 0 ? 'l' : 'r') : m.y > .1 ? 'f' : 'b'; d.set.body && anim(p, 'p.dodge_' + k); const v = p.getVelocity(); p.applyImpulse(V(dir.x * 1.05 - v.x * .5, p.isOnGround ? .16 : .02, dir.z * 1.05 - v.z * .5));
-  const a = d.auth ?? 'soul'; snd(p.dimension, 'dodge', p.location, .6); for (let i = 0; i < 4; i++) later(1 + i * 2, () => p.isValid && trail(p.dimension, a, up(p.location, .9))); d.stats.dodges++; r.blocking = false;
+  const a = d.auth ?? 'soul'; snd(p.dimension, 'dodge', p.location, .6); echo(p, a, 8); wave(p.dimension, a, p.location, 2.6); for (let i = 0; i < 4; i++) later(1 + i * 2, () => p.isValid && trail(p.dimension, a, up(p.location, .9))); d.stats.dodges++; r.blocking = false;
   for (const e of foes(p, p.location, 4, 4)) if ((ts(e)?.windup ?? 0) > t) { energy(p, 14); psnd(p, 'sys_tick', .8, 1.5); onDodge.forEach(q => q(p, e)); break; } return true;
 }
 /** Dodge: two quick sneaks. Block: keep sneaking with a divine weapon in hand. */
