@@ -23,17 +23,22 @@ Realms: activate the packs on the world, then upload it. Dedicated server: unzip
 | Tap **Sneak** twice | Dodge; nothing can hurt you during it |
 | Hold **Sneak** (or leave it on) | Block. Raise it just before a blow lands to counter |
 | **Jump, then Jump** in the air (rank *God* and later) | Fly; Sneak to descend |
+| **Sneak + Jump** (rank *Demigod* and later) | Leap over houses |
+| Fall from high up | Meteor landing |
+| Keep sprinting | Divine speed |
+| In flight: **Sneak** while looking down | Dive |
+| Pilgrims kneeling around you: cast, sneak, or tap one | Bless them |
 | *Sigil* items | Each casts one ability, for one-tap casting from the hotbar |
 | In a cinematic: **Jump** / **Sneak twice** | Faster / skip |
 
 ## If something looks wrong
 * `/gs:fix` puts camera, controls, items and form back in order. `/gs:skip` ends a cinematic. `/gs:menu` opens the System. They work without cheats.
 * Everything is purple and black, or enemies are invisible: the resource pack is not active.
-* The phone is slow: **Divine System → Settings**, and turn off camera shake, damage numbers, or set cinematics to Short.
+* The phone is slow: **Divine System → Settings → Effects: Light** (or Minimal). It also helps to turn off camera shake, damage numbers, or set cinematics to Short.
 
 ## For creators and reviewers
 With cheats on, jump anywhere with `/scriptevent gs:dev <what> <value>`:
 
-`rank 7` · `level 40` · `authority void` · `evolve 1` · `chapter 5` · `essence 500` · `points 20` · `followers 5` · `items` · `boss vaelkor` · `scene rank_10` · `reset`
+`rank 7` · `level 40` · `authority void` · `evolve 1` · `chapter 5` · `essence 500` · `points 20` · `followers 5` · `items` · `believers 50` · `pilgrims 7` · `prayer rain` · `praise ult` · `wrath` · `boss vaelkor` · `scene rank_10` · `reset`
 
 Use `scene x` or `boss x` to list every name. `reset` erases your progress.

@@ -45,6 +45,22 @@ Three are offered to each player at the shrine in chapter 2; another can be clai
 
 Each Authority has three trials: one in the ordinary world that asks you to use it the way its god would, one in an arena that opens its evolution, and one that earns its divine weapon.
 
+## Feeling like a god
+* **Wrath and Overdrive.** Fighting fills your wrath. When it is full, your next power starts twelve seconds in which everything is free, faster and stronger.
+* **Leap** (Sneak + Jump, from rank 3) carries you over houses. **Falling** from a height ends in a meteor landing that hurts what is under you, and never you.
+* **Divine speed.** Keep sprinting: the world smears, and weak things in the way are thrown aside. In flight, sneak while looking down to **dive**.
+* **Weak monsters kneel** when you come near. Bosses and strong ones do not.
+* **Your giant.** In ultimates and transformations, an enormous ghostly figure of your god stands behind you and strikes with you.
+* **The world answers.** Powers crack and scorch natural ground and cast real light. Both heal after a few seconds, also after a restart. Chests, builds and anything that is not natural ground are never touched.
+* **Effects.** Every Authority has its own hand-made animated set: blasts, smoke, rings, slashes, rays, cracks, vortices, columns and flames, with beams, shockwaves and camera kicks on top. **Settings → Effects** has Full, Light and Minimal for slower phones.
+
+## Being worshipped
+* **Crowds.** Villagers and followers who see you use your powers stop, stare, kneel, cheer, clap, dance and shout about it, with voices and with words over their heads. A spell gets a gasp; an ultimate, a won boss fight or a new rank gets the whole crowd.
+* **Believers.** Everybody who sees you may start to believe. Ten milestones, from 5 to 5,000 believers, each make you 3% stronger for good.
+* **Pilgrims** walk to wherever you are, kneel and ask for a blessing. Cast, sneak or touch one of them to bless them all; they leave gifts.
+* **Prayers** reach you anywhere: rain, a sick child, a beast at the door. Answer from the first page of the System.
+* **Coming home.** Followers line the way to greet you, and gather to sing for you. Their hymn strengthens you for a while.
+
 ## Combat
 Four-hit combos, heavy blows that break guards, dodging, blocking and perfect counters, energy, cooldowns, stagger meters. Red ground is about to be hit; green ground is safe. Eleven bosses (The Herald, The Warden, Vaelkor, Karthos, Elyssar, Aurelion, Ignara, Chronael, Zerakh, Umbraxis and The First Silence) have phases, their own patterns, dialogue, an enraged state, introductions, deaths and loot. Friends standing close join your fight and are rewarded too.
 
@@ -69,4 +85,5 @@ Eight kinds of ancient place generate naturally: altars, shrines, fallen village
 * **First-person animation.** Full-body animations show in third person, in cinematics and to other players; in first person you see the hand, the weapon and the effects.
 * **Changing the player's model.** Transformations are worn regalia (wings, halos, crowns, weapons) with auras and movement animations. This keeps your own skin.
 * **Voices.** Characters speak in text with short synthesised voice sounds.
-* **Destruction.** Ultimates throw effect debris and never break your builds.
+* **Destruction.** Ultimates throw effect debris and scar natural ground for a few seconds. They never break your builds.
+* **Giant gods and speech.** The giants are real models, seen from outside your body, so ultimates pull the camera back for a moment to show them. People speak in text over their heads, with crowd voices made for this add-on.
