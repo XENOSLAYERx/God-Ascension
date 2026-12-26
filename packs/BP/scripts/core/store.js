@@ -6,8 +6,8 @@ export const VERSION = 2;
 const fresh = () => ({
   v: VERSION, intro: 0, awake: false, level: 1, xp: 0, rank: 1, pts: 0, attr: { might: 0, vitality: 0, spirit: 0, swiftness: 0 }, energy: 60, essence: 0, faith: 50,
   auth: null, auths: {}, seen: {}, scenes: {}, titles: ['mortal'], title: 'mortal', gods: {}, story: { ch: 1, step: 0, n: 0, flags: {} }, side: {}, hidden: {}, trials: {}, boss: {}, sites: {}, lore: [],
-  realm: null, followers: [], nextF: 1, stats: { kills: 0, casts: 0, dodges: 0, parries: 0, miracles: 0, deaths: 0, transforms: 0 }, back: null, stash: null,
-  set: { cine: 'full', speed: 1, first: true, shake: true, nums: true, body: true, hud: true, pvp: false, music: true, voice: true, combatcam: true, fly: true, touchhelp: true },
+  realm: null, followers: [], nextF: 1, stats: { kills: 0, casts: 0, dodges: 0, parries: 0, miracles: 0, deaths: 0, transforms: 0 }, back: null, stash: null, fame: { n: 0, m: 0, id: Math.floor(Math.random() * 1e6) }, prayer: null,
+  set: { cine: 'full', speed: 1, first: true, shake: true, nums: true, body: true, hud: true, pvp: false, music: true, voice: true, combatcam: true, fly: true, touchhelp: true, fx: 2, react: true, crowd: true, leap: true, haste: true, press: true },
 });
 /** Older saves are upgraded in place: every field that a newer version adds gets its default. */
 export function migrate(d) {

@@ -101,6 +101,18 @@ def follower(k):
         if k == 'guardian': B('leftArm', (8.5, 9, -4), (1, 12, 9), ('plate', robe, trim, 'bt'))
         else: B('cape', (-6, 1, 3.4), (12, 22, 0), S('cape', 12, 22, trim if k == 'knight' else '#8a1a1a', '#d8a436', 'light', '#ffe9a8', k == 'champion'), (7, 0, 0), (0, 23, 3.4))
     return m
+def folk(k):
+    robe, trim, sk, hr, face, hs, prop = LOOKS[k]; m = Model('gs.follower_'+k, vis=(3, 3, 1)); rig(m); B = m.cube; [(m.bones.pop(x), m.order.remove(x)) for x in ('wingL2', 'wingR2', 'wingL', 'wingR')]
+    B('head', (-4, 24, -4), (8, 8, 8), ('wrap', ('hair', hr), ('face', face, sk, hr, '#4a7a4a', trim)))
+    if hs: B('head', (-5, 24, -5), (10, 9, 10), ('bangs', hr, hs))
+    if hs == 'long': B('head', (-4, 14, 4.2), (8, 12, 1), ('cloth', hr, None))
+    body(m, 'robe', robe, trim, sk, (trim, trim, '#2a1a10'), 'light')
+    if k == 'pilgrim': B('head', (-5, 26, -5), (10, 8, 10), ('bangs', robe, 'long')); B('head', (-9, 31, -9), (18, 1, 18), ('cloth', '#c8a860', '#8a6a3a')); B('head', (-4, 32, -4), (8, 3, 8), ('cloth', '#b89850', '#8a6a3a')); B('body', (-4, 13, 3), (8, 9, 5), ('cloth', '#7a5a3a', '#c8a860'))
+    if k == 'mother': B('head', (-5, 32, -5), (10, 2, 10), ('cloth', '#e8a0c0', '#fff0b8')); B('body', (-5, 14, -5), (10, 5, 3), ('cloth', '#f0e4c8', '#c86a8a'))
+    if k == 'elder': B('head', (-3, 18, -5.2), (6, 7, 2), ('cloth', hr, None)); B('body', (-6, 20, -4), (12, 4, 8), ('cloth', trim, robe))
+    if k == 'singer': B('head', (-5, 31, -5), (10, 1, 10), ('gold', trim)); B('cape', (-6, 1, 3.4), (12, 22, 0), S('cape', 12, 22, '#a83a5a', trim, 'light', '#ffe9a8', True), (7, 0, 0), (0, 23, 3.4))
+    if prop in ('cane', 'lantern', 'banner'): weapon(m, 'staff', {'cane': ('#8a6a3a', '#6a4a2a', '#4a3018'), 'lantern': ('#ffd98a', '#c89040', '#5a4020'), 'banner': ('#fff0b8', trim, '#5a2a3a')}[prop])
+    return m
 def hollow(kind):
     m = Model('gs.'+kind, vis=(4, 4, 1.4)); rig(m); B = m.cube; v, p = '#241a38', '#b06aff'; bn = '#cfc4dc'
     if kind == 'choirling':
@@ -199,6 +211,7 @@ def all_models():
     ms = {'god_'+k: god(k) for k in GODS}; ms['silence'] = silence(); ms['colossus'] = colossus(); ms['dragon'] = dragon(); ms['thornwolf'] = wolf(); ms['golem'] = golem()
     for k in ('hollow', 'hollow_knight', 'shade', 'choirling'): ms[k] = hollow(k)
     for k in FOLLOWERS: ms['follower_'+k] = follower(k)
+    for k in LOOKS: ms['follower_'+k] = folk(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
     for k in HELD: ms['held_'+k] = held(k)
     for k in FXK: ms['fx_'+k] = fx(k)

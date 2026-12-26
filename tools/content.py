@@ -203,6 +203,13 @@ FOLLOWERS = {  # role: name, robe, trim, function
  'champion': ('Champion', '#3a3a4a', '#ffd447', 'A hero. Strengthens every defender.'),
  'apostle': ('Apostle', '#2a1a4a', '#d8a8ff', 'Speaks in your voice. Multiplies Essence and converts others.'),
 }
+LOOKS = {  # other faces in the crowd. look: robe, trim, skin, hair, face, hair shape, prop
+ 'mother': ('#6a8a5a', '#e8d8a8', '#d8a27a', '#7a3a1c', 'calm', 'long', 'flowers'),
+ 'elder': ('#5a5470', '#c8b890', '#e0b090', '#e8e4dc', 'beard', 'short', 'cane'),
+ 'child': ('#c86a3a', '#f0d890', '#e8b890', '#3a2418', 'calm', 'wild', None),
+ 'pilgrim': ('#4a6a8a', '#d8c088', '#8a5a3a', '#1c1410', 'closed', None, 'lantern'),
+ 'singer': ('#8a3a5a', '#ffd98a', '#c08a62', '#d8a040', 'calm', 'long', 'banner'),
+}
 MATERIALS = {
  'essence_shard': ('Divine Essence Shard', 'shard', '#9fe8ff', 'Crystallised worship. Used in all divine crafting.'),
  'celestial_ingot': ('Celestial Ingot', 'ingot', '#ffe9a8', 'Metal that remembers being a star.'),

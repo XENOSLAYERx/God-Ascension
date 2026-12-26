@@ -2,7 +2,7 @@
 The player skeleton and the god rig share bone names, so every clip here plays on both."""
 import json, os
 from content import *
-BN = dict(R='rightArm', L='leftArm', Q='rightLeg', W='leftLeg', B='body', H='head', O='root', V='waist', X='wingL', Y='wingR', C='cape', S='skirt')
+BN = dict(R='rightArm', L='leftArm', Q='rightLeg', W='leftLeg', B='body', H='head', O='root', V='waist', X='wingL', Y='wingR', C='cape', S='skirt', A='arms', F='leg0', J='leg1')
 def pose(s):
     o = {}
     for tok in s.split():
@@ -130,6 +130,19 @@ G = {  # god/boss-only loops
  'sit': ([(0, 'V@0,-7,0 Q:-84,8,0 W:-84,-8,0 R:-34,-10,0 L:-34,10,0'), (2, 'V@0,-7,0 Q:-84,8,0 W:-84,-8,0 R:-36,-10,0 L:-36,10,0 H:4,0,0'), (4, 'V@0,-7,0 Q:-84,8,0 W:-84,-8,0 R:-34,-10,0 L:-34,10,0')], 4, 1),
  'pray': ([(0, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-80,-30,0 L:-80,30,0 B:14,0,0 H:20,0,0'), (1.5, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-84,-32,0 L:-84,32,0 B:20,0,0 H:26,0,0'), (3, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-80,-30,0 L:-80,30,0 B:14,0,0 H:20,0,0')], 3, 1),
  'cheer': ([(0, 'R:-170,0,20 L:-170,0,-20'), (.3, 'R:-160,0,40 L:-160,0,-40 O@0,3,0'), (.6, 'R:-170,0,20 L:-170,0,-20')], .6, 1), 'work': ([(0, 'R:-40,0,0 B:20,0,0'), (.4, 'R:-140,0,0 B:0,0,0'), (.6, 'R:-30,0,0 B:26,0,0'), (1.2, 'R:-40,0,0 B:20,0,0')], 1.2, 1),
+ 'prostrate': ([(0, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-150,-10,0 L:-150,10,0 B:22,0,0 H:-10,0,0'), (.8, 'V@0,-8,0 Q:-96,0,0 W:-96,0,0 R:-168,-8,0 L:-168,8,0 B:78,0,0 H:10,0,0'), (1.8, 'V@0,-8,0 Q:-96,0,0 W:-96,0,0 R:-168,-8,0 L:-168,8,0 B:80,0,0 H:10,0,0'), (2.8, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-158,-20,0 L:-158,20,0 B:4,0,0 H:-24,0,0'), (3.6, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 R:-150,-10,0 L:-150,10,0 B:22,0,0 H:-10,0,0')], 3.6, 1),
+ 'arms': ([(0, 'R:-150,0,34 L:-150,0,-34 B:-8,0,-4 H:-24,0,-4'), (1.4, 'R:-160,0,24 L:-160,0,-24 B:-10,0,4 H:-28,0,4'), (2.8, 'R:-150,0,34 L:-150,0,-34 B:-8,0,-4 H:-24,0,-4')], 2.8, 1),
+ 'clap': ([(0, 'R:-86,-34,0 L:-86,34,0 B:-2,0,0 H:-8,0,0'), (.16, 'R:-86,-6,0 L:-86,6,0 B:-2,0,0 H:-8,0,0'), (.32, 'R:-86,-34,0 L:-86,34,0 B:-2,0,0 H:-8,0,0')], .32, 1),
+ 'dance': ([(0, 'R:-170,0,20 L:-30,0,-40 B:0,-16,6 O@0,0,0 Q:-20,0,0 W:20,0,0'), (.3, 'R:-120,0,40 L:-80,0,-50 B:0,0,0 O@0,4,0 Q:0,0,0 W:0,0,0'), (.6, 'R:-30,0,40 L:-170,0,-20 B:0,16,-6 O@0,0,0 Q:20,0,0 W:-20,0,0'), (.9, 'R:-80,0,50 L:-120,0,-40 B:0,0,0 O@0,4,0 Q:0,0,0 W:0,0,0'), (1.2, 'R:-170,0,20 L:-30,0,-40 B:0,-16,6 O@0,0,0 Q:-20,0,0 W:20,0,0')], 1.2, 1),
+ 'fall_kneel': ([(0, ''), (.25, 'B:-10,0,0 H:-20,0,0 R:-60,0,30 L:-60,0,-30'), (.6, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 B:10,0,0 H:-16,0,0 R:-40,0,20 L:-40,0,-20'), (1.3, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 B:16,0,0 H:20,0,0 R:-84,-32,0 L:-84,32,0'), (4.4, 'V@0,-7,0 Q:-86,0,0 W:-86,0,0 B:20,0,0 H:26,0,0 R:-84,-32,0 L:-84,32,0'), (5, '')], 5, 0),
+ 'joy': ([(0, ''), (.18, 'V@0,-3,0 B:10,0,0 R:30,0,10 L:30,0,-10'), (.4, 'O@0,9,0 R:-175,0,26 L:-175,0,-26 H:-20,0,0 Q:20,0,0 W:-14,0,0'), (.62, 'O@0,0,0 V@0,-2,0 R:-150,0,40 L:-150,0,-40'), (.86, 'O@0,9,0 R:-175,0,26 L:-175,0,-26 H:-20,0,0 Q:-14,0,0 W:20,0,0'), (1.1, 'O@0,0,0 V@0,-2,0 R:-150,0,40 L:-150,0,-40'), (1.34, 'O@0,9,0 R:-175,0,26 L:-175,0,-26 H:-20,0,0 Q:20,0,0 W:-14,0,0'), (1.6, 'O@0,0,0 R:-120,0,30 L:-120,0,-30'), (2, '')], 2, 0),
+ 'awe': ([(0, ''), (.2, 'B:-16,0,0 H:-14,0,0 R:-70,-30,0 L:-70,30,0 Q:18,0,0'), (1.2, 'B:-14,0,0 H:-16,0,0 R:-110,-40,0 L:-110,40,0 Q:16,0,0'), (1.7, 'B:-6,0,0 H:-10,0,0 R:-92,0,0 L:-20,0,-10'), (2.8, 'B:-6,0,0 H:-10,0,0 R:-94,4,0 L:-20,0,-10'), (3.2, '')], 3.2, 0),
+ 'offer': ([(0, ''), (.5, 'R:-80,-14,0 L:-80,14,0 B:18,0,0 H:20,0,0'), (3, 'R:-84,-14,0 L:-84,14,0 B:24,0,0 H:26,0,0'), (3.5, '')], 3.5, 0), 'wave_hi': ([(0, ''), (.25, 'R:-160,0,30'), (.5, 'R:-160,0,-6'), (.75, 'R:-160,0,30'), (1, 'R:-160,0,-6'), (1.25, 'R:-160,0,30'), (1.6, '')], 1.6, 0),
+ # the villagers of the game itself: folded arms, two legs, everything hanging from the body
+ 'v_bow': ([(0, ''), (.6, 'B:26,0,0 H:14,0,0'), (1.7, 'B:28,0,0 H:18,0,0'), (2.3, '')], 2.3, 0), 'v_kneel': ([(0, ''), (.5, 'B@0,-8,0 F:-84,0,0 J:-84,0,0 H:-12,0,0'), (1.2, 'B@0,-8,0 B:9,0,0 F:-88,0,0 J:-88,0,0 H:24,0,0 A:-20,0,0'), (4.4, 'B@0,-8,0 B:9,0,0 F:-88,0,0 J:-88,0,0 H:28,0,0 A:-24,0,0'), (5, '')], 5, 0),
+ 'v_joy': ([(0, ''), (.2, 'B@0,6,0 A:-60,0,0 H:-16,0,0'), (.4, 'B@0,0,0 A:-20,0,0'), (.6, 'B@0,6,0 A:-60,0,0 H:-16,0,0'), (.8, 'B@0,0,0 A:-20,0,0'), (1, 'B@0,6,0 A:-60,0,0 H:-16,0,0'), (1.2, 'B@0,0,0 A:-20,0,0'), (1.5, '')], 1.5, 0), 'v_awe': ([(0, ''), (.2, 'B:-8,0,0 H:-18,0,0 A:-40,0,0'), (1.4, 'B:-6,0,0 H:-22,0,0 A:-46,0,0'), (1.9, '')], 1.9, 0),
+ # every weak thing that walks on two legs, under the weight of a god
+ 'crushed': ([(0, ''), (.2, 'V@0,-7,0 B:30,0,0 H:20,0,0 R:-20,0,16 L:-20,0,-16 Q:-86,0,0 W:-86,0,0'), (.5, 'V@0,-7,0 B:44,0,2 H:24,0,0 R:-56,0,16 L:-56,0,-16 Q:-86,0,0 W:-86,0,0'), (.8, 'V@0,-7,0 B:42,0,-2 H:26,0,0 R:-54,0,16 L:-54,0,-16'), (1.1, 'V@0,-7,0 B:45,0,2 H:24,0,0'), (1.4, 'V@0,-7,0 B:42,0,-2 H:26,0,0 Q:-86,0,0 W:-86,0,0 R:-56,0,16 L:-56,0,-16'), (1.9, '')], 1.9, 0),
 }
 def raw(bones, length, loop=False): a = {'animation_length': length, 'bones': bones}; a.update({'loop': True} if loop else {}); return a
 def kf(**k): return None
@@ -194,7 +207,7 @@ def build():
     st = lambda anims, tr, bl=.25: {'animations': anims, 'transitions': tr, 'blend_transition': bl}
     C = {
      'controller.animation.gs.god': ctl({'idle': st(['idle'], [{'walk': 'query.modified_move_speed > 0.08'}, {'float': "query.property('gs:pose') == 1"}, {'sit': "query.property('gs:pose') == 2"}]), 'walk': st(['walk'], [{'idle': 'query.modified_move_speed <= 0.08'}]), 'float': st(['float'], [{'idle': "query.property('gs:pose') == 0"}, {'sit': "query.property('gs:pose') == 2"}]), 'sit': st(['sit'], [{'idle': "query.property('gs:pose') != 2"}])}),
-     'controller.animation.gs.follower': ctl({'idle': st(['idle'], [{'walk': 'query.modified_move_speed > 0.08'}, {'pray': "query.property('gs:pose') == 1"}, {'cheer': "query.property('gs:pose') == 2"}, {'work': "query.property('gs:pose') == 3"}]), 'walk': st(['walk'], [{'idle': 'query.modified_move_speed <= 0.08'}]), **{n: st([n], [{'idle': f"query.property('gs:pose') != {i} || query.modified_move_speed > 0.08"}]) for i, n in ((1, 'pray'), (2, 'cheer'), (3, 'work'))}}),
+     'controller.animation.gs.follower': ctl({'idle': st(['idle'], [{'walk': 'query.modified_move_speed > 0.08'}, {'pray': "query.property('gs:pose') == 1"}, {'cheer': "query.property('gs:pose') == 2"}, {'work': "query.property('gs:pose') == 3"}, *({n: f"query.property('gs:pose') == {i}"} for i, n in ((4, 'prostrate'), (5, 'arms'), (6, 'clap'), (7, 'dance')))]), 'walk': st(['walk'], [{'idle': 'query.modified_move_speed <= 0.08'}]), **{n: st([n], [{'idle': f"query.property('gs:pose') != {i} || query.modified_move_speed > 0.08"}]) for i, n in ((1, 'pray'), (2, 'cheer'), (3, 'work'), (4, 'prostrate'), (5, 'arms'), (6, 'clap'), (7, 'dance'))}}),
      'controller.animation.gs.mover': ctl({'idle': st(['idle'], [{'walk': 'query.modified_move_speed > 0.05'}]), 'walk': st(['walk'], [{'idle': 'query.modified_move_speed <= 0.05'}])}),
      'controller.animation.gs.melee': ctl({'idle': {'transitions': [{'hit': 'variable.attack_time > 0'}], 'blend_transition': .1}, 'hit': {'animations': ['hit'], 'transitions': [{'idle': 'query.all_animations_finished'}], 'blend_transition': .1}})}
     json.dump({'format_version': '1.10.0', 'animation_controllers': C}, open(f'{RP}/animation_controllers/gs.animation_controllers.json', 'w'), indent=1)

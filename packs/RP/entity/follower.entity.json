@@ -12,7 +12,12 @@
     "guardian": "textures/gs/entity/follower_guardian",
     "knight": "textures/gs/entity/follower_knight",
     "champion": "textures/gs/entity/follower_champion",
-    "apostle": "textures/gs/entity/follower_apostle"
+    "apostle": "textures/gs/entity/follower_apostle",
+    "mother": "textures/gs/entity/follower_mother",
+    "elder": "textures/gs/entity/follower_elder",
+    "child": "textures/gs/entity/follower_child",
+    "pilgrim": "textures/gs/entity/follower_pilgrim",
+    "singer": "textures/gs/entity/follower_singer"
    },
    "geometry": {
     "worshipper": "geometry.gs.follower_worshipper",
@@ -20,7 +25,12 @@
     "guardian": "geometry.gs.follower_guardian",
     "knight": "geometry.gs.follower_knight",
     "champion": "geometry.gs.follower_champion",
-    "apostle": "geometry.gs.follower_apostle"
+    "apostle": "geometry.gs.follower_apostle",
+    "mother": "geometry.gs.follower_mother",
+    "elder": "geometry.gs.follower_elder",
+    "child": "geometry.gs.follower_child",
+    "pilgrim": "geometry.gs.follower_pilgrim",
+    "singer": "geometry.gs.follower_singer"
    },
    "animations": {
     "idle": "animation.gs.g.idle",
@@ -29,13 +39,18 @@
     "cheer": "animation.gs.g.cheer",
     "work": "animation.gs.g.work",
     "look": "animation.gs.g.look",
+    "prostrate": "animation.gs.g.prostrate",
+    "arms": "animation.gs.g.arms",
+    "clap": "animation.gs.g.clap",
+    "dance": "animation.gs.g.dance",
     "move": "controller.animation.gs.follower"
    },
    "scripts": {
     "animate": [
      "move",
      "look"
-    ]
+    ],
+    "scale": "query.property('gs:role') == 8 ? 0.62 : 1.0"
    },
    "render_controllers": [
     "controller.render.gs.follower"

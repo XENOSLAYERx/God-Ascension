@@ -78,6 +78,18 @@
       },
       {
        "work": "query.property('gs:pose') == 3"
+      },
+      {
+       "prostrate": "query.property('gs:pose') == 4"
+      },
+      {
+       "arms": "query.property('gs:pose') == 5"
+      },
+      {
+       "clap": "query.property('gs:pose') == 6"
+      },
+      {
+       "dance": "query.property('gs:pose') == 7"
       }
      ],
      "blend_transition": 0.25
@@ -122,6 +134,50 @@
      "transitions": [
       {
        "idle": "query.property('gs:pose') != 3 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "prostrate": {
+     "animations": [
+      "prostrate"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 4 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "arms": {
+     "animations": [
+      "arms"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 5 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "clap": {
+     "animations": [
+      "clap"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 6 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "dance": {
+     "animations": [
+      "dance"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 7 || query.modified_move_speed > 0.08"
       }
      ],
      "blend_transition": 0.25

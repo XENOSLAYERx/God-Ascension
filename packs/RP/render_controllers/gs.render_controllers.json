@@ -56,7 +56,12 @@
       "Geometry.guardian",
       "Geometry.knight",
       "Geometry.champion",
-      "Geometry.apostle"
+      "Geometry.apostle",
+      "Geometry.mother",
+      "Geometry.elder",
+      "Geometry.child",
+      "Geometry.pilgrim",
+      "Geometry.singer"
      ]
     },
     "textures": {
@@ -66,7 +71,12 @@
       "Texture.guardian",
       "Texture.knight",
       "Texture.champion",
-      "Texture.apostle"
+      "Texture.apostle",
+      "Texture.mother",
+      "Texture.elder",
+      "Texture.child",
+      "Texture.pilgrim",
+      "Texture.singer"
      ]
     }
    },

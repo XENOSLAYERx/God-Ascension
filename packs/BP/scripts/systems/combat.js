@@ -52,7 +52,7 @@ const rel = b => b ? 1 : 0;
 export function power(p) {
   const d = data(p), r = run(p); let k = 1 + d.level * .035 + d.attr.spirit * .03 + (d.rank - 1) * .1; const st = d.auth ? d.auths[d.auth]?.weapon : 0, h = mainhand(p);
   if (r.form) k *= 1.35; if (carry(p, 'ring_embers')) k *= 1.1; if (st && h === 'gs:weapon_' + d.auth) k *= 1.2; else if (h === 'gs:celestial_staff') k *= 1.12; else if (h === 'gs:novice_staff') k *= 1.05;
-  return k * (1 + buffv(p, 'might', 0)) * (1 + buffv(p, 'pact', 0));
+  return k * (1 + buffv(p, 'might', 0) + buffv(p, 'chorus', 0)) * (1 + buffv(p, 'pact', 0)) * (1 + d.fame.m * .03);
 }
 export const mainhand = p => safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)?.typeId);
 // Floating damage numbers ------------------------------------------------

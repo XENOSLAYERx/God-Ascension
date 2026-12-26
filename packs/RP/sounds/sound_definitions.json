@@ -589,6 +589,126 @@
     }
    ]
   },
+  "gs.crowd_cheer": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_cheer",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.crowd_gasp": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_gasp",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.crowd_chant": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_chant",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.crowd_clap": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_clap",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.crowd_hymn": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_hymn",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.crowd_pray": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/crowd_pray",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.god_leap": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/god_leap",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.god_land": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/god_land",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.god_sonic": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/god_sonic",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
+  "gs.god_press": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/god_press",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
   "gs.cast_thunder": {
    "category": "player",
    "min_distance": 8.0,

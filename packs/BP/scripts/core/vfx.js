@@ -8,7 +8,7 @@ const lit = new Map(), keyOf = (d, q) => `${d.id}|${q.x}|${q.y}|${q.z}`, fl = q 
 let saveL = 0; const saveLights = () => { const t = now(); if (t === saveL) return; saveL = t; wset('lights', [...lit.keys()]); };
 /** Lights up the surroundings for a moment, as an explosion should. Uses an invisible light block, and always takes it back. */
 export function light(dim, pos, ticks = 7, level = 15) {
-  if (Q === 0 || lit.size >= (Q === 2 ? 7 : 3)) return; const q = fl(pos); for (let i = 0; i < 3; i++, q.y++) { const b = safe(() => dim.getBlock(q)); if (!b?.isAir) continue; const k = keyOf(dim, q); if (lit.has(k)) return; if (safe(() => { b.setType('minecraft:light_block_' + level); return true; })) { lit.set(k, 1); saveLights(); later(ticks, () => { unlight(k); lit.delete(k); saveLights(); }); } return; }
+  if (Q === 0 || lit.size >= (Q === 2 ? 9 : 4)) return; const q = fl(pos); for (let i = 0; i < 3; i++, q.y++) { const b = safe(() => dim.getBlock(q)); if (!b?.isAir) continue; const k = keyOf(dim, q); if (lit.has(k)) return; if (safe(() => { b.setType('minecraft:light_block_' + level); return true; })) { lit.set(k, 1); saveLights(); later(ticks, () => { unlight(k); lit.delete(k); saveLights(); }); } return; }
 }
 function unlight(k) { const [d, x, y, z] = k.split('|'); safe(() => { const b = world.getDimension(d).getBlock(V(+x, +y, +z)); if (b?.typeId.startsWith('minecraft:light_block')) b.setType('minecraft:air'); }); }
 // Scarred ground: the surface turns into the caster's element, then heals from the rim inwards -----------------
@@ -33,8 +33,9 @@ export function scar(dim, a, pos, r, secs = 9) {
 }
 function mend(k) { const s = scars.get(k); if (!s) return; scars.delete(k); const [d, x, y, z] = k.split('|'); safe(() => { const b = world.getDimension(d).getBlock(V(+x, +y, +z)); if (!b) { scars.set(k, s); return; } if (b.typeId === s.as) b.setPermutation(s.was ?? perm(s.id, s.st)); }); }
 /** After a crash or a restart: put out every light and heal every scar that was still open. Waits for unloaded ground. */
-export function healWorld() { for (const k of wget('lights', [])) if (!lit.has(k)) unlight(k); wset('lights', []); for (const [k, id, st, as] of wget('scars', [])) if (!scars.has(k)) scars.set(k, { id, st, as, old: true }); }
-export function healTick() { let n = 0; for (const [k, s] of scars) if (s.old && n++ < 60) { const [d, x, y, z] = k.split('|'); if (safe(() => world.getDimension(d).isChunkLoaded(V(+x, +y, +z)))) mend(k); } if (n) { scarT = 0; saveScars(); } }
+export function healWorld() { for (const k of wget('lights', [])) if (!lit.has(k)) lit.set(k, 'old'); for (const [k, id, st, as] of wget('scars', [])) if (!scars.has(k)) scars.set(k, { id, st, as, old: true }); }
+const ready = k => { const [d, x, y, z] = k.split('|'); return safe(() => world.getDimension(d).isChunkLoaded(V(+x, +y, +z))); };
+export function healTick() { let n = 0, m = 0; for (const [k, s] of lit) if (s === 'old' && ready(k)) { unlight(k); lit.delete(k); m++; } if (m) { saveL = 0; saveLights(); } for (const [k, s] of scars) if (s.old && n < 60 && ready(k)) { n++; mend(k); } if (n) { scarT = 0; saveScars(); } }
 export const scarCount = () => scars.size;
 // Shapes -------------------------------------------------------------------------------------------------------
 const vec = d => { const u = norm(d); return { dx: u.x, dy: u.y, dz: u.z }; };
