@@ -1,0 +1,100 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:fx",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "spear": "textures/gs/entity/fx_spear",
+    "orb": "textures/gs/entity/fx_orb",
+    "meteor": "textures/gs/entity/fx_meteor",
+    "sword": "textures/gs/entity/fx_sword",
+    "banner": "textures/gs/entity/fx_banner",
+    "tree": "textures/gs/entity/fx_tree",
+    "door": "textures/gs/entity/fx_door",
+    "leviathan": "textures/gs/entity/fx_leviathan",
+    "clock": "textures/gs/entity/fx_clock",
+    "crystal": "textures/gs/entity/fx_crystal",
+    "hole": "textures/gs/entity/fx_hole",
+    "boulder": "textures/gs/entity/fx_boulder",
+    "portal": "textures/gs/entity/fx_portal",
+    "aegis": "textures/gs/entity/fx_aegis",
+    "star": "textures/gs/entity/fx_star",
+    "bolt": "textures/gs/entity/fx_bolt",
+    "island": "textures/gs/entity/fx_island",
+    "temple": "textures/gs/entity/fx_temple",
+    "spire": "textures/gs/entity/fx_spire",
+    "dome": "textures/gs/entity/fx_dome",
+    "storm": "textures/gs/entity/fx_storm",
+    "gatearch": "textures/gs/entity/fx_gatearch",
+    "hand": "textures/gs/entity/fx_hand",
+    "shardrock": "textures/gs/entity/fx_shardrock"
+   },
+   "geometry": {
+    "spear": "geometry.gs.fx_spear",
+    "orb": "geometry.gs.fx_orb",
+    "meteor": "geometry.gs.fx_meteor",
+    "sword": "geometry.gs.fx_sword",
+    "banner": "geometry.gs.fx_banner",
+    "tree": "geometry.gs.fx_tree",
+    "door": "geometry.gs.fx_door",
+    "leviathan": "geometry.gs.fx_leviathan",
+    "clock": "geometry.gs.fx_clock",
+    "crystal": "geometry.gs.fx_crystal",
+    "hole": "geometry.gs.fx_hole",
+    "boulder": "geometry.gs.fx_boulder",
+    "portal": "geometry.gs.fx_portal",
+    "aegis": "geometry.gs.fx_aegis",
+    "star": "geometry.gs.fx_star",
+    "bolt": "geometry.gs.fx_bolt",
+    "island": "geometry.gs.fx_island",
+    "temple": "geometry.gs.fx_temple",
+    "spire": "geometry.gs.fx_spire",
+    "dome": "geometry.gs.fx_dome",
+    "storm": "geometry.gs.fx_storm",
+    "gatearch": "geometry.gs.fx_gatearch",
+    "hand": "geometry.gs.fx_hand",
+    "shardrock": "geometry.gs.fx_shardrock"
+   },
+   "animations": {
+    "spin": "animation.gs.fx.spin",
+    "tumble": "animation.gs.fx.tumble",
+    "roll": "animation.gs.fx.roll",
+    "wave": "animation.gs.fx.wave",
+    "sway": "animation.gs.fx.sway",
+    "none": "animation.gs.fx.none"
+   },
+   "scripts": {
+    "animate": [
+     {
+      "roll": "query.property('gs:kind') == 0 || query.property('gs:kind') == 8 || query.property('gs:kind') == 12"
+     },
+     {
+      "spin": "query.property('gs:kind') == 1 || query.property('gs:kind') == 10 || query.property('gs:kind') == 14 || query.property('gs:kind') == 18 || query.property('gs:kind') == 23"
+     },
+     {
+      "tumble": "query.property('gs:kind') == 2 || query.property('gs:kind') == 11"
+     },
+     {
+      "wave": "query.property('gs:kind') == 4"
+     },
+     {
+      "sway": "query.property('gs:kind') == 7"
+     }
+    ],
+    "initialize": [
+     "variable.s = 0.01;"
+    ],
+    "pre_animation": [
+     "variable.s = variable.s + (query.property('gs:size') - variable.s) * math.min(1.0, query.delta_time * query.property('gs:grow'));"
+    ],
+    "scale": "math.max(0.001, variable.s)"
+   },
+   "render_controllers": [
+    "controller.render.gs.fx"
+   ]
+  }
+ }
+}

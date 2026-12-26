@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:god_mourne",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/god_mourne"
+   },
+   "geometry": {
+    "default": "geometry.gs.god_mourne"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "float": "animation.gs.g.float",
+    "sit": "animation.gs.g.sit",
+    "look": "animation.gs.g.look",
+    "move": "controller.animation.gs.god"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look"
+    ],
+    "scale": "1.12"
+   },
+   "render_controllers": [
+    "controller.render.gs.default"
+   ]
+  }
+ }
+}

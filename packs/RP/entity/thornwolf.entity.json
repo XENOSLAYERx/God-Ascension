@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:thornwolf",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/thornwolf"
+   },
+   "geometry": {
+    "default": "geometry.gs.thornwolf"
+   },
+   "animations": {
+    "move": "animation.gs.wolf.move",
+    "hit": "animation.gs.wolf.bite",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.default"
+   ]
+  }
+ }
+}

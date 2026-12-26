@@ -1,0 +1,72 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:actor",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "god_vaelkor": "textures/gs/entity/god_vaelkor",
+    "god_ignara": "textures/gs/entity/god_ignara",
+    "god_thalmyra": "textures/gs/entity/god_thalmyra",
+    "god_sylvaine": "textures/gs/entity/god_sylvaine",
+    "god_aurelion": "textures/gs/entity/god_aurelion",
+    "god_nyxara": "textures/gs/entity/god_nyxara",
+    "god_karthos": "textures/gs/entity/god_karthos",
+    "god_dromund": "textures/gs/entity/god_dromund",
+    "god_mourne": "textures/gs/entity/god_mourne",
+    "god_elyssar": "textures/gs/entity/god_elyssar",
+    "god_quorath": "textures/gs/entity/god_quorath",
+    "god_orivane": "textures/gs/entity/god_orivane",
+    "god_zerakh": "textures/gs/entity/god_zerakh",
+    "god_ysmere": "textures/gs/entity/god_ysmere",
+    "god_chronael": "textures/gs/entity/god_chronael",
+    "god_nihara": "textures/gs/entity/god_nihara",
+    "silence": "textures/gs/entity/silence",
+    "hollow_knight": "textures/gs/entity/hollow_knight",
+    "follower_worshipper": "textures/gs/entity/follower_worshipper",
+    "follower_priest": "textures/gs/entity/follower_priest"
+   },
+   "geometry": {
+    "god_vaelkor": "geometry.gs.god_vaelkor",
+    "god_ignara": "geometry.gs.god_ignara",
+    "god_thalmyra": "geometry.gs.god_thalmyra",
+    "god_sylvaine": "geometry.gs.god_sylvaine",
+    "god_aurelion": "geometry.gs.god_aurelion",
+    "god_nyxara": "geometry.gs.god_nyxara",
+    "god_karthos": "geometry.gs.god_karthos",
+    "god_dromund": "geometry.gs.god_dromund",
+    "god_mourne": "geometry.gs.god_mourne",
+    "god_elyssar": "geometry.gs.god_elyssar",
+    "god_quorath": "geometry.gs.god_quorath",
+    "god_orivane": "geometry.gs.god_orivane",
+    "god_zerakh": "geometry.gs.god_zerakh",
+    "god_ysmere": "geometry.gs.god_ysmere",
+    "god_chronael": "geometry.gs.god_chronael",
+    "god_nihara": "geometry.gs.god_nihara",
+    "silence": "geometry.gs.silence",
+    "hollow_knight": "geometry.gs.hollow_knight",
+    "follower_worshipper": "geometry.gs.follower_worshipper",
+    "follower_priest": "geometry.gs.follower_priest"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "float": "animation.gs.g.float",
+    "sit": "animation.gs.g.sit",
+    "look": "animation.gs.g.look",
+    "move": "controller.animation.gs.god"
+   },
+   "scripts": {
+    "animate": [
+     "move"
+    ],
+    "scale": "query.property('gs:size')"
+   },
+   "render_controllers": [
+    "controller.render.gs.actor"
+   ]
+  }
+ }
+}

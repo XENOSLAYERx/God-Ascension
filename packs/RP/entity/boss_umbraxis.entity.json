@@ -1,0 +1,28 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:boss_umbraxis",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/dragon"
+   },
+   "geometry": {
+    "default": "geometry.gs.dragon"
+   },
+   "animations": {
+    "fly": "animation.gs.dragon.fly"
+   },
+   "scripts": {
+    "animate": [
+     "fly"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.boss"
+   ]
+  }
+ }
+}

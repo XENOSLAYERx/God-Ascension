@@ -1,0 +1,45 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:follower",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "worshipper": "textures/gs/entity/follower_worshipper",
+    "priest": "textures/gs/entity/follower_priest",
+    "guardian": "textures/gs/entity/follower_guardian",
+    "knight": "textures/gs/entity/follower_knight",
+    "champion": "textures/gs/entity/follower_champion",
+    "apostle": "textures/gs/entity/follower_apostle"
+   },
+   "geometry": {
+    "worshipper": "geometry.gs.follower_worshipper",
+    "priest": "geometry.gs.follower_priest",
+    "guardian": "geometry.gs.follower_guardian",
+    "knight": "geometry.gs.follower_knight",
+    "champion": "geometry.gs.follower_champion",
+    "apostle": "geometry.gs.follower_apostle"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "pray": "animation.gs.g.pray",
+    "cheer": "animation.gs.g.cheer",
+    "work": "animation.gs.g.work",
+    "look": "animation.gs.g.look",
+    "move": "controller.animation.gs.follower"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.follower"
+   ]
+  }
+ }
+}

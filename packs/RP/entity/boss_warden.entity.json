@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:boss_warden",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/colossus"
+   },
+   "geometry": {
+    "default": "geometry.gs.colossus"
+   },
+   "animations": {
+    "idle": "animation.gs.colossus.idle",
+    "walk": "animation.gs.colossus.walk",
+    "move": "controller.animation.gs.mover"
+   },
+   "scripts": {
+    "animate": [
+     "move"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.boss"
+   ]
+  }
+ }
+}

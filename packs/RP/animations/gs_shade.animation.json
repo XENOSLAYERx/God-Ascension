@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","animations":{"animation.gs.shade.float":{"animation_length":6,"bones":{"root":{"position":[0,"3+math.sin(query.anim_time*120+0)*2",0]},"skirt":{"rotation":["math.sin(query.anim_time*150+0)*8",0,0]},"leftArm":{"rotation":[-20,0,"math.sin(query.anim_time*100+20)*8"]},"rightArm":{"rotation":[-20,0,"math.sin(query.anim_time*100+20)*-8"]}},"loop":true}}}

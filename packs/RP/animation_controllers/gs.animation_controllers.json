@@ -1,0 +1,183 @@
+{
+ "format_version": "1.10.0",
+ "animation_controllers": {
+  "controller.animation.gs.god": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "walk": "query.modified_move_speed > 0.08"
+      },
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "idle": "query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "float": {
+     "animations": [
+      "float"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') == 0"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "sit": {
+     "animations": [
+      "sit"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 2"
+      }
+     ],
+     "blend_transition": 0.25
+    }
+   }
+  },
+  "controller.animation.gs.follower": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "walk": "query.modified_move_speed > 0.08"
+      },
+      {
+       "pray": "query.property('gs:pose') == 1"
+      },
+      {
+       "cheer": "query.property('gs:pose') == 2"
+      },
+      {
+       "work": "query.property('gs:pose') == 3"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "idle": "query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "pray": {
+     "animations": [
+      "pray"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 1 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "cheer": {
+     "animations": [
+      "cheer"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 2 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "work": {
+     "animations": [
+      "work"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 3 || query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.25
+    }
+   }
+  },
+  "controller.animation.gs.mover": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "idle": "query.modified_move_speed <= 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    }
+   }
+  },
+  "controller.animation.gs.melee": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "transitions": [
+      {
+       "hit": "variable.attack_time > 0"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "hit": {
+     "animations": [
+      "hit"
+     ],
+     "transitions": [
+      {
+       "idle": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.1
+    }
+   }
+  }
+ }
+}

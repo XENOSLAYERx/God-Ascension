@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "gs:celestial"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 0.3,
+    "fog_end": 1,
+    "fog_color": "#B8C8FF",
+    "render_distance_type": "render"
+   }
+  }
+ }
+}

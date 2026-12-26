@@ -1,0 +1,37 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:shade",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/shade"
+   },
+   "geometry": {
+    "default": "geometry.gs.shade"
+   },
+   "animations": {
+    "float": "animation.gs.shade.float",
+    "look": "animation.gs.g.look",
+    "hit": "animation.gs.p.atk4",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "float",
+     "look",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#1c1428",
+    "overlay_color": "#c58bff"
+   }
+  }
+ }
+}
