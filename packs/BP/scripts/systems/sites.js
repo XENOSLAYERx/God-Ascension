@@ -14,7 +14,9 @@ const FILES = ['ancient_altar', 'hidden_shrine', 'fallen_village', 'ruined_city'
 const SOFT = /leaves|_log$|_wood$|vine|bamboo|cactus|mushroom|snow_layer|short_grass|tall_grass|fern|flower|poppy|dandelion|sapling|bush|azalea|reeds|sugar_cane|carpet|lily|petals|tulip|litter|air$/, BUILT = /planks|bricks|door|bed$|wool|glass|furnace|crafting|chest|fence|slab|stairs|concrete|path|farmland|terracotta_|torch|lantern/;
 /** Real ground height below trees and plants, plus what it is made of. */
 function surface(dim, x, z) { if (!dim.isChunkLoaded({ x, y: 64, z })) return; let b = dim.getTopmostBlock({ x: Math.floor(x), z: Math.floor(z) }); for (let i = 0; b && i < 34 && SOFT.test(b.typeId); i++) b = b.below(); return b ? { y: b.location.y, id: b.typeId, wet: b.isLiquid || /ice$/.test(b.typeId) } : undefined; }
-async function area(dim, id, from, to, f) { const m = world.tickingAreaManager; try { if (m.hasTickingArea(id)) m.removeTickingArea(id); await m.createTickingArea(id, { dimension: dim, from, to }); } catch (e) { log('area', e); } try { return await f(); } finally { later(60, () => { try { m.removeTickingArea(id); } catch { } }); } }
+let areaN = 0;
+/** Keeps a region loaded while f runs. Every call has its own name, so a late clean-up can never take away someone else's area, and no wait is endless. */
+async function area(dim, id, from, to, f) { const m = world.tickingAreaManager, n = `${id}_${++areaN}`; try { const q = m.createTickingArea(n, { dimension: dim, from, to }); q.catch(() => { }); await Promise.race([q, wait(200)]); } catch (e) { log('area', e); } try { return await f(); } finally { later(60, () => { try { m.removeTickingArea(n); } catch { } }); } }
 export { area as withArea };
 let placing = 0;
 /** Finds level, natural, dry ground 45 to 100 blocks from the player and builds the site there. */
