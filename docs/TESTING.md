@@ -36,7 +36,7 @@ Please read this part. No Minecraft **client** was available, so nobody has yet 
 * **Sound.** Levels were measured. Nobody has listened to the mix, including the new crowd voices.
 * **Difficulty.** The bots are strong, and some are protected so that a test can finish. They show that everything can be completed, not that it is well balanced for a person.
 * **Your own save after a restart.** Simulated players get a new identity each time, so the test carried the saved data over by hand. The world data and the loading of a save were tested; an ordinary player signing in again was not.
-* **Touch input.** Simulated players can use items, attack and touch blocks, but do not send Jump or Sneak button presses. Dodging was tested through a fallback; double-jump flight, sneak-and-jump leaping, blocking by hand and tapping on gods, followers and pilgrims were tested by calling the same code directly, not by touch.
+* **Touch input.** Simulated players can use items, attack and touch blocks, but do not send Jump or Sneak button presses. Dodging was tested through a fallback; double-jump flight, sneak-and-jump leaping and talking to gods, followers and pilgrims were tested by calling the same code directly, not by touch. Blocking and countering by hand were not tested.
 * **Counting errands** (plant six saplings, set ten lights and so on) were advanced by the event they listen for, not by placing each block by hand.
 * **Realms and consoles**, and more than four players.
 * **The Marketplace validator** (`mct validate addon`) reports folder and naming conventions for Marketplace publishing. They do not affect importing the add-on yourself.
