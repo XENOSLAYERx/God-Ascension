@@ -2,9 +2,6 @@
  "resource_pack_name": "gs",
  "texture_name": "atlas.items",
  "texture_data": {
-  "gs_weapon_thunder": {
-   "textures": "textures/gs/items/weapon_thunder"
-  },
   "gs_regalia_thunder": {
    "textures": "textures/gs/items/regalia_thunder"
   },
@@ -25,9 +22,6 @@
   },
   "gs_sigil_thunder_ult": {
    "textures": "textures/gs/items/sigil_thunder_ult"
-  },
-  "gs_weapon_fire": {
-   "textures": "textures/gs/items/weapon_fire"
   },
   "gs_regalia_fire": {
    "textures": "textures/gs/items/regalia_fire"
@@ -50,9 +44,6 @@
   "gs_sigil_fire_ult": {
    "textures": "textures/gs/items/sigil_fire_ult"
   },
-  "gs_weapon_water": {
-   "textures": "textures/gs/items/weapon_water"
-  },
   "gs_regalia_water": {
    "textures": "textures/gs/items/regalia_water"
   },
@@ -73,9 +64,6 @@
   },
   "gs_sigil_water_ult": {
    "textures": "textures/gs/items/sigil_water_ult"
-  },
-  "gs_weapon_nature": {
-   "textures": "textures/gs/items/weapon_nature"
   },
   "gs_regalia_nature": {
    "textures": "textures/gs/items/regalia_nature"
@@ -98,9 +86,6 @@
   "gs_sigil_nature_ult": {
    "textures": "textures/gs/items/sigil_nature_ult"
   },
-  "gs_weapon_light": {
-   "textures": "textures/gs/items/weapon_light"
-  },
   "gs_regalia_light": {
    "textures": "textures/gs/items/regalia_light"
   },
@@ -121,9 +106,6 @@
   },
   "gs_sigil_light_ult": {
    "textures": "textures/gs/items/sigil_light_ult"
-  },
-  "gs_weapon_darkness": {
-   "textures": "textures/gs/items/weapon_darkness"
   },
   "gs_regalia_darkness": {
    "textures": "textures/gs/items/regalia_darkness"
@@ -146,9 +128,6 @@
   "gs_sigil_darkness_ult": {
    "textures": "textures/gs/items/sigil_darkness_ult"
   },
-  "gs_weapon_war": {
-   "textures": "textures/gs/items/weapon_war"
-  },
   "gs_regalia_war": {
    "textures": "textures/gs/items/regalia_war"
   },
@@ -169,9 +148,6 @@
   },
   "gs_sigil_war_ult": {
    "textures": "textures/gs/items/sigil_war_ult"
-  },
-  "gs_weapon_earth": {
-   "textures": "textures/gs/items/weapon_earth"
   },
   "gs_regalia_earth": {
    "textures": "textures/gs/items/regalia_earth"
@@ -194,9 +170,6 @@
   "gs_sigil_earth_ult": {
    "textures": "textures/gs/items/sigil_earth_ult"
   },
-  "gs_weapon_death": {
-   "textures": "textures/gs/items/weapon_death"
-  },
   "gs_regalia_death": {
    "textures": "textures/gs/items/regalia_death"
   },
@@ -217,9 +190,6 @@
   },
   "gs_sigil_death_ult": {
    "textures": "textures/gs/items/sigil_death_ult"
-  },
-  "gs_weapon_soul": {
-   "textures": "textures/gs/items/weapon_soul"
   },
   "gs_regalia_soul": {
    "textures": "textures/gs/items/regalia_soul"
@@ -242,9 +212,6 @@
   "gs_sigil_soul_ult": {
    "textures": "textures/gs/items/sigil_soul_ult"
   },
-  "gs_weapon_space": {
-   "textures": "textures/gs/items/weapon_space"
-  },
   "gs_regalia_space": {
    "textures": "textures/gs/items/regalia_space"
   },
@@ -265,9 +232,6 @@
   },
   "gs_sigil_space_ult": {
    "textures": "textures/gs/items/sigil_space_ult"
-  },
-  "gs_weapon_creation": {
-   "textures": "textures/gs/items/weapon_creation"
   },
   "gs_regalia_creation": {
    "textures": "textures/gs/items/regalia_creation"
@@ -290,9 +254,6 @@
   "gs_sigil_creation_ult": {
    "textures": "textures/gs/items/sigil_creation_ult"
   },
-  "gs_weapon_destruction": {
-   "textures": "textures/gs/items/weapon_destruction"
-  },
   "gs_regalia_destruction": {
    "textures": "textures/gs/items/regalia_destruction"
   },
@@ -313,9 +274,6 @@
   },
   "gs_sigil_destruction_ult": {
    "textures": "textures/gs/items/sigil_destruction_ult"
-  },
-  "gs_weapon_fate": {
-   "textures": "textures/gs/items/weapon_fate"
   },
   "gs_regalia_fate": {
    "textures": "textures/gs/items/regalia_fate"
@@ -338,9 +296,6 @@
   "gs_sigil_fate_ult": {
    "textures": "textures/gs/items/sigil_fate_ult"
   },
-  "gs_weapon_time": {
-   "textures": "textures/gs/items/weapon_time"
-  },
   "gs_regalia_time": {
    "textures": "textures/gs/items/regalia_time"
   },
@@ -361,9 +316,6 @@
   },
   "gs_sigil_time_ult": {
    "textures": "textures/gs/items/sigil_time_ult"
-  },
-  "gs_weapon_void": {
-   "textures": "textures/gs/items/weapon_void"
   },
   "gs_regalia_void": {
    "textures": "textures/gs/items/regalia_void"
@@ -473,11 +425,65 @@
   "gs_divine_nectar": {
    "textures": "textures/gs/items/divine_nectar"
   },
+  "gs_weapon_thunder": {
+   "textures": "textures/gs/items/weapon_thunder"
+  },
+  "gs_weapon_fire": {
+   "textures": "textures/gs/items/weapon_fire"
+  },
+  "gs_weapon_water": {
+   "textures": "textures/gs/items/weapon_water"
+  },
+  "gs_weapon_nature": {
+   "textures": "textures/gs/items/weapon_nature"
+  },
+  "gs_weapon_light": {
+   "textures": "textures/gs/items/weapon_light"
+  },
+  "gs_weapon_darkness": {
+   "textures": "textures/gs/items/weapon_darkness"
+  },
+  "gs_weapon_war": {
+   "textures": "textures/gs/items/weapon_war"
+  },
+  "gs_weapon_earth": {
+   "textures": "textures/gs/items/weapon_earth"
+  },
+  "gs_weapon_death": {
+   "textures": "textures/gs/items/weapon_death"
+  },
+  "gs_weapon_soul": {
+   "textures": "textures/gs/items/weapon_soul"
+  },
+  "gs_weapon_space": {
+   "textures": "textures/gs/items/weapon_space"
+  },
+  "gs_weapon_creation": {
+   "textures": "textures/gs/items/weapon_creation"
+  },
+  "gs_weapon_destruction": {
+   "textures": "textures/gs/items/weapon_destruction"
+  },
+  "gs_weapon_fate": {
+   "textures": "textures/gs/items/weapon_fate"
+  },
+  "gs_weapon_time": {
+   "textures": "textures/gs/items/weapon_time"
+  },
+  "gs_weapon_void": {
+   "textures": "textures/gs/items/weapon_void"
+  },
   "gs_celestial_blade": {
    "textures": "textures/gs/items/celestial_blade"
   },
   "gs_silence_edge": {
    "textures": "textures/gs/items/silence_edge"
+  },
+  "gs_novice_staff": {
+   "textures": "textures/gs/items/novice_staff"
+  },
+  "gs_celestial_staff": {
+   "textures": "textures/gs/items/celestial_staff"
   },
   "gs_tidecaller": {
    "textures": "textures/gs/items/tidecaller"
@@ -508,96 +514,6 @@
   },
   "gs_starcaller": {
    "textures": "textures/gs/items/starcaller"
-  },
-  "gs_novice_staff": {
-   "textures": "textures/gs/items/novice_staff"
-  },
-  "gs_celestial_staff": {
-   "textures": "textures/gs/items/celestial_staff"
-  },
-  "gs_celestial_blade_2": {
-   "textures": "textures/gs/items/celestial_blade_2"
-  },
-  "gs_celestial_blade_3": {
-   "textures": "textures/gs/items/celestial_blade_3"
-  },
-  "gs_silence_edge_2": {
-   "textures": "textures/gs/items/silence_edge_2"
-  },
-  "gs_silence_edge_3": {
-   "textures": "textures/gs/items/silence_edge_3"
-  },
-  "gs_tidecaller_2": {
-   "textures": "textures/gs/items/tidecaller_2"
-  },
-  "gs_tidecaller_3": {
-   "textures": "textures/gs/items/tidecaller_3"
-  },
-  "gs_anvilbreaker_2": {
-   "textures": "textures/gs/items/anvilbreaker_2"
-  },
-  "gs_anvilbreaker_3": {
-   "textures": "textures/gs/items/anvilbreaker_3"
-  },
-  "gs_hourblade_2": {
-   "textures": "textures/gs/items/hourblade_2"
-  },
-  "gs_hourblade_3": {
-   "textures": "textures/gs/items/hourblade_3"
-  },
-  "gs_last_harvest_2": {
-   "textures": "textures/gs/items/last_harvest_2"
-  },
-  "gs_last_harvest_3": {
-   "textures": "textures/gs/items/last_harvest_3"
-  },
-  "gs_titancleaver_2": {
-   "textures": "textures/gs/items/titancleaver_2"
-  },
-  "gs_titancleaver_3": {
-   "textures": "textures/gs/items/titancleaver_3"
-  },
-  "gs_moonfang_2": {
-   "textures": "textures/gs/items/moonfang_2"
-  },
-  "gs_moonfang_3": {
-   "textures": "textures/gs/items/moonfang_3"
-  },
-  "gs_sunpiercer_2": {
-   "textures": "textures/gs/items/sunpiercer_2"
-  },
-  "gs_sunpiercer_3": {
-   "textures": "textures/gs/items/sunpiercer_3"
-  },
-  "gs_kingless_axe_2": {
-   "textures": "textures/gs/items/kingless_axe_2"
-  },
-  "gs_kingless_axe_3": {
-   "textures": "textures/gs/items/kingless_axe_3"
-  },
-  "gs_winterspine_2": {
-   "textures": "textures/gs/items/winterspine_2"
-  },
-  "gs_winterspine_3": {
-   "textures": "textures/gs/items/winterspine_3"
-  },
-  "gs_starcaller_2": {
-   "textures": "textures/gs/items/starcaller_2"
-  },
-  "gs_starcaller_3": {
-   "textures": "textures/gs/items/starcaller_3"
-  },
-  "gs_novice_staff_2": {
-   "textures": "textures/gs/items/novice_staff_2"
-  },
-  "gs_novice_staff_3": {
-   "textures": "textures/gs/items/novice_staff_3"
-  },
-  "gs_celestial_staff_2": {
-   "textures": "textures/gs/items/celestial_staff_2"
-  },
-  "gs_celestial_staff_3": {
-   "textures": "textures/gs/items/celestial_staff_3"
   },
   "gs_weapon_thunder_2": {
    "textures": "textures/gs/items/weapon_thunder_2"
@@ -694,6 +610,90 @@
   },
   "gs_weapon_void_3": {
    "textures": "textures/gs/items/weapon_void_3"
+  },
+  "gs_celestial_blade_2": {
+   "textures": "textures/gs/items/celestial_blade_2"
+  },
+  "gs_celestial_blade_3": {
+   "textures": "textures/gs/items/celestial_blade_3"
+  },
+  "gs_silence_edge_2": {
+   "textures": "textures/gs/items/silence_edge_2"
+  },
+  "gs_silence_edge_3": {
+   "textures": "textures/gs/items/silence_edge_3"
+  },
+  "gs_novice_staff_2": {
+   "textures": "textures/gs/items/novice_staff_2"
+  },
+  "gs_novice_staff_3": {
+   "textures": "textures/gs/items/novice_staff_3"
+  },
+  "gs_celestial_staff_2": {
+   "textures": "textures/gs/items/celestial_staff_2"
+  },
+  "gs_celestial_staff_3": {
+   "textures": "textures/gs/items/celestial_staff_3"
+  },
+  "gs_tidecaller_2": {
+   "textures": "textures/gs/items/tidecaller_2"
+  },
+  "gs_tidecaller_3": {
+   "textures": "textures/gs/items/tidecaller_3"
+  },
+  "gs_anvilbreaker_2": {
+   "textures": "textures/gs/items/anvilbreaker_2"
+  },
+  "gs_anvilbreaker_3": {
+   "textures": "textures/gs/items/anvilbreaker_3"
+  },
+  "gs_hourblade_2": {
+   "textures": "textures/gs/items/hourblade_2"
+  },
+  "gs_hourblade_3": {
+   "textures": "textures/gs/items/hourblade_3"
+  },
+  "gs_last_harvest_2": {
+   "textures": "textures/gs/items/last_harvest_2"
+  },
+  "gs_last_harvest_3": {
+   "textures": "textures/gs/items/last_harvest_3"
+  },
+  "gs_titancleaver_2": {
+   "textures": "textures/gs/items/titancleaver_2"
+  },
+  "gs_titancleaver_3": {
+   "textures": "textures/gs/items/titancleaver_3"
+  },
+  "gs_moonfang_2": {
+   "textures": "textures/gs/items/moonfang_2"
+  },
+  "gs_moonfang_3": {
+   "textures": "textures/gs/items/moonfang_3"
+  },
+  "gs_sunpiercer_2": {
+   "textures": "textures/gs/items/sunpiercer_2"
+  },
+  "gs_sunpiercer_3": {
+   "textures": "textures/gs/items/sunpiercer_3"
+  },
+  "gs_kingless_axe_2": {
+   "textures": "textures/gs/items/kingless_axe_2"
+  },
+  "gs_kingless_axe_3": {
+   "textures": "textures/gs/items/kingless_axe_3"
+  },
+  "gs_winterspine_2": {
+   "textures": "textures/gs/items/winterspine_2"
+  },
+  "gs_winterspine_3": {
+   "textures": "textures/gs/items/winterspine_3"
+  },
+  "gs_starcaller_2": {
+   "textures": "textures/gs/items/starcaller_2"
+  },
+  "gs_starcaller_3": {
+   "textures": "textures/gs/items/starcaller_3"
   },
   "gs_celestial_helmet": {
    "textures": "textures/gs/items/celestial_helmet"

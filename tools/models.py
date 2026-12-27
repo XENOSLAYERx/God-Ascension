@@ -105,14 +105,9 @@ def regalia(k):
 M_DARK = lambda h: '#%02x%02x%02x' % tuple(int(int(h[i:i+2], 16)*.3) for i in (1, 3, 5))
 HELD = {**{f'weapon_{k}': (a['wshape'], a['c']) for k, a in AUTH.items()}, 'celestial_blade': ('sword', ('#fff0c0', '#ffd447', '#6a4a10')), 'silence_edge': ('greatsword', ('#a070e0', '#5a3a9a', '#0a0410')), 'novice_staff': ('staff', ('#c8e8ff', '#7ab8e8', '#2a1a10')), 'celestial_staff': ('staff', ('#ffe9a8', '#ffb84a', '#4a3010'))}
 HELD.update({k: (a[1], (a[2], a[3], M_DARK(a[3]))) for k, a in ARMS.items()}); HELD.update({f'{k}_{t}': v for k, v in list(HELD.items()) for t in (2, 3)})
-def awaken(m, w, c, t):
-    """What divine enchanting does to the shape: fins and drifting shards first, then a burning ring, a longer point and a second edge."""
-    p, s, d = c; pole = w in ('spear', 'trident', 'glaive', 'staff', 'scythe', 'axe', 'hammer'); z0 = -18 if pole else -3; tip = {'spear': -28, 'trident': -26, 'glaive': -28, 'staff': -25, 'scythe': -21, 'axe': -21, 'hammer': -21, 'sword': -22, 'dagger': -15, 'greatsword': -28, 'rapier': -24}[w]; P = lambda o, z, mt, r=None: m.cube('held', (o[0], 24+o[1], o[2]), z, mt, r, (0, 24, 0) if r else None)
-    P((-.6, -4.6, z0-1), (1.2, 2.6, 4), ('glow', p), (10, 0, 0)); P((-.6, 2, z0-1), (1.2, 2.6, 4), ('glow', p), (-10, 0, 0)); [P((x, y, z), (1, 1, 3.4), ('crystal', p)) for x, y, z in ((3, 3, z0-5), (-4, -3.6, z0-7))]
-    if t > 2: P((-.4, -.6, tip-6), (.8, 1.2, 6.4), ('glow', p)); [P((-.5, y, z0-9), (1, 1, 7), ('crystal', s)) for y in (-5.4, 4.4)]; P((-9, -9, z0-2), (18, 18, 0), S('ring', 18, 7.6, p)); [P((x, y, z), (1, 1, 4), ('crystal', s)) for x, y, z in ((4.4, -2.4, z0-10), (-5.2, 2, z0-3), (2, -5.8, z0-12))]; P((-1.4, -1.4, 4 if not pole else 11.6), (2.8, 2.8, 2.8), ('glow', p))
 def held(k):
-    """3D weapon in the player's hand (bone binding, same resting pose as Mojang's sample wrench)"""
-    w, c = HELD[k]; m = Model('gs.held_'+k, vis=(4, 4, 1)); m.bone('held', (0, 24, 0), None, (35, 0, 0), 'q.item_slot_to_bone_name(context.item_slot)'); weapon(m, w, c, 'held', (0, 24, 0)); k[-2:] in ('_2', '_3') and awaken(m, w, c, int(k[-1])); return m
+    """the weapon in the player's hand: see arms3d.py. The gods keep their own, from weapon()"""
+    import arms3d; b, t = (k[:-2], int(k[-1])) if k[-2:] in ('_2', '_3') else (k, 1); return arms3d.held(b, HELD[k][1], t)
 def follower(k):
     nm, robe, trim, _ = FOLLOWERS[k]; m = Model('gs.follower_'+k, vis=(3, 3, 1)); rig(m); B = m.cube; [(m.bones.pop(x), m.order.remove(x)) for x in ('wingL2', 'wingR2', 'wingL', 'wingR')]
     sk, hr, face, hs = {'worshipper': ('#c08a62', '#4a3020', 'calm', 'short'), 'priest': ('#e8b890', '#d8d0c0', 'closed', None), 'guardian': ('#9a6a48', '#2a1c14', 'stern', None), 'knight': ('#d8a27a', '#8a4a20', 'stern', None), 'champion': ('#7a4a30', '#1a1210', 'war', None), 'apostle': ('#b89ac8', '#e8e0f0', 'glow', 'long')}[k]; arm = k in ('guardian', 'knight', 'champion')
@@ -254,7 +249,7 @@ def fx(k):
     elif k == 'slab': B('root', (-16, -6, -16), (32, 6, 32), ('tiles', '#c8c0e0', '#e8b43c')); B('root', (-12, -12, -12), (24, 7, 24), ('stone', '#9a8f7c')); B('root', (-6, -18, -6), (12, 7, 12), ('stone', '#7a7060'))
     return m
 def all_models():
-    ms = {'god_'+k: god(k) for k in GODS}; ms['silence'] = silence(); ms['colossus'] = colossus(); ms['dragon'] = dragon(); ms['thornwolf'] = wolf(); ms['golem'] = golem()
+    ms = {'god_'+k: god(k) for k in GODS}; ms['silence'] = silence(); ms['colossus'] = colossus(); ms['dragon'] = dragon(); ms['golem'] = golem()
     for k in ('hollow', 'hollow_knight', 'shade', 'choirling'): ms[k] = hollow(k)
     for k in TURNED: ms['turned_'+k] = god(k, True)
     ms['turned_herald'] = hollow('hollow_knight', True); ms['turned_warden'] = colossus(True); ms['turned_umbraxis'] = dragon(True); ms['turned_silence'] = silence(True)
@@ -263,7 +258,7 @@ def all_models():
     for k in LOOKS: ms['follower_'+k] = folk(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
     for k in HELD: ms['held_'+k] = held(k)
-    import beings; new = beings.build(); ms.update(new)
+    import beings; new = beings.build(); ms.update(new); import beasts; beasts.build(ms)
     for k, c in RISEN.items(): ms['turned_'+k] = beings.risen(k, c)
     for k in FXK:
         if k not in skyart.SKIES: ms['fx_'+k] = fx(k)

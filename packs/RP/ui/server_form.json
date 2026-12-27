@@ -1284,6 +1284,934 @@
                     }
                   },
                   {
+                    "gs_d24_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d24_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d24_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d25_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d25_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d25_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d26_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d26_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d26_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d27_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d27_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d27_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d28_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d28_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d28_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d29_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d29_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d29_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d30_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d30_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d30_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d31_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d31_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d31_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d32_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d32_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d32_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d33_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d33_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d33_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d34_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d34_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d34_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d35_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d35_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d35_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d36_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d36_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d36_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d37_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d37_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d37_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d38_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d38_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d38_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d39_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d39_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d39_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d40_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d40_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d40_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d41_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d41_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d41_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d42_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d42_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d42_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d43_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d43_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d43_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d44_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d44_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d44_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d45_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d45_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d45_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d46_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d46_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d46_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d47_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d47_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d47_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d48_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d48_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d48_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d49_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d49_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d49_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d50_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d50_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d50_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d51_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d51_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d51_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d52_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d52_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d52_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d53_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d53_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d53_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d54_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d54_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d54_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "gs_d55_": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "textures/gs/ui/gs_d55_",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#title_text - 'gs_d55_') = #title_text))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  },
+                  {
                     "who": {
                       "type": "panel",
                       "size": [

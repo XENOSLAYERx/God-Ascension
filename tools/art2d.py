@@ -117,17 +117,12 @@ def build_items():
     tex = {}
     def put(k, im): save(im, f'{RP}/textures/gs/items/{k}.png'); tex['gs_'+k] = {'textures': f'textures/gs/items/{k}'}
     for k, a in AUTH.items():
-        put('weapon_'+k, weapon_icon(a['wshape'], a['c'])); put('regalia_'+k, sprite(W['focus'], a['c'], 16))
+        put('regalia_'+k, sprite(W['focus'], a['c'], 16))
         for i, ab in enumerate(a['ab']): put('sigil_'+ab['id'], ability_icon(ab, a['c'], i == 5))
     for k, m in {**MATERIALS, **RELICS}.items(): put(k, sprite(W[m[1]], pal(m[2]), 16))
-    for k, m in {**SWORDS, **STAFFS}.items(): put(k, weapon_icon(m[1], (m[2], m[3], pal(m[3])[2])))
-    # awakened weapons: a rim of light, then a burning one with sparks
-    for k, w_, c in [(k, m[1], (m[2], m[3], pal(m[3])[2])) for k, m in {**SWORDS, **STAFFS}.items()]+[('weapon_'+k, a['wshape'], a['c']) for k, a in AUTH.items()]:
-        o = np.array(weapon_icon(w_, c)).astype(float); m = o[..., 3] > 0; q = np.pad(m, 1); rim = (q[:-2, 1:-1] | q[2:, 1:-1] | q[1:-1, :-2] | q[1:-1, 2:]) & ~m
-        for t_ in (2, 3):
-            b = o.copy(); edge = m & (o[..., :3].sum(2) < 200); b[edge, :3] = pix.pal(c[0])[3 if t_ == 2 else 5]
-            if t_ == 3: b[rim] = [*pix.pal(c[0])[6], 255]; [b.__setitem__((j, i), [255, 255, 255, 255]) for j, i in ((1, 2), (4, 4), (12, 13), (9, 14), (2, 7))]
-            put(f'{k}_{t_}', Image.fromarray(b.clip(0, 255).astype('uint8'), 'RGBA'))
+    # weapons: the same drawing the 3D model is cut from; woken ones get a rim of light, then a burning one
+    import arms3d; from models import HELD
+    for k, (_, c) in HELD.items(): b, t_ = (k[:-2], int(k[-1])) if k[-2:] in ('_2', '_3') else (k, 1); put(k, arms3d.icon(b, c, t_))
     AS = {'helmet': ['................', '................', '....TTTTTTTT....', '...TaaabbbbcT...', '..Taabbbbbbbcc..', '..TabbbbbbbbcT..', '..Taabbggbbbcc..', '..TTTTTggTTTTT..', '..Tab.TggT.bcT..', '..Tab..TT..bcT..', '..Tab......bcT..', '..Tbb......ccT..', '..TTT......TTT..'],
       'chestplate': ['................', '..TTT......TTT..', '.TaabT....TbbcT.', '.aabbbTTTTbbbcc.', '.abbbbbbbbbbbcc.', '.abbTbbggbbTbcc.', '.TTT.TbggbT.TTT.', '.....aTggTc.....', '....aabTTbcc....', '....abbbbbbc....', '....aTTTTTTc....', '....abbbbbbc....', '....aabbbbcc....', '....TTTTTTTT....'],
       'leggings': ['................', '...TTTTTTTTTT...', '...aabbggbbcc...', '...TTTTggTTTT...', '...aabbbbbbcc...', '...aabbccbbcc...', '...aabc..abcc...', '...aabc..abcc...', '...TTTT..TTTT...', '...aabc..abcc...', '...aabc..abcc...', '...aabc..abcc...', '...abbc..abbc...', '...TTTT..TTTT...'],

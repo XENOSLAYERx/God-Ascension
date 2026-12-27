@@ -50,6 +50,8 @@
     "dance": "animation.gs.g.dance",
     "talk_a": "animation.gs.g.talk_a",
     "sleep": "animation.gs.g.sleep",
+    "prostrate": "animation.gs.g.prostrate",
+    "arms": "animation.gs.g.arms",
     "move": "controller.animation.gs.citizen",
     "hit": "animation.gs.f.swing_a",
     "hit2": "animation.gs.f.swing_b",
