@@ -19,7 +19,7 @@
      "type": "int",
      "range": [
       0,
-      8
+      10
      ],
      "default": 0,
      "client_sync": true
@@ -89,9 +89,14 @@
    "minecraft:behavior.float": {
     "priority": 0
    },
+   "minecraft:annotation.open_door": {},
    "minecraft:behavior.open_door": {
-    "priority": 5,
+    "priority": 4,
     "close_door_after": true
+   },
+   "minecraft:home": {
+    "restriction_radius": 38,
+    "restriction_type": "random_movement"
    },
    "minecraft:behavior.look_at_player": {
     "priority": 7,
@@ -210,22 +215,64 @@
      "xz_dist": 16
     }
    },
-   "gs:walk_to": {
-    "minecraft:behavior.move_towards_home_restriction": {
+   "gs:to_bed": {
+    "minecraft:behavior.move_to_block": {
      "priority": 3,
-     "speed_multiplier": 1
+     "search_range": 18,
+     "search_height": 5,
+     "search_count": 12,
+     "goal_radius": 1.6,
+     "stay_duration": 300.0,
+     "start_chance": 1.0,
+     "tick_interval": 40,
+     "target_selection_method": "nearest",
+     "target_blocks": [
+      "minecraft:bed"
+     ]
     }
    },
-   "gs:near": {
-    "minecraft:home": {
-     "restriction_radius": 5,
-     "restriction_type": "all_movement"
+   "gs:to_work": {
+    "minecraft:behavior.move_to_block": {
+     "priority": 3,
+     "search_range": 20,
+     "search_height": 5,
+     "search_count": 12,
+     "goal_radius": 1.8,
+     "stay_duration": 300.0,
+     "start_chance": 1.0,
+     "tick_interval": 40,
+     "target_selection_method": "random",
+     "target_blocks": [
+      "minecraft:composter",
+      "minecraft:hay_block",
+      "minecraft:furnace",
+      "minecraft:blast_furnace",
+      "minecraft:anvil",
+      "minecraft:lectern",
+      "minecraft:smithing_table",
+      "minecraft:fletching_table",
+      "minecraft:barrel",
+      "minecraft:cauldron",
+      "minecraft:crafting_table"
+     ]
     }
    },
-   "gs:far": {
-    "minecraft:home": {
-     "restriction_radius": 36,
-     "restriction_type": "all_movement"
+   "gs:to_heart": {
+    "minecraft:behavior.move_to_block": {
+     "priority": 3,
+     "search_range": 24,
+     "search_height": 5,
+     "search_count": 12,
+     "goal_radius": 6.0,
+     "stay_duration": 300.0,
+     "start_chance": 1.0,
+     "tick_interval": 40,
+     "target_selection_method": "random",
+     "target_blocks": [
+      "minecraft:composter",
+      "minecraft:barrel",
+      "gs:town_heart"
+     ]
     }
    },
    "gs:still": {
@@ -263,27 +310,51 @@
      ]
     }
    },
-   "gs:near": {
+   "gs:to_bed": {
     "remove": {
      "component_groups": [
-      "gs:far"
+      "gs:to_work",
+      "gs:to_heart"
      ]
     },
     "add": {
      "component_groups": [
-      "gs:near"
+      "gs:to_bed"
      ]
     }
    },
-   "gs:far": {
+   "gs:to_work": {
     "remove": {
      "component_groups": [
-      "gs:near"
+      "gs:to_bed",
+      "gs:to_heart"
      ]
     },
     "add": {
      "component_groups": [
-      "gs:far"
+      "gs:to_work"
+     ]
+    }
+   },
+   "gs:to_heart": {
+    "remove": {
+     "component_groups": [
+      "gs:to_bed",
+      "gs:to_work"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:to_heart"
+     ]
+    }
+   },
+   "gs:to_none": {
+    "remove": {
+     "component_groups": [
+      "gs:to_bed",
+      "gs:to_work",
+      "gs:to_heart"
      ]
     }
    },

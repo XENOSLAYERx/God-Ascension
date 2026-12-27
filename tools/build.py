@@ -15,7 +15,7 @@ def build():
     for k, im in port.items(): art2d.save(im, f'{RP}/textures/gs/ui/god_{k}.png')
     rp.w(f'{RP}/textures/item_texture.json', {'resource_pack_name': 'gs', 'texture_name': 'atlas.items', 'texture_data': tex})
     ak = rp.entities(); rp.attachables(); rp.particles(); vfx.build(art2d.save); rp.fog_and_text(clips); audio.build()
-    bp.entities(ak); bp.items(); bp.blocks(); bp.loot_recipes(); bp.worldgen(); bp.manifests(); bp.script_data(ak, clips, uiart.build([b[1] for b in BOSSES.values()])); structs.build()
+    bp.entities(ak); bp.items(); bp.blocks(); bp.loot_recipes(); bp.worldgen(); bp.manifests(); bp.script_data(ak, clips, uiart.build([b[1] for b in BOSSES.values()], ms)); structs.build()
     uihud.build(); uiform.build()  # after the pictures: the first page lists them
 def pack():
     out = f'{ROOT}/dist'; os.makedirs(out, exist_ok=True); p = f'{out}/GodSystem_DivineAscension.mcaddon'

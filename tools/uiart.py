@@ -66,9 +66,10 @@ def eye(col):
     for r, f in ((66, (*c, 255)), (52, (*mixc(c, (0, 20, 60), .5), 255)), (30, (255, 255, 255, 255)), (16, (*mixc(c, (0, 0, 40), .7), 255))): d.ellipse((K-r, K-r, K+r, K+r), fill=f)
     g = o.filter(ImageFilter.GaussianBlur(16)); g.alpha_composite(o); return g
 SPEAK = {**{k: (k, GODS[k]['name'], AUTH[GODS[k]['auth']]['code'][1]) for k in GODS}, 'system': (None, 'System', 'b'), 'self': ('crown', 'You', '6'), 'silence': ('silence', 'The First Silence', '7'), 'maren': ('follower_worshipper', 'Maren', '6'), 'hollow': ('hollow_knight', 'The Hollow Herald', '5'), 'warden': ('colossus', 'Ossuar', 'e'), 'crowd': ('follower_priest', 'The Faithful', 'e'), 'umbraxis': ('dragon', 'Umbraxis', '5')}
-FIT = {'colossus': (3.1, .39, .47), 'dragon': (2.3, .53, .3), 'silence': (1.5, .5, .5), 'follower_priest': (1.6, .5, .47), 'follower_worshipper': (1.7, .56, .47)}
+SPEAK.update({**{'rival_'+k: ('rival_'+k, v[0], 'c') for k, v in RIVALS.items()}, **{'citizen_'+k: ('citizen_'+k, v[0], '6') for k, v in CITIZENS.items()}, **{k: (k, BOSSES3[k][1].split(', ')[0], c) for k, c in (('nerevane', 'b'), ('brannok', '6'), ('lastsecond', 'e'), ('morrigal', '2'), ('gaoler', 'c'), ('broodmother', 'd'))}})
+FIT = {'brannok': (1.9, .5, .5), 'gaoler': (1.5, .5, .5), 'broodmother': (1.6, .52, .56), 'colossus': (3.1, .39, .47), 'dragon': (2.3, .53, .3), 'silence': (1.5, .5, .5), 'follower_priest': (1.6, .5, .47), 'follower_worshipper': (1.7, .56, .47)}
 PAGES = ('DIVINE SYSTEM', 'Ascension', 'Status', 'Titles', 'Authority', 'Your Authorities', 'Another voice', 'Quests', 'Completed', 'Pantheon', 'Followers', 'Chronicle', 'Cinematics', 'Inscriptions', 'Places', 'Battles', 'Settings', 'Display', 'Movement', 'Sound', 'People', 'How to play', 'Divine Forge', 'Celestial Gateway', 'DIVINE ASCENSION', 'A letter, unsealed',
-    'Fighting', 'Feeling divine', 'Becoming more', 'Your people', 'Gods', 'Effects')
+    'World', 'Beasts', 'Divine Beast', 'Soul Altar', 'Divine Dungeon', 'Rift', 'Village', 'Market', 'Notice board', 'Challengers', 'Titans', 'FLOOR CLEARED', 'DUNGEON CLEARED', 'TITAN', 'THE TITAN FALLS', 'IT KNEELS', 'Fighting', 'Feeling divine', 'Becoming more', 'Your people', 'Gods', 'Effects')
 def plate(w, h, edge, a, top, bot, wide=1.):
     """a pressable bar of dark enamel in a thin metal rim"""
     S = 4; W, H = w*S, h*S; c = 14*S; P = [(c, 2), (W-c-1, 2), (W-3, c), (W-3, H-c-1), (W-c-1, H-3), (c, H-3), (2, H-c-1), (2, c)]; m = Image.new('L', (W, H)); ImageDraw.Draw(m).polygon(P, fill=255); o = Image.new('RGBA', (W, H)); e = rgb8(edge)
@@ -103,14 +104,19 @@ def titles():
     for g in GODS.values(): T[g['name']] = AUTH[g['auth']]['code'][1]
     for i, r in enumerate(RANKS if 'RANKS' in globals() else []): T.setdefault(r if isinstance(r, str) else r[0], 'e')
     return T
-def build(bosses):
-    face = lambda k: Image.open(f'{RT}/assets/portraits/{k}.png'); FACE, CARD = {}, {}
+SHOT = {'brannok': (46, 5.6), 'gaoler': (28, 5.6), 'broodmother': (30, 6)}  # where the head is, and how large
+def build(bosses, ms={}):
+    def face(k):
+        f = f'{RT}/assets/portraits/{k}.png'
+        if os.path.exists(f): return Image.open(f)
+        y, z = SHOT.get(k, (28.5, 9.4)); return ms[k].render(256, yaw=22, pitch=-8, bg=None, scale=z, center=(0, y, 0))
+    FACE, CARD = {}, {}
     for i, (k, (f, n, c)) in enumerate(SPEAK.items()):
         FACE[k] = i; col = CODE[c]; z = FIT.get(f, (1.42, .5, .47)); im = portrait(art2d.sprite(art2d.MISCOPS['ult'][0], art2d.pal('#ffd447'), 32), col, .62) if f == 'crown' else portrait(face(f), col, *z) if f else portrait(eye(col), col, .98); save(im, f'gs_d{i:02d}_', 200); save(letters(n, 50, col, 480, 72, .8, 'l', 2), f'gs_d{i:02d}', 64)
     save(framebox(1136, 264), 'gs_dlg', 0); save(framebox(800, 136, a=228), 'gs_ban', 0)
     x = np.linspace(-1, 1, 512); y = np.linspace(-1, 1, 64); a = np.clip(1.25-np.abs(x)**2.2*1.3, 0, 1)[None]*np.clip((1-np.abs(y)**4), 0, 1)[:, None]; n = np.zeros((64, 512, 4), 'uint8'); n[..., :3] = (12, 7, 28); n[..., 3] = a*205; n[2:4, :, :3] = n[60:62, :, :3] = rgb8(GOLD); n[2:4, :, 3] = n[60:62, :, 3] = np.clip(1-np.abs(x)*1.25, 0, 1)*200; save(Image.fromarray(n, 'RGBA'), 'gs_nar', 0)
     y, x = np.mgrid[-1:1:96j, -1:1:320j]; n = np.zeros((96, 320, 4), 'uint8'); n[..., :3] = (10, 6, 24); n[..., 3] = np.clip(1.15-(np.abs(x)**2.4+np.abs(y)**2.4)*1.2, 0, 1)*150; save(Image.fromarray(n, 'RGBA'), 'gs_shd', 0)
-    menus(); T = titles(); [T.setdefault(b.split(', ')[0], 'c') for b in bosses]
+    menus(); T = titles(); [T.setdefault(b.split(', ')[0], 'c') for b in [*bosses, *[v[0] for v in RIVALS.values()], *WORLDS.values()]]
     for i, (t, c) in enumerate(T.items()): im = letters(t, 84, CODE[c], 800, 160, 1, 'c', 6); im = ImageChops.offset(im, 0, -18); rule(im, 138, 250, CODE[c] if c not in '78' else '#c8ccd8', 1.1); save(im, f'gs_c{i:03d}', 48); CARD[t] = i
     IC = {}
     for i, (k, (ops, c)) in enumerate(art2d.MISCOPS.items()): save(art2d.sprite(ops, art2d.pal(c), 32).resize((96, 96), Image.NEAREST), f'gs_t{i:02d}_', 64); IC[k] = i

@@ -37,7 +37,7 @@ def entities():
     T = lambda m: f'textures/gs/entity/{m}'
     for k in GODS: centity(f'gs:god_{k}', T('god_'+k), f'geometry.gs.god_{k}', {**HA(), 'move': 'controller.animation.gs.god'}, ['move', 'look'], scripts={'scale': '1.12'})
     for k, (g, _) in {'citizen': (['citizen_'+x for x in CITIZENS], 0), 'boss_rival': (['rival_'+x for x in RIVALS], 0)}.items():
-        A_ = {n: f'animation.gs.g.{n}' for n in ('idle', 'walk', 'look', 'pray', 'cheer', 'work', 'sit', 'clap', 'dance', 'talk_a', 'sleep')}; cz = k == 'citizen'
+        A_ = {n: f'animation.gs.g.{n}' for n in ('idle', 'walk', 'look', 'pray', 'cheer', 'work', 'sit', 'clap', 'dance', 'talk_a', 'sleep', 'prostrate', 'arms')}; cz = k == 'citizen'
         centity('gs:'+k, {r: T(r) for r in g}, {r: 'geometry.gs.'+r for r in g}, {**A_, 'move': f'controller.animation.gs.{"citizen" if cz else "mover"}', 'hit': 'animation.gs.f.swing_a', 'hit2': 'animation.gs.f.swing_b', 'melee': 'controller.animation.gs.soldier'}, ['move', 'look', 'melee'], 'controller.render.gs.'+('citizen' if cz else 'rival'), scripts={'scale': "query.property('gs:look') == %d || query.property('gs:look') == %d ? 0.62 : 1.0" % (list(CITIZENS).index('boy'), list(CITIZENS).index('girl'))} if cz else None)
     BA = {'phoenix': {'stand': 'phoenix.stand', 'fly': 'phoenix.fly'}, 'drake': {'stand': 'drake.stand', 'fly': 'drake.fly'}, 'stormwolf': {'move': 'wolf.move'}}
     for k in BEASTS: a = {n: 'animation.gs.'+v for n, v in BA[k].items()}; fly = k != 'stormwolf'; centity('gs:beast_'+k, T(k), 'geometry.gs.'+k, {**a, 'bite': 'animation.gs.wolf.bite', **({'ctl': 'controller.animation.gs.beast'} if fly else {})}, ['ctl'] if fly else ['move'])

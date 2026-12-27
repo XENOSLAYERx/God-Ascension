@@ -18,6 +18,7 @@ import { essence, give, addXp, need } from './progress.js';
 import { believe, crowd, celebrate, bubble } from './worship.js';
 import { mark, unmark } from './sites.js';
 import { emit } from './quests.js';
+import { nextRival, approach } from './rivals.js';
 const free = p => { const r = run(p), d = data(p); return alive(p) && d.awake && !r.ev && !r.scene && !r.menu && !r.pil && !r.building && !r.starting && !r.calling && !busy(p) && !fightOf(p) && !inScene(p) && p.dimension.id === 'minecraft:overworld'; };
 /** Open sky above and the surface close by. */
 const outside = p => { const t = topAt(p.dimension, p.location.x, p.location.z); return t && t.y <= p.location.y + 3; };
@@ -93,9 +94,11 @@ export const raid = p => activity(p, 'raid', async c => {
 });
 /** Travellers on the road, when there is no village to raid. */
 export async function caravan(p) { const q = place(p, 14, 22, 8); if (!q) return false; const d = data(p); lead(p, q, [1, .6, .3]); snd(p.dimension, 'crowd_gasp', p.location, 1); toast(p, 'warn', 'Voices on the road', '§fTravellers are surrounded'); const ok = await defend(p, q, { waves: 2, people: 4, r: 12, names: ['Carter', 'Ilsa', 'Old Wynn', 'The cook'], size: w => 2 + w + Math.floor(d.rank / 3), types: ['hollow', 'shade', 'hollow_knight'], start: 'Four of them, one cart, and no plan. Go.' }); unlead(p); if (ok && p.isValid) { const e = reward(p); believe(p, 8 + d.rank * 3); give(p, 'minecraft:golden_carrot', 4); toast(p, 'done', 'The road is open', `§b+${e} Essence`); } return ok; }
-export const KINDS_ = { star, duel, raid, caravan };
+/** A challenger on the road. */
+export async function rival(p) { const id = nextRival(p); return id ? approach(p, id) : false; }
+export const KINDS_ = { star, duel, raid, caravan, rival };
 /** Called once a minute. The first one comes after some minutes of play, the next ones a good while apart. */
 export function eventTick(p) {
   const r = run(p), d = data(p), t = now(); if (d.set.events === false || d.story.ch < 2 || d.story.ch === 9) return; r.evT ??= t + irnd(5000, 9000); if (t < r.evT || !free(p) || !outside(p) || p.isSneaking || foes(p, p.location, 14, 3).length) return; if (world.getAllPlayers().some(q => q.id !== p.id && run(q).ev && q.dimension.id === p.dimension.id && dist(q.location, p.location) < 90)) return;
-  const L = []; if (village(p)) L.push('raid', 'raid', 'raid'); else L.push('caravan'); if (night()) L.push('star', 'star', 'star'); else L.push('star'); if (d.rank >= 2 && pairs(d).length) L.push('duel', 'duel'); const M = L.filter(k => k !== r.lastEv), k = pick(M.length ? M : L); r.lastEv = k; r.evT = t + 1200; go(async () => { const ok = await KINDS_[k](p); if (p.isValid) run(p).evT = now() + (ok ? irnd(11000, 20000) : irnd(3000, 6000)); });
+  const L = []; if (village(p)) L.push('raid', 'raid', 'raid'); else L.push('caravan'); if (night()) L.push('star', 'star', 'star'); else L.push('star'); if (d.rank >= 2 && nextRival(p)) L.push('rival', 'rival', 'rival'); if (d.rank >= 2 && pairs(d).length) L.push('duel', 'duel'); const M = L.filter(k => k !== r.lastEv), k = pick(M.length ? M : L); r.lastEv = k; r.evT = t + 1200; go(async () => { const ok = await KINDS_[k](p); if (p.isValid) run(p).evT = now() + (ok ? irnd(11000, 20000) : irnd(3000, 6000)); });
 }

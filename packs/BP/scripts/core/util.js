@@ -25,7 +25,7 @@ export const now = () => system.currentTick;
 export const wait = n => system.waitTicks(Math.max(1, Math.round(n)));
 export const TAU = Math.PI * 2;
 export const ov = () => world.getDimension('overworld');
-export const REALM = 'gs:divine_realm';
+export const REALM = 'gs:divine_realm', BEYOND = 'gs:beyond';
 
 const quiet = /invalid|unloaded|removed|not loaded|LocationInUnloaded|OutOfWorld|LocationOutOfWorld/i;
 export function log(tag, e) { const m = `${e?.name ?? ''} ${e?.message ?? e}`; if (!quiet.test(m)) console.warn(`[GS] ${tag}: ${m} ${e?.stack ?? ''}`); }
@@ -129,5 +129,6 @@ export function groundAt(dim, pos, down = 24) {
   return pos;
 }
 export function topAt(dim, x, z) { try { if (!dim.isChunkLoaded({ x, y: 64, z })) return; const b = dim.getTopmostBlock({ x, z }); return b ? V(x, b.location.y + 1, z) : undefined; } catch { } }
-export const airy = (dim, pos) => { try { const b = dim.getBlock(pos); return b ? b.isAir || !b.isSolid && !b.isLiquid : false; } catch { return false; } };
+const SOFT = /air$|light_block|short_grass|tall_grass|fern|flower|tulip|daisy|bluet|allium|orchid|poppy|dandelion|cornflower|torch|carpet|vine|web|snow_layer|sapling|sign|banner|button|lever|rail|pressure_plate/;
+export const airy = (dim, pos) => { try { const b = dim.getBlock(pos); return b ? b.isAir || SOFT.test(b.typeId) : false; } catch { return false; } };
 export const Cause = EntityDamageCause;

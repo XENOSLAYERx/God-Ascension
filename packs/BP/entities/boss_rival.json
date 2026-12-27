@@ -78,11 +78,10 @@
     "is_pushable_by_piston": false
    },
    "minecraft:nameable": {
-    "always_show": false,
+    "always_show": true,
     "allow_name_tag_renaming": false
    },
    "minecraft:boss": {
-    "name": "A Challenger",
     "hud_range": 64,
     "should_darken_sky": false
    },
@@ -123,6 +122,23 @@
    },
    "minecraft:loot": {
     "table": "loot_tables/gs/boss_rival.json"
+   },
+   "minecraft:interact": {
+    "interactions": [
+     {
+      "on_interact": {
+       "filters": {
+        "test": "is_family",
+        "subject": "other",
+        "value": "player"
+       },
+       "event": "gs:talk"
+      },
+      "interact_text": "action.interact.talk",
+      "swing": false,
+      "cooldown": 0.5
+     }
+    ]
    }
   },
   "component_groups": {
