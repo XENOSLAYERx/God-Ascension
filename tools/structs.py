@@ -229,7 +229,7 @@ def finish(a):
     g0 = s.g.copy(); was = lambda q: s.pal[g0[q]][0] if g0[q] >= 0 else A; L = light.light(s, th, 10 if k.startswith(('town', 'dungeon', 'isle')) else 8); left = light.dark(s)[0]; assert left <= 2, (k, 'still dark', left); s.save(k)
     return k, (None if at is None and not k.startswith('realm_') else {'m': marks, 'l': [[x-int(at[0]), y-int(at[1]), z-int(at[2]), b, was((x, y, z))] if at is not None else [x, y, z, b, was((x, y, z))] for x, y, z, b in L]}), len(L)
 def everything():
-    import towns
+    import towns, dungeons, worlds, titan
     out = {}
     for f in WORLD: out[f.__name__] = f()
     out['divine_dungeon'].buried = True; out['realm_plaza'] = plaza()
@@ -239,7 +239,7 @@ def everything():
     for lv in (1, 2, 3): out[f'realm_gate_{lv}'] = gatebuild(lv)
     for k, s in out.items():
         if k.startswith(('realm', 'arena')): s.ground = 15 if k.startswith('realm') else 9
-    out = {k: (s, THEME.get(k, 'ruin' if k in SITES else 'celestial')) for k, s in out.items()}; [out.update(m.build()) for m in (towns, *MORE)]; return out
+    out = {k: (s, THEME.get(k, 'ruin' if k in SITES else 'celestial')) for k, s in out.items()}; [out.update(m.build()) for m in (towns, dungeons, worlds, titan, *MORE)]; return out
 MORE = []
 def build():
     from concurrent.futures import ProcessPoolExecutor

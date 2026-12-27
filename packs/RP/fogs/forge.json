@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "gs:forge"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 0.08,
+    "fog_end": 0.8,
+    "fog_color": "#4A1A0A",
+    "render_distance_type": "render"
+   }
+  }
+ }
+}

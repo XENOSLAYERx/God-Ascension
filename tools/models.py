@@ -194,7 +194,7 @@ def golem():
     for L, x in (('leftArm', 8), ('rightArm', -14)): B(L, (x, 18, -3), (6, 9, 6), ('marble', w)); B(L, (x-1, 5, -4), (8, 11, 8), ('marble', w, g)); B(L, (x-1, 23, -4), (8, 6, 8), ('gold', g))
     for L, x in (('leftLeg', 1), ('rightLeg', -7)): B(L, (x, 0, -3), (6, 11, 7), ('marble', w, g))
     m.bones['leftArm']['pivot'] = (8, 25, 0); m.bones['rightArm']['pivot'] = (-8, 25, 0); return m
-FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock', 'plaza', 'field', 'ruin', 'pillar', 'slab']+skyart.SKIES
+FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock', 'plaza', 'field', 'ruin', 'pillar', 'slab', 'egg']+skyart.SKIES
 def fx(k):
     m = Model('gs.fx_'+k, 128, 128, vis=(12, 12, 4)); m.bone('root'); m.bone('spin', (0, 8, 0), 'root'); m.bone('spin2', (0, 8, 0), 'root'); B = m.cube; W, L = '#f0f4ff', '#c4d0e8'; b = 'spin'; MB, G = ('marble', '#eee8da'), ('gold', '#e8b43c'); MT = ('marble', '#eee8da', '#e8b43c'); GR = ('stone', '#9a8f7c', None, '#7fb852')
     if k == 'spear': B(b, (-.5, 7.5, -14), (1, 1, 30), ('glow', L)); B(b, (-1.5, 6.5, -20), (3, 3, 7), ('crystal', W)); B(b, (-.5, 7.5, -25), (1, 1, 5), ('glow', W)); B(b, (-4, 7.5, -15), (8, 1, 2), ('crystal', L)); B(b, (-.5, 4, -15), (1, 8, 2), ('crystal', L)); B(b, (-1, 7, 14), (2, 2, 3), ('crystal', L))
@@ -246,6 +246,7 @@ def fx(k):
         [B('root', (x, -.5, z), (s_, s_*.6, s_), ST('#9a8f7c'), (r, r*2, r), (x, 0, z)) for x, z, s_, r in ((-34, -20, 5, 14), (-14, 26, 6, 30), (10, 24, 4, 50), (24, -22, 5, 22), (44, -16, 6, 70), (-52, -14, 7, 8))]
     elif k == 'ruin': B('root', (-9, 0, -4), (18, 5, 8), ('stone', '#8a806e')); B('root', (-9, 5, -4), (7, 14, 7), ('stone', '#9a8f7c')); B('root', (3, 5, -3), (5, 7, 6), ('stone', '#8a806e')); B('root', (-10, 18, -5), (9, 3, 9), MT); B('root', (0, 0, -9), (6, 5, 5), MB, (0, 30, 10), (0, 0, -9)); B('root', (-14, 0, 2), (5, 3, 6), MB, (0, -20, 0), (-14, 0, 2))
     elif k == 'pillar': B('root', (-6, 0, -6), (12, 4, 12), ('stone', L)); B('root', (-4, 4, -4), (8, 40, 8), ('rune', '#8a8a9a', W)); B('root', (-6, 44, -6), (12, 4, 12), ('stone', L)); B('spin2', (-2, 50, -2), (4, 6, 4), ('crystal', W))
+    elif k == 'egg': B(b, (-5, 0, -5), (10, 2, 10), ('scales', L)); B(b, (-6.5, 2, -6.5), (13, 8, 13), ('scales', W)); B(b, (-6, 10, -6), (12, 4, 12), ('scales', W)); B(b, (-4.5, 14, -4.5), (9, 3, 9), ('scales', L)); B(b, (-2.5, 17, -2.5), (5, 2, 5), ('scales', W)); [B(b, (x, y, z), (2, 3, 1), ('glow', W)) for x, y, z in ((-4, 5, -7), (2, 7, -7), (-1, 11, -6.6), (3, 3, 6), (-3, 8, 6))]
     elif k == 'slab': B('root', (-16, -6, -16), (32, 6, 32), ('tiles', '#c8c0e0', '#e8b43c')); B('root', (-12, -12, -12), (24, 7, 24), ('stone', '#9a8f7c')); B('root', (-6, -18, -6), (12, 7, 12), ('stone', '#7a7060'))
     return m
 def all_models():

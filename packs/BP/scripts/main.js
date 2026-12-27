@@ -23,6 +23,11 @@ import { talkTo, citizenDied } from './systems/town.js';
 import { touchRival } from './systems/rivals.js';
 import { skill, suitTick, armTick } from './systems/arms.js';
 import './systems/soul.js';
+import './data/foes.js';
+import { dungeonTick, inDungeon } from './systems/dungeon.js';
+import { beastTick, beastItems } from './systems/beasts.js';
+import { worldTick, worldOf } from './systems/worlds.js';
+import { titanItems } from './systems/titans.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
 import { eventTick } from './systems/events.js';
@@ -55,7 +60,7 @@ const ready = new Set();
 async function join(p) {
   const d = data(p); restore(p); strip(p); view(p); quality(); safe(() => p.fogSettings.remove('gs:fight')); safe(() => p.stopMusic()); run(p).safeT = now() + 60; vitals(p); nametag(p); unmark(p); await wait(30); if (!p.isValid) return;
   if (d.ver !== VERSION) { d.ver = VERSION; touch(p); version(p); }
-  if (inArena(p)) { sendBack(p); await wait(30); } ready.add(p.id); if (!p.isValid) return;
+  if (inArena(p) || inDungeon(p) || worldOf(p)) { sendBack(p); await wait(30); } ready.add(p.id); if (!p.isValid) return;
   if (!d.intro) { d.scenes.opening ??= 0; for (let i = 0; i < 80 && !(alive(p) && p.isOnGround); i++) await wait(10); if (!p.isValid) return; if (d.set.cine !== 'off') { const f = await intro(p); if (f) await play(p, 'opening'); } if (!p.isValid) return; d.intro = 1; touch(p); kit(p); toast(p, 'chapter', 'The Unknown System', '§7Chapter 1'); }
   kit(p);
 }
@@ -69,7 +74,7 @@ world.afterEvents.playerDimensionChange.subscribe(({ player: p }) => { land(p); 
 world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonState: s }) => { run(p).buttons = true; const down = s === 'Pressed'; if (inScene(p)) { if (down) cineButton(p, button); return; } if (button === 'Sneak') sneakInput(p, down); else if (button === 'Jump') jumpInput(p, down); });
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => { if (!/Attack|Mine|None/.test(String(swingSource ?? 'Attack'))) return; const r = run(p), t = r.swingT; swing(p); if (r.swingT !== t) { if (r.combo % 4 === 3) emit(p, 'combo'); } });
 formed.push(p => emit(p, 'transform'));
-const USE = {
+const USE = { ...beastItems, ...titanItems,
   'gs:system_interface': p => p.isSneaking ? transform(p) : menu(p), 'gs:realm_key': p => inRealm(p) ? leave(p) : enter(p), 'gs:war_horn': p => p.isSneaking ? charge(p) : council(p),
   'gs:dormant_artifact': async p => { const d = data(p); if (d.story.ch === 1 && d.story.step === 0) { part(p.dimension, 'runes', up(p.location, .2), { color: [.4, .85, 1] }); say(p, '...h... ...st...', true); run(p).toastBusy = false; emit(p, 'artifact'); } else tell(p, '§7It is only a shell now. The rest of it is in you.'); },
   'gs:divine_nectar': p => { if (!take(p, 'divine_nectar', 1)) return; energy(p, 60); heal(p, 8); part(p.dimension, 'heal', up(p.location, 1)); safe(() => p.playSound('random.drink')); }, 'gs:essence_shard': p => { const n = p.isSneaking ? count(p, 'essence_shard') : 1; if (take(p, 'essence_shard', n)) { essence(p, n); safe(() => p.playSound('random.orb', { pitch: 1.4 })); run(p).msg = { t: now() + 30, m: `${g('star')} §b+${n} Essence §8(${Math.floor(data(p).essence)})` }; } },
@@ -100,7 +105,7 @@ let T = 0, saveT = 0; const each = f => { for (const p of world.getAllPlayers())
 system.runInterval(() => {
   T++; each(p => { const r = run(p); if (!r.buttons && r.wasSneak !== p.isSneaking) { r.wasSneak = p.isSneaking; if (inScene(p)) { if (r.wasSneak) cineButton(p, 'Sneak'); } else sneakInput(p, r.wasSneak); } /* devices that never report buttons */ if (p.isOnGround) r.groundT = now(); if (r.fly) flyTick(p); presenceTick(p, T); if (r.dodgeT && r.dodgeT !== r.dodgeSeen) { r.dodgeSeen = r.dodgeT; emit(p, 'dodge'); } });
   if (T % 2 === 0) each(p => { const r = run(p); if (T % 10 === 0 || r.heldS !== p.selectedSlotIndex) { r.heldS = p.selectedSlotIndex; r.held = mainhand(p); r.casterHeld = caster(r.held); } hud(p); pumpToasts(p); });
-  if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); }); reapFx(); }
-  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 9) each(p => { if (alive(p) && !inScene(p)) suitTick(p); }); if (T % 5 === 3) each(p => { if (alive(p) && !inScene(p)) armTick(p, T); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
+  if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); dungeonTick(p); beastTick(p, T); }); reapFx(); }
+  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 9) each(p => { if (alive(p) && !inScene(p)) suitTick(p); }); if (T % 5 === 3) each(p => { if (alive(p) && !inScene(p)) armTick(p, T); }); if (T % 20 === 13) each(worldTick); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
   if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); safe(() => eventTick(p)); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
 }, 1);

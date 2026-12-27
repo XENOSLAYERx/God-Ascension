@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "gs:hour"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 0.15,
+    "fog_end": 0.95,
+    "fog_color": "#E2CF9A",
+    "render_distance_type": "render"
+   }
+  }
+ }
+}

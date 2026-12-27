@@ -1,0 +1,16 @@
+{
+ "format_version": "1.16.100",
+ "minecraft:fog_settings": {
+  "description": {
+   "identifier": "gs:grave"
+  },
+  "distance": {
+   "air": {
+    "fog_start": 0.05,
+    "fog_end": 0.7,
+    "fog_color": "#123A30",
+    "render_distance_type": "render"
+   }
+  }
+ }
+}

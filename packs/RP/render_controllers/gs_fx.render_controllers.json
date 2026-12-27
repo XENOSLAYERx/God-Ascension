@@ -34,6 +34,7 @@
       "Geometry.ruin",
       "Geometry.pillar",
       "Geometry.slab",
+      "Geometry.egg",
       "Geometry.heaven",
       "Geometry.dawnsky"
      ]
@@ -69,6 +70,7 @@
       "Texture.ruin",
       "Texture.pillar",
       "Texture.slab",
+      "Texture.egg",
       "Texture.heaven",
       "Texture.dawnsky"
      ]

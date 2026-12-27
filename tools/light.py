@@ -24,7 +24,7 @@ def spots(s, L, O, need=8):
     """Where something with legs could stand: solid under it, two free cells."""
     n = [p[0] for p in s.pal]+[A]; fr = np.array([any(x in q.split(':')[1] for x in OPEN) for q in n[:-1]]+[not void])[s.g]; ok = np.zeros_like(O); ok[:, 1:-1] = O[:, :-2] & fr[:, 1:-1] & fr[:, 2:] & (s.g[:, :-2] >= 0); return ok & (L < need), ok
 KEEP = ('furnace', 'pumpkin', 'altar', 'tablet', 'heart', 'core', 'forge', 'chest', 'water', 'jigsaw', 'bridge', 'lava', 'magma', 'seal', 'glass')
-STYLE = {'celestial': ('gs:celestial_lamp', 'minecraft:lantern'), 'void': ('gs:void_lamp', 'gs:void_lamp'), 'ember': ('gs:ember_lamp', 'minecraft:lantern'), 'town': ('gs:celestial_lamp', 'minecraft:lantern'), 'ruin': ('gs:celestial_lamp', 'minecraft:lantern')}
+STYLE = {'crypt': ('minecraft:ochre_froglight', 'minecraft:lantern'), 'gaol': ('minecraft:shroomlight', 'minecraft:lantern'), 'isle': ('gs:celestial_lamp', 'minecraft:lantern'), 'celestial': ('gs:celestial_lamp', 'minecraft:lantern'), 'void': ('gs:void_lamp', 'gs:void_lamp'), 'ember': ('gs:ember_lamp', 'minecraft:lantern'), 'town': ('gs:celestial_lamp', 'minecraft:lantern'), 'ruin': ('gs:celestial_lamp', 'minecraft:lantern')}
 def light(s, style='celestial', need=8, limit=400):
     """Hangs lanterns where there is a ceiling, stands them by the walls, sets lamps into open floors, and uses invisible light on roofs. Returns what was added."""
     floor, hang = STYLE[style]; out = []; w, h, l = s.d; cap = {}

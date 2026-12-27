@@ -191,7 +191,7 @@ function counter(p, by) {
 }
 export const onParry = [], onDodge = [];
 export function dodge(p) {
-  const r = run(p), d = data(p), t = now(); if (!d.awake || r.scene || (r.cd.dodge ?? 0) > t || r.lock > t + 6 || d.energy < 8 || p.isFlying) return false; r.cd.dodge = t + 18; energy(p, -8); r.iframe = t + 9; r.dodgeT = t; const m = safe(() => p.inputInfo.getMovementVector(), { x: 0, y: 0 }), f = flat(p.getViewDirection()), rr = right(f);
+  const r = run(p), d = data(p), t = now(); if (!d.awake || r.scene || (r.cd.dodge ?? 0) > t || r.lock > t + 6 || d.energy < 8 || p.isFlying || p.getComponent('minecraft:riding')) return false; r.cd.dodge = t + 18; energy(p, -8); r.iframe = t + 9; r.dodgeT = t; const m = safe(() => p.inputInfo.getMovementVector(), { x: 0, y: 0 }), f = flat(p.getViewDirection()), rr = right(f);
   let dir = Math.hypot(m.x, m.y) > .1 ? norm(add(mul(f, m.y), rr, -m.x)) : mul(f, -1); const k = Math.abs(m.x) > Math.abs(m.y) ? (m.x > 0 ? 'l' : 'r') : m.y > .1 ? 'f' : 'b'; d.set.body && anim(p, 'p.dodge_' + k); const v = p.getVelocity(); p.applyImpulse(V(dir.x * 1.05 - v.x * .5, p.isOnGround ? .16 : .02, dir.z * 1.05 - v.z * .5));
   const a = d.auth ?? 'soul'; snd(p.dimension, 'dodge', p.location, .6); echo(p, a, 8); wave(p.dimension, a, p.location, 2.6); for (let i = 0; i < 4; i++) later(1 + i * 2, () => p.isValid && trail(p.dimension, a, up(p.location, .9))); d.stats.dodges++; r.blocking = false;
   for (const e of foes(p, p.location, 4, 4)) if ((ts(e)?.windup ?? 0) > t) { energy(p, 14); psnd(p, 'sys_tick', .8, 1.5); onDodge.forEach(q => q(p, e)); break; } return true;

@@ -36,6 +36,7 @@
     "ruin": "textures/gs/entity/fx_ruin",
     "pillar": "textures/gs/entity/fx_pillar",
     "slab": "textures/gs/entity/fx_slab",
+    "egg": "textures/gs/entity/fx_egg",
     "heaven": "textures/gs/entity/fx_heaven",
     "dawnsky": "textures/gs/entity/fx_dawnsky"
    },
@@ -69,6 +70,7 @@
     "ruin": "geometry.gs.fx_ruin",
     "pillar": "geometry.gs.fx_pillar",
     "slab": "geometry.gs.fx_slab",
+    "egg": "geometry.gs.fx_egg",
     "heaven": "geometry.gs.fx_heaven",
     "dawnsky": "geometry.gs.fx_dawnsky"
    },

@@ -92,7 +92,7 @@ def titles():
     for c, t in re.findall(r"'§(.)§l((?:[^'\\]|\\.)+)'", s): T[t.replace("\\'", "'")] = c
     for t in re.findall(r"^\s+\d+: \{ name: (?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\")", q, re.M): T[(t[0] or t[1]).replace("\\'", "'")] = 'f'
     for t in re.findall(r"^  \w+: \{ a: \d, name: '([^']+)'", open(f'{SCR}/systems/realm.js').read(), re.M): T[t] = 'b'
-    for t, c in (('OVERDRIVE', '6'), ('STAGGERED', 'e'), ('3', 'b'), ('2', 'b'), ('1', 'b')): T[t] = c
+    for t, c in (('Adventures', '6'), ('The Way Down', 'd'), ('Rifts', 'b'), ('Divine Beasts', 'a'), ('Titans', '6'), ('TITANFALL', '6'), ('CLEARED', '6'), ('NOT YET', 'c'), ('Hatchling', 'f'), ('OVERDRIVE', '6'), ('STAGGERED', 'e'), ('3', 'b'), ('2', 'b'), ('1', 'b')): T[t] = c
     for t in ('Sixteen authorities', 'For everyone who was the fourteenth'): T[t] = '7'
     for k, a in AUTH.items():
         c = a['code'][1]; T[a['name'].upper()] = c; T[a['form'][0]] = c
@@ -102,6 +102,13 @@ def titles():
         T.setdefault(a['name'], a['code'][1]); T.setdefault(a['weapon'], a['code'][1])
         for b in a['ab']: T.setdefault(b['name'], a['code'][1])
     for g in GODS.values(): T[g['name']] = AUTH[g['auth']]['code'][1]
+    for f in ('systems/dungeon', 'systems/worlds', 'systems/titans', 'systems/beasts'):
+        for c, t in re.findall(r"'§(.)§l([^'$§]+)'", open(f'{SCR}/{f}.js').read()): T.setdefault(t.replace("\\'", "'"), c)
+    for n, c in re.findall(r"name: '([^']+)', sub: '[^']*', code: '§(.)'", open(f'{SCR}/data/dungeons.js').read()+open(f'{SCR}/data/worlds.js').read()): T.setdefault(n, c)
+    for c, L in re.findall(r"code: '§(.)'.*?isles: \[(.*?)\]\],", open(f'{SCR}/data/worlds.js').read(), re.S): [T.setdefault(n, c) for n in re.findall(r"\['([^']+)', '\w+', ", L)]
+    for n in re.findall(r"\['([^']+)', '[^']+'\]", re.search(r"NAMES = \[(.*?)\], RANK", open(f'{SCR}/systems/titans.js').read()).group(1)): T.setdefault(n, '6')
+    for n in ('1 LEFT', '2 LEFT', '3 LEFT', 'LAST ONE'): T.setdefault(n, 'c')
+    for n in re.findall(r"name: '([^']+)', auth", open(f'{SCR}/systems/beasts.js').read()): T.setdefault(n, 'f')
     for i, r in enumerate(RANKS if 'RANKS' in globals() else []): T.setdefault(r if isinstance(r, str) else r[0], 'e')
     return T
 SHOT = {'brannok': (46, 5.6), 'gaoler': (28, 5.6), 'broodmother': (30, 6)}  # where the head is, and how large
