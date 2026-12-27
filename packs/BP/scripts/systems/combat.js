@@ -59,7 +59,7 @@ export const mainhand = p => safe(() => p.getComponent('minecraft:equippable').g
 let shown = 0;
 export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) return; try { const t = new TextPrimitive(V(pos.x + rnd(-.4, .4), pos.y + rnd(.2), pos.z + rnd(-.4, .4)), text); t.timeLeft = .7; t.visibleTo = [p]; t.depthTest = false; t.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 }; t.scale = clamp(1 + (parseFloat(String(text).replace(/§./g, '')) || 0) / 60, 1.1, 2.6); shown++; world.primitiveShapesManager.addText(t, p.dimension); let i = 0; const h = system.runInterval(() => { try { if (++i > 6) { system.clearRun(h); shown--; t.remove(); } else t.setLocation(up(t.location, .12)); } catch { if (i <= 6) { shown--; i = 99; } system.clearRun(h); } }, 2); } catch { } }
 // Damage ------------------------------------------------------------------
-export let dealing = null; const dealt = new Map();
+export let dealing = null, lingering = false; /** set by the boss engine: takes a hit that the game itself refused */ export const refused = { f: null }; const dealt = new Map();
 /** All divine damage. amt is the base value; the caster's power, passives, marks and evolutions are applied here. */
 export function hit(p, e, amt, o = {}) {
   if (!alive(e) || !p.isValid) return 0; const d = data(p), r = run(p), a = o.auth ?? d.auth, m = o.raw ? null : ts(e, 1); let k = o.raw ? 1 : power(p), crit = false;
@@ -76,9 +76,9 @@ export function hit(p, e, amt, o = {}) {
   return strike(p, e, n, crit, o);
 }
 export function strike(p, e, n, crit, o = {}) {
-  const h = hp(e); if (!h) return 0; const before = h.currentValue; dealing = p; let ok = false; try { ok = e.applyDamage(n, { cause: o.cause ?? (isP(p) ? Cause.entityAttack : Cause.magic), damagingEntity: p }); } catch (x) { log('dmg', x); } finally { dealing = null; }
+  const h = hp(e); if (!h) return 0; const before = h.currentValue; dealing = p; lingering = !!o.dot; let ok = false; try { ok = e.applyDamage(n, { cause: o.cause ?? (isP(p) ? Cause.entityAttack : Cause.magic), damagingEntity: p }); } catch (x) { log('dmg', x); } finally { dealing = null; lingering = false; }
   if (!ok && alive(e) && !(ts(e)?.guard > now())) { // refused by hurt immunity: rapid hits still count
-    const eff_ = n * scaleFor(e, p); if (before - eff_ > 1) safe(() => h.setCurrentValue(before - eff_)); else { safe(() => h.setCurrentValue(1)); later(11, () => { if (alive(e) && p.isValid) { dealing = p; try { e.applyDamage(1000, { cause: Cause.magic, damagingEntity: p }); } finally { dealing = null; } } }); } }
+    const eff_ = n * scaleFor(e, p); if (isBoss(e) && refused.f) refused.f(p, e, eff_, h); else if (before - eff_ > 1) safe(() => h.setCurrentValue(before - eff_)); else { safe(() => h.setCurrentValue(1)); later(11, () => { if (alive(e) && p.isValid) { dealing = p; try { e.applyDamage(1000, { cause: Cause.magic, damagingEntity: p }); } finally { dealing = null; } } }); } }
   if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) { const a = o.auth ?? data(p).auth; if (a) struck(p.dimension, a, mid(e), crit ? 2 : n > 14 ? 1 : 0); procs(p, e, n, o); if (isBoss(e)) wrath(p, 1); } }
   if (isP(p)) ts(e, 1).last = p.id; if (o.kb) shove(e, sub(e.location, o.from ?? p.location), o.kb, o.lift ?? .35); return n;
 }

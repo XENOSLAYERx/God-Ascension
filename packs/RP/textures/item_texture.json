@@ -431,6 +431,9 @@
   "gs_silent_bell": {
    "textures": "textures/gs/items/silent_bell"
   },
+  "gs_war_horn": {
+   "textures": "textures/gs/items/war_horn"
+  },
   "gs_realm_key": {
    "textures": "textures/gs/items/realm_key"
   },

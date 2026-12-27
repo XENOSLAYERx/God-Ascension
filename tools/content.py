@@ -1,6 +1,6 @@
 """Single source of truth for content shared by the asset generators and the scripts.
 `export_js()` writes packs/BP/scripts/data/content.js."""
-VERSION = (2, 1, 2)
+VERSION = (2, 2, 0)
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BP, RP = f'{ROOT}/packs/BP', f'{ROOT}/packs/RP'
@@ -229,6 +229,7 @@ RELICS = {
  'lantern_mourne': ('Mourne\'s Lantern', 'lantern', '#c6ffd8', 'Once every ten minutes, refuses your death.', 1),
  'orivane_letter': ('Orivane\'s Letter', 'letter', '#fff0c0', 'Use: read the First Hand\'s last words.', 1),
  'silent_bell': ('The Silent Bell', 'bell', '#a88ad0', 'Use: summon a boss you have already defeated.', 1),
+ 'war_horn': ('War Horn', 'horn', '#ffcf7a', 'Use: orders for your army, and gods who come when you call. Sneak + Use: charge!', 1),
  'realm_key': ('Heavenly Key', 'key', '#ffd447', 'Use: travel to your Divine Realm, or return.', 1),
  'divine_nectar': ('Divine Nectar', 'nectar', '#ffd98a', 'Use: restore 60 energy and some health.', 16),
 }

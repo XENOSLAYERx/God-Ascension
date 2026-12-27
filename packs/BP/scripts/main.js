@@ -20,7 +20,8 @@ import { onTouch, beacon, unmark } from './systems/sites.js';
 import { stopActivity } from './systems/activity.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
-import { strayFollower, enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
+import { charge, council, hornKit } from './systems/army.js';
+import { strayFollower, enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, regroup, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
 import { menu } from './systems/ui.js';
 import { TABLETS } from './data/quests.js';
 
@@ -57,13 +58,13 @@ async function intro(p) { const { ActionFormData } = await import('./core/form.j
 world.afterEvents.playerSpawn.subscribe(({ player: p, initialSpawn }) => { if (initialSpawn) go(() => join(p)); else { const d = data(p); d.stats.deaths++; touch(p); fix(p); run(p).safeT = now() + 60; run(p).blocking = false; if (d.awake) { energy(p, 60); later(40, () => remark(p, 'death', 200)); } nametag(p); } });
 world.beforeEvents.playerLeave.subscribe(({ player: p }) => { flush(p); dismiss(p); dismissAll(p); const id = p.id; abort(id); stopActivity(p); system.run(() => { depopulate(id); ready.delete(id); }); });
 world.afterEvents.playerLeave.subscribe(({ playerId }) => { system.runTimeout(() => { if (!world.getAllPlayers().some(q => q.id === playerId)) forget(playerId); }, 20); });
-world.afterEvents.playerDimensionChange.subscribe(({ player: p }) => { land(p); view(p); unmark(p); dismissAll(p); if (!inScene(p)) safe(() => p.camera.clear()); });
+world.afterEvents.playerDimensionChange.subscribe(({ player: p }) => { land(p); view(p); unmark(p); regroup(p); if (!inScene(p)) safe(() => p.camera.clear()); });
 // Input ---------------------------------------------------------------------------------------------------
 world.afterEvents.playerButtonInput.subscribe(({ player: p, button, newButtonState: s }) => { run(p).buttons = true; const down = s === 'Pressed'; if (inScene(p)) { if (down) cineButton(p, button); return; } if (button === 'Sneak') sneakInput(p, down); else if (button === 'Jump') jumpInput(p, down); });
 world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => { if (!/Attack|Mine|None/.test(String(swingSource ?? 'Attack'))) return; const r = run(p), t = r.swingT; swing(p); if (r.swingT !== t) { if (r.combo % 4 === 3) emit(p, 'combo'); } });
 formed.push(p => emit(p, 'transform'));
 const USE = {
-  'gs:system_interface': p => p.isSneaking ? transform(p) : menu(p), 'gs:realm_key': p => inRealm(p) ? leave(p) : enter(p),
+  'gs:system_interface': p => p.isSneaking ? transform(p) : menu(p), 'gs:realm_key': p => inRealm(p) ? leave(p) : enter(p), 'gs:war_horn': p => p.isSneaking ? charge(p) : council(p),
   'gs:dormant_artifact': async p => { const d = data(p); if (d.story.ch === 1 && d.story.step === 0) { part(p.dimension, 'runes', up(p.location, .2), { color: [.4, .85, 1] }); say(p, '...h... ...st...', true); run(p).toastBusy = false; emit(p, 'artifact'); } else tell(p, '§7It is only a shell now. The rest of it is in you.'); },
   'gs:divine_nectar': p => { if (!take(p, 'divine_nectar', 1)) return; energy(p, 60); heal(p, 8); part(p.dimension, 'heal', up(p.location, 1)); safe(() => p.playSound('random.drink')); }, 'gs:essence_shard': p => { const n = p.isSneaking ? count(p, 'essence_shard') : 1; if (take(p, 'essence_shard', n)) { essence(p, n); safe(() => p.playSound('random.orb', { pitch: 1.4 })); run(p).msg = { t: now() + 30, m: `${g('star')} §b+${n} Essence §8(${Math.floor(data(p).essence)})` }; } },
   'gs:lantern_mourne': p => tell(p, '§2It is warm on the side that faces you. §7Carry it: once every ten minutes, it refuses your death.'),
@@ -93,6 +94,6 @@ system.runInterval(() => {
   T++; each(p => { const r = run(p); if (!r.buttons && r.wasSneak !== p.isSneaking) { r.wasSneak = p.isSneaking; if (inScene(p)) { if (r.wasSneak) cineButton(p, 'Sneak'); } else sneakInput(p, r.wasSneak); } /* devices that never report buttons */ if (p.isOnGround) r.groundT = now(); if (r.fly) flyTick(p); presenceTick(p, T); if (r.dodgeT && r.dodgeT !== r.dodgeSeen) { r.dodgeSeen = r.dodgeT; emit(p, 'dodge'); } });
   if (T % 2 === 0) each(p => { const r = run(p); if (T % 10 === 0 || r.heldS !== p.selectedSlotIndex) { r.heldS = p.selectedSlotIndex; r.held = mainhand(p); r.casterHeld = caster(r.held); } hud(p); pumpToasts(p); });
   if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); }); reapFx(); }
-  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) kit(p); }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
+  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
   if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
 }, 1);

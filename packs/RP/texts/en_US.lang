@@ -1,5 +1,5 @@
-pack.name=§b§lGod System:§r §eDivine Ascension §72.1.2
-gs.pictures=2.1.2
+pack.name=§b§lGod System:§r §eDivine Ascension §72.2.0
+gs.pictures=2.2.0
 pack.description=An animated, cinematic RPG journey from mortal to creator.
 item.gs:weapon_thunder=Stormpiercer
 item.gs:weapon_fire=Emberbrand
@@ -144,6 +144,7 @@ item.gs:ring_hours=Ring of Lost Hours
 item.gs:lantern_mourne=Mourne's Lantern
 item.gs:orivane_letter=Orivane's Letter
 item.gs:silent_bell=The Silent Bell
+item.gs:war_horn=War Horn
 item.gs:realm_key=Heavenly Key
 item.gs:divine_nectar=Divine Nectar
 item.gs:celestial_blade=Celestial Blade

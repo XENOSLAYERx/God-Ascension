@@ -36,7 +36,7 @@ scene('boss_intro', 'Divine Boss', async (c, { id, c: q, first }) => {
 /** The world around it (body, arena, damage) is changed by systems/bosses.js on real ticks; this scene is only the camera and the voice. */
 scene('boss_turn', 'It Is Not Over', async (c, { id, c: q, e, line: l, name }) => {
   const st = BOSS_STATS[id], H = st.h, a = BOSS[id].auth, d = flat(sub(c.at, q)), r = right(d), big = H > 4 ? 1.7 : 1, [who] = id === 'silence' ? ['silence'] : LINES[id]; c.sound('cine_heart', 1); c.fov(58, 10); c.cam(add(add(up(q, H * .5), d, 5 * big), r, 1.6), up(q, H * .5)); c.shot(add(add(up(q, H * .55), d, 2.8 * big), r, .6), up(q, H * .6), 34, 'InCubic'); await c.wait(18); c.sound('cine_riser', .7); await c.wait(17);
-  c.fov(null, 6); c.sound('ult_impact', 1); c.shake(1.1, .9); c.cam(add(add(up(q, .7), d, 8 * big), r, -2), up(q, H * .7)); c.anim('f.air_guard'); c.shot(add(add(up(q, .6), d, 6.4 * big), r, -1), up(q, H * .75), 50, 'OutCubic'); await c.wait(12); await c.title(`${AUTH[a].code}§l${name}`, `§f${st.name.split(', ')[0].replace('The ', '')} was holding back`, 34); await c.say(who, l, -14);
+  c.fov(null, 6); c.sound('ult_impact', 1); c.shake(1.1, .9); c.cam(add(add(up(q, .7), d, 8 * big), r, -2), up(q, H * .7)); c.anim('f.air_guard'); c.shot(add(add(up(q, .6), d, 6.4 * big), r, -1), up(q, H * .75), 50, 'OutCubic'); await c.wait(12); c.par(() => c.title(`${AUTH[a].code}§l${name}`, `§f${st.name.split(', ')[0].replace('The ', '')} was holding back`, 34)); await c.wait(26); c.cam(add(add(up(q, .5), d, 3.6 * big), r, 2.2 * big), up(q, H * .85)); c.shot(add(add(up(q, H * .35), d, 4.2 * big), r, -2.4 * big), up(q, H * .85), 74, 'InOutSine'); c.sound('cine_wind', .5); await c.wait(18); c.cam(add(add(up(q, H * .8), d, 2.5 * big), r, -.9), up(q, H * .82)); c.shot(add(add(up(q, H * .78), d, 1.9 * big), r, -.5), up(q, H * .84), 70, 'OutQuad'); await c.say(who, l, -14);
 }, { always: true, max: 16, replay: false });
 
 // SIXTEEN WAYS TO END IT -------------------------------------------------------------------------------------
@@ -82,7 +82,13 @@ export const FIN = {
 };
 /** The frame around the victim: P(right, up, towards the attacker). */
 export const frame = (q, from) => { const d = flat(sub(from, q)), r = right(d); return (x, y, z) => V(q.x + r.x * x + d.x * z, q.y + y, q.z + r.z * x + d.z * z); };
-scene('finisher', 'Finishing Move', async (c, { a, id, c: q, from }) => {
-  const F = FIN[a], P = frame(q, from), H = BOSS_STATS[id]?.h ?? 2.4, big = Math.max(1, H / 3.2), at = v => P(v[0] * big, v[1] * (H > 4 ? 1.3 : 1), v[2] * (H > 4 ? 1.35 : 1)); let t = 0; c.fade(.05, .05, .2, [1, 1, 1]); c.slow(1);
+async function strikeCams(c, a, id, P) {
+  const F = FIN[a], H = BOSS_STATS[id]?.h ?? 2.4, big = Math.max(1, H / 3.2), at = v => P(v[0] * big, v[1] * (H > 4 ? 1.3 : 1), v[2] * (H > 4 ? 1.35 : 1)); let t = 0; c.fade(.05, .05, .2, [1, 1, 1]);
   for (const [i, [when, eye, look, T]] of F.cams.entries()) { if (when > t) { await c.wait(when - t); t = when; } if (T) c.cam(at(eye), at(look), T, 'InOutCubic'); else c.cam(at(eye), at(look)); if (i === 0) c.title(`${AUTH[a].code}§l${F.name}`, `§f${AUTH[a].name}`, 34).catch(() => { }); } await c.wait(Math.max(1, F.T - t + 6));
-}, { always: true, max: 14, replay: false });
+}
+scene('finisher', 'Finishing Move', async (c, { a, id, c: q, from }) => { c.slow(1); await strikeCams(c, a, id, frame(q, from)); }, { always: true, max: 14, replay: false });
+/** A trusted god drops out of the sky beside you, says one thing, and does one thing. The god itself is moved by systems/army.js. */
+scene('god_call', 'You Called', async (c, { god, id, c: q, from, line: l }) => {
+  const P = frame(q, from), a = GODS[god].auth, g = BOSS_STATS[god]?.scale ?? 1.3; c.slow(1); c.sound('cine_riser', .8); c.cam(P(2.6, .6, 9.5), P(0, 12, 5)); c.cam(P(2.2, .7, 9), P(0, 15, 5), 11, 'OutQuad'); await c.wait(12); c.cam(P(3.4, .7, 8.8), P(0, 7, 5)); c.cam(P(3.2, .6, 8.4), P(0, 1.6 * g, 5), 8, 'InCubic'); await c.wait(8); c.shake(.9, .6);
+  c.title(`${AUTH[a].code}§l${GODS[god].name.toUpperCase()}`, `§f${GODS[god].title}`, 30).catch(() => { }); await c.wait(12); c.cam(P(1.7, 1.5 * g, 2.6), P(-.2, 1.75 * g, 5)); c.cam(P(1.2, 1.45 * g, 2.9), P(-.1, 1.8 * g, 5), 28, 'OutQuad'); await c.wait(28); await strikeCams(c, a, id, P);
+}, { always: true, max: 18, replay: false });
