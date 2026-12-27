@@ -1,6 +1,6 @@
 """Single source of truth for content shared by the asset generators and the scripts.
 `export_js()` writes packs/BP/scripts/data/content.js."""
-VERSION = (2, 2, 0)
+VERSION = (2, 2, 1)
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BP, RP = f'{ROOT}/packs/BP', f'{ROOT}/packs/RP'

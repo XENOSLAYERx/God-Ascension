@@ -55,6 +55,9 @@ export function power(p) {
   return k * (1 + buffv(p, 'might', 0) + buffv(p, 'chorus', 0)) * (1 + buffv(p, 'pact', 0)) * (1 + d.fame.m * .03);
 }
 export const mainhand = p => safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)?.typeId);
+/** Enchantments on what is held, as { sharpness: 3, fire_aspect: 1 }. The game applies them to its own blows only; the combo, heavy blows and counters are ours. */
+export const enchants = p => { const o = {}; for (const x of safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)?.getComponent('minecraft:enchantable')?.getEnchantments()) ?? []) o[x.type.id.replace('minecraft:', '')] = x.level; return o; };
+const UNDEAD = /hollow|shade|zombie|skeleton|husk|stray|drowned|wither|phantom|bogged/, CRAWL = /spider|silverfish|endermite|bee$/;
 // Floating damage numbers ------------------------------------------------
 let shown = 0;
 export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) return; try { const t = new TextPrimitive(V(pos.x + rnd(-.4, .4), pos.y + rnd(.2), pos.z + rnd(-.4, .4)), text); t.timeLeft = .7; t.visibleTo = [p]; t.depthTest = false; t.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 }; t.scale = clamp(1 + (parseFloat(String(text).replace(/§./g, '')) || 0) / 60, 1.1, 2.6); shown++; world.primitiveShapesManager.addText(t, p.dimension); let i = 0; const h = system.runInterval(() => { try { if (++i > 6) { system.clearRun(h); shown--; t.remove(); } else t.setLocation(up(t.location, .12)); } catch { if (i <= 6) { shown--; i = 99; } system.clearRun(h); } }, 2); } catch { } }
@@ -62,7 +65,7 @@ export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) retu
 export let dealing = null, lingering = false; /** set by the boss engine: takes a hit that the game itself refused */ export const refused = { f: null }; const dealt = new Map();
 /** All divine damage. amt is the base value; the caster's power, passives, marks and evolutions are applied here. */
 export function hit(p, e, amt, o = {}) {
-  if (!alive(e) || !p.isValid) return 0; const d = data(p), r = run(p), a = o.auth ?? d.auth, m = o.raw ? null : ts(e, 1); let k = o.raw ? 1 : power(p), crit = false;
+  if (!alive(e) || !p.isValid) return 0; const d = data(p), r = run(p), a = o.auth ?? d.auth, m = o.raw ? null : ts(e, 1); let k = o.raw ? 1 : power(p), crit = false; if (o.blade) { const E = enchants(p), y = safe(() => e.typeId) ?? ''; k *= 1 + (E.sharpness ?? 0) * .07 + (UNDEAD.test(y) ? (E.smite ?? 0) * .1 : 0) + (CRAWL.test(y) ? (E.bane_of_arthropods ?? 0) * .1 : 0); if (E.fire_aspect) ignite(e, 3 * E.fire_aspect); if (E.knockback) o = { ...o, kb: (o.kb ?? 0) + E.knockback * .45 }; }
   if (m) {
     m.hostile = now() + 600;
     if (a === 'fire' && burning(e)) k *= 1.25; if (a === 'water' && evo(p, 0) && (held(e) || (m.slow ?? 0) > now())) k *= 1.35;
@@ -161,25 +164,25 @@ function melee(p, e, ev) { const d = data(p), r = run(p); if (!d.awake) return; 
 export function swing(p) {
   const r = run(p), d = data(p), t = now(); if (!d.awake || r.scene || r.lock > t || !armed(p)) return; if (t - (r.swingT ?? -9) < 5) return; r.swingT = t; if (p.isSneaking && d.energy >= 8) return heavy(p);
   r.combo = t - r.comboT > 24 ? 0 : r.combo + 1; r.comboT = t; const i = r.combo % 4, a = d.auth ?? 'soul', dim = p.dimension; d.set.body && anim(p, 'p.atk' + (i + 1)); snd(dim, i % 2 ? 'swing2' : 'swing1', p.location, .55, .92 + i * .06);
-  later(3, () => { arc(p, a, i); const reach = 3.2 + (i === 3 ? .8 : 0); let c = 0; for (const e of cone(p, reach, .45)) { if (c++ > 5) break; if ((ts(e)?.meleeT ?? 0) > t) continue; hit(p, e, i === 3 ? 4.2 : 2.4, { kb: i === 3 ? 1.4 : .25, lift: i === 3 ? .4 : .12 }); burst(dim, a, mid(e)); snd(dim, 'hit', e.location, .4, rnd(.9, 1.2)); energy(p, 1.5); } });
+  later(3, () => { arc(p, a, i); const reach = 3.2 + (i === 3 ? .8 : 0); let c = 0; for (const e of cone(p, reach, .45)) { if (c++ > 5) break; if ((ts(e)?.meleeT ?? 0) > t) continue; hit(p, e, i === 3 ? 4.2 : 2.4, { blade: true, kb: i === 3 ? 1.4 : .25, lift: i === 3 ? .4 : .12 }); burst(dim, a, mid(e)); snd(dim, 'hit', e.location, .4, rnd(.9, 1.2)); energy(p, 1.5); } });
 }
 export function cone(p, r, c = .5) { const f = flat(p.getViewDirection()); return foes(p, add(p.location, f, r * .5), r, 10).filter(e => dist2(e.location, p.location) < 1.3 || dot(f, flat(sub(e.location, p.location))) > c); }
 /** The cut of each combo step: two level sweeps, a rising cut, and a cross that breaks the ground. */
 function arc(p, a, i) {
   const f = flat(p.getViewDirection()), dim = p.dimension, o = up(p.location, 1.15), k = run(p).form ? 1.35 : 1, L = add(o, f, .5);
   if (i < 2) cut(dim, a, L, f, 2.9 * k, { flip: i === 1 }); else if (i === 2) cut(dim, a, add(up(o, .3), f, 1.1), f, 2.7 * k, { v: true }); else { cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: 40 }); cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: -40 }); impact(dim, a, add(p.location, f, 2.4), 2.4 * k, 1, { noscar: true }); }
-  if (run(p).form && data(p).rank >= 4) { const y = { ...L }; go(async () => { for (let j = 1; j <= 5; j++) { cut(dim, a, add(y, f, j * 1.7), f, 2.2 + j * .15, { life: .2, v: i === 2 }); for (const e of foes(p, add(y, f, j * 1.7), 1.9, 5)) if ((ts(e, 1).cutT ?? 0) < now()) { ts(e).cutT = now() + 8; hit(p, e, 2.2, { kb: .3 }); } await wait(1); } }); } // in divine form every swing throws its edge forward
+  if (run(p).form && data(p).rank >= 4) { const y = { ...L }; go(async () => { for (let j = 1; j <= 5; j++) { cut(dim, a, add(y, f, j * 1.7), f, 2.2 + j * .15, { life: .2, v: i === 2 }); for (const e of foes(p, add(y, f, j * 1.7), 1.9, 5)) if ((ts(e, 1).cutT ?? 0) < now()) { ts(e).cutT = now() + 8; hit(p, e, 2.2, { blade: true, kb: .3 }); } await wait(1); } }); } // in divine form every swing throws its edge forward
 }
 export function heavy(p) {
   const r = run(p), d = data(p), a = d.auth ?? 'soul', dim = p.dimension; if ((r.cd.heavy ?? 0) > now()) return; r.cd.heavy = now() + 24; energy(p, -8); r.lock = now() + 14; r.combo = 0; const alt = r.alt = !r.alt; d.set.body && anim(p, alt ? 'p.heavy1' : 'p.heavy2'); snd(dim, 'swing_heavy', p.location, .8);
-  later(9, () => { r.heavyT = now() + 6; const c = add(p.location, flat(p.getViewDirection()), 2); impact(dim, a, c, 3.6, 2, { noscar: d.rank < 4 }); cut(dim, a, add(up(p.location, 1.4), flat(p.getViewDirection()), 1.4), p.getViewDirection(), 3.4, { v: true }); snd(dim, 'hit_heavy', c, .8); shakeNear(p, c, .22, .25); for (const e of foes(p, c, 3.6, 10)) { hit(p, e, 7.5, { kb: 1.8, lift: .5 }); ts(e, 1).vuln = now() + 60; crack(e); } });
+  later(9, () => { r.heavyT = now() + 6; const c = add(p.location, flat(p.getViewDirection()), 2); impact(dim, a, c, 3.6, 2, { noscar: d.rank < 4 }); cut(dim, a, add(up(p.location, 1.4), flat(p.getViewDirection()), 1.4), p.getViewDirection(), 3.4, { v: true }); snd(dim, 'hit_heavy', c, .8); shakeNear(p, c, .22, .25); for (const e of foes(p, c, 3.6, 10)) { hit(p, e, 7.5, { blade: true, kb: 1.8, lift: .5 }); ts(e, 1).vuln = now() + 60; crack(e); } });
 }
 export const cracked = new Map(); /** boss stagger meter is fed by heavy hits and counters */ const crack = (e, n = 1) => cracked.get(e.id)?.(n);
 export { crack as stagger };
 export function shakeNear(p, pos, i, d = .4, r = 24) { for (const q of p.dimension.getPlayers({ location: pos, maxDistance: r })) if (data(q).set.shake) safe(() => q.camera.addShake({ intensity: Math.min(1, i), duration: d, type: 'Positional' })); }
 function counter(p, by) {
   const d = data(p), r = run(p), a = d.auth ?? 'soul', dim = p.dimension; d.stats.parries++; touch(p); r.iframe = now() + 12; r.blockT = -99; energy(p, 18); snd(dim, 'parry', p.location); wrath(p, 12); punch(p, 10, .35); impact(dim, a, up(p.location, .2), 3.2, 1, { noscar: true }); ringb(dim, up(p.location, 1.2), 4, bright(a)); for (const e of foes(p, p.location, 8, 10)) eff(e, 'slowness', 24, 4); d.set.body && anim(p, 'p.counter'); remark(p, 'parry', 700);
-  if (!alive(by)) return; const x = by; hit(p, x, 8, { kb: 2.2, lift: .45 }); eff(x, 'slowness', 40, 4); ts(x, 1).vuln = now() + 80; crack(x, 3); onParry.forEach(f => f(p, x));
+  if (!alive(by)) return; const x = by; hit(p, x, 8, { blade: true, kb: 2.2, lift: .45 }); eff(x, 'slowness', 40, 4); ts(x, 1).vuln = now() + 80; crack(x, 3); onParry.forEach(f => f(p, x));
 }
 export const onParry = [], onDodge = [];
 export function dodge(p) {

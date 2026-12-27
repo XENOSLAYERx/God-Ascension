@@ -5,7 +5,7 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_client.py` compares every file only a device reads with Mojang's own. `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-Version 2.2.0: **126 suites run, all passed (2,250 checks)**, plus the two-part server restart test (8 checks). No script errors were logged, apart from one that a test causes on purpose.
+Version 2.2.1: **127 suites run, all passed (2,310 checks)**, plus the two-part server restart test (8 checks). No script errors were logged, apart from one that a test causes on purpose.
 
 **Two suites were not run on this version:** `story 10-10:0` and `story 10.2-10:1`, which play the last chapter to its end with a bot for two of the three endings. The third ending (`story 10.2-10:2`) and the cinematics of all three endings were run and passed. In an earlier version `story 10.2-10:1` had failed because an effect in the cinematic for the last rank was 205 blocks away. That is now explained: it is debris from an impact, left for a moment in the place the camera has already gone from, so nobody can see it. The test now measures the distance to the camera too, and reports such leftovers separately.
 
@@ -40,7 +40,7 @@ Version 2.2.0: **126 suites run, all passed (2,250 checks)**, plus the two-part 
 | Speed | Four transformed players casting ultimates at the final boss | 20 ticks per second |
 
 ## What was not tested
-Please read this part. No Minecraft **client** was available here. One screenshot from a real iPhone (version 2.0.0) showed problems that no server test could see: gods too far away to be drawn, a plain sky, and text that looked poor. Later versions fixed those, and version 2.1.2 has been played on a phone. Everything new in version 2.2.0 (the reworked cinematics, transformations, finishing moves, allied gods, the army and world events) has so far been seen only in a separate preview program, not in the game.
+Please read this part. No Minecraft **client** was available here. One screenshot from a real iPhone (version 2.0.0) showed problems that no server test could see: gods too far away to be drawn, a plain sky, and text that looked poor. Later versions fixed those, and version 2.1.2 has been played on a phone. A screenshot of version 2.2.0 or earlier showed enchanted swords losing their blade: the material the game uses for enchanted items drops half-transparent pixels, and glowing pixels are stored that way. Version 2.2.1 gives enchanted weapons a solid copy of their texture; `tests/check_refs.py` now checks for it. That fix, and everything new in version 2.2.0 (the reworked cinematics, transformations, finishing moves, allied gods, the army and world events) has so far been seen only in a separate preview program, not in the game.
 
 * **The painted text and menus.** Dialogue boxes, titles, notices, bars and menus are drawn by the resource pack's `ui/hud_screen.json` and `ui/server_form.json`. They use only documented features, were compared with Mojang's own files for 1.26.70, and were drawn by a small stand-in program that follows their rules, with the real text of the real menus. They have not been run in Minecraft. If you see codes such as `gs_d05_` or no text at all, use `/gs:text` to switch to plain text.
 

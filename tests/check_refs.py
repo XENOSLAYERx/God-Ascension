@@ -46,6 +46,10 @@ for p in glob.glob(f'{RP}/entity/*.json')+glob.glob(f'{RP}/attachables/*.json'):
     [v in AN or not 'gs' in v or miss('animation', v, n) for v in d.get('animations', {}).values()]
     for r in d.get('render_controllers', []): r = r if isinstance(r, str) else list(r)[0]; r in RC or not 'gs' in r or miss('render controller', r, n)
 for p in glob.glob(f'{BP}/entities/*.json'): os.path.exists(f'{RP}/entity/{os.path.basename(p)}') or glob.glob(f'{RP}/entity/{os.path.basename(p)[:-5]}*') or miss('client entity', os.path.basename(p), 'RP')
+# An enchanted weapon is drawn with a material that drops every pixel under half opacity: what it draws then must be solid.
+from PIL import Image
+for p in glob.glob(f'{RP}/attachables/held_*.json'):
+    t = J(p)['minecraft:attachable']['description']['textures'].get('solid'); (t and TX(t) and set(Image.open(f'{RP}/{t}.png').convert('RGBA').getchannel('A').tobytes()) <= {0, 255}) or miss('solid texture for enchanting', t, os.path.basename(p))
 # Drawn messages: every tag the scripts can build is seven letters and names a picture; every title set in a scene has its lettering.
 G = open(f'{BP}/scripts/data/gen.js').read(); J = lambda n: json.loads(re.search(rf'^export const {n} = (.*);$', G, re.M)[1]); PIC = lambda n: os.path.exists(f'{RP}/textures/gs/ui/{n}.png') or miss('picture', n, 'ui')
 [(PIC(f'gs_d{i:02d}_'), PIC(f'gs_d{i:02d}')) for i in J('FACE').values()]; [PIC(f'gs_c{i:03d}') for i in J('CARD').values()]; [PIC(f'gs_t{i:02d}_') for i in J('ICON').values()]; [PIC(f'gs_h{i:02d}_') for i in range(21)]; [PIC(f'gs_w{i:02d}_') for i in range(11)]; [PIC(f'gs_x{i:02d}_') for i in range(21)]; [PIC(f'gs_a{i:03d}') for i in J('SIGIL').values()]; [PIC(f'gs_wx{i}_') for i in range(1, 5)]

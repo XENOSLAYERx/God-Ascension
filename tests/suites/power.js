@@ -2,13 +2,13 @@
 import { world } from '@minecraft/server';
 import { hero, ok, L, wait, until, har } from './index.js';
 import { data, run, has, wget } from '../core/store.js';
-import { wrath, power } from '../systems/combat.js';
+import { wrath, power, ts } from '../systems/combat.js';
 import { cast } from '../abilities/index.js';
 import { leap, meteor, landed, pressure } from '../systems/presence.js';
 import { scar, scarCount, light, impact, avatar } from '../core/vfx.js';
 import { transform } from '../systems/transform.js';
-import { fxCount } from '../core/util.js';
-export default async arg => { if (arg === 'move') return move(); if (arg === 'leave') return leave();
+import { fxCount, now } from '../core/util.js';
+export default async arg => { if (arg === 'move') return move(); if (arg === 'leave') return leave(); if (arg === 'blade') return blade();
   const p = await hero('Titan', 'fire', 5, 40), d = data(p), r = run(p), dim = p.dimension, at = () => p.location; dim.runCommand(`fill ${Math.floor(at().x) - 14} ${Math.floor(at().y) - 1} ${Math.floor(at().z) - 14} ${Math.floor(at().x) + 14} ${Math.floor(at().y) - 1} ${Math.floor(at().z) + 14} grass_block`); dim.runCommand(`fill ${Math.floor(at().x) - 14} ${Math.floor(at().y)} ${Math.floor(at().z) - 14} ${Math.floor(at().x) + 14} ${Math.floor(at().y) + 9} ${Math.floor(at().z) + 14} air`); await wait(10); const o = { ...at() };
   const mob = (dx, dz, t = 'zombie') => { const e = dim.spawnEntity('minecraft:' + t, { x: o.x + dx, y: o.y, z: o.z + dz }); e.addEffect('fire_resistance', 9999); return e; }, hpv = e => e.isValid ? e.getComponent('health').currentValue : 0, count = id => { let n = 0; for (let x = -12; x <= 12; x++) for (let z = -12; z <= 12; z++) if (dim.getBlock({ x: o.x + x, y: o.y - 1, z: o.z + z })?.typeId === id) n++; return n; };
   // wrath -> overdrive
@@ -36,4 +36,14 @@ async function move() {
 async function leave() {
   const p = await hero('Leaver', 'fire', 5, 40, 1200, 0), dim = p.dimension, X = Math.floor(p.location.x), Y = Math.floor(p.location.y), Z = Math.floor(p.location.z); dim.runCommand('tickingarea remove_all'); dim.runCommand(`fill ${X - 14} ${Y - 1} ${Z - 14} ${X + 14} ${Y - 1} ${Z + 14} grass_block`); dim.runCommand(`fill ${X - 14} ${Y} ${Z - 14} ${X + 14} ${Y + 5} ${Z + 14} air`); await wait(10); const o = { ...p.location }, count = () => { let n = 0; for (let x = -14; x <= 14; x++) for (let z = -14; z <= 14; z++) if (dim.getBlock({ x: X + x, y: Y - 1, z: Z + z })?.typeId === 'minecraft:grass_block') n++; return n; }, g = count();
   scar(dim, 'fire', { ...o, x: o.x - 8 }, 4, 6); scar(dim, 'void', { ...o, x: o.x + 8 }, 4, 6); await wait(26); const n = scarCount(); ok(n > 10 && wget('scars', []).length === n, `both saved ${wget('scars', []).length}/${n}`); p.teleport({ x: 0, y: 120, z: 0 }); ok(await until(() => !dim.isChunkLoaded(o), 100), 'ground unloaded'); await wait(220); ok(scarCount() === n, `waiting ${scarCount()}/${n}`); p.teleport(o); ok(await until(() => scarCount() === 0, 900), 'healed on return ' + scarCount()); await wait(20); ok(count() === g, `ground whole ${count()}/${g}`); ok(wget('scars', []).length === 0, 'record empty');
+}
+
+/** Enchantments count for the combo, heavy blows and counters. Each is measured in turns with a plain sword, so that nothing that grows during a fight gets into the comparison. */
+async function blade() {
+  const { ItemStack, EnchantmentType } = await import('@minecraft/server'), { hit, enchants } = await import('../systems/combat.js'); const p = await hero('Smith', 'light', 5, 30), dim = p.dimension, inv = p.getComponent('inventory').container; inv.clearAll(); p.selectedSlotIndex = 0;
+  const hold = async L_ => { const it = new ItemStack('gs:silence_edge'), c = it.getComponent('minecraft:enchantable'); for (const [id, level] of L_) c.addEnchantment({ type: new EnchantmentType(id), level }); inv.setItem(0, it); await wait(2); };
+  const blow = async () => { const z = dim.spawnEntity('minecraft:zombie', { x: p.location.x, y: p.location.y, z: p.location.z + 2.5 }); z.addEffect('fire_resistance', 9999); await wait(2); const n = hit(p, z, 2.4, { blade: true }), burning = (ts(z)?.burn ?? 0) > now(); await wait(1); if (z.isValid) z.remove(); return [n, burning]; };
+  for (const [L_, want, fire] of [[[['sharpness', 5]], 1.35], [[['smite', 5]], 1.5], [[['sharpness', 1], ['unbreaking', 1]], 1.07], [[['fire_aspect', 2], ['knockback', 2]], 1, true]]) {
+    let a = 1e9, b = 1e9, f = false; for (let i = 0; i < 12; i++) { await hold([]); ok(!Object.keys(enchants(p)).length || i > 0, 'plain sword reads as plain'); a = Math.min(a, (await blow())[0]); await hold(L_); if (!i) ok(Object.keys(enchants(p)).length === L_.length, `reads ${JSON.stringify(enchants(p))}`); const [n, q] = await blow(); b = Math.min(b, n); f ||= q; }
+    ok(Math.abs(b / a - want) < .03, `${L_.map(x => x.join(' ')).join(' + ')}: damage ${a.toFixed(2)} -> ${b.toFixed(2)}, x${(b / a).toFixed(2)}, expected x${want}`); ok(f === !!fire, `sets alight: ${f}`); L(`${L_.join(' ')}: x${(b / a).toFixed(3)}`); }
 }

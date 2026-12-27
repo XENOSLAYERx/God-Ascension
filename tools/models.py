@@ -258,11 +258,14 @@ def all_models():
     for k in FXK:
         if k not in skyart.SKIES: ms['fx_'+k] = fx(k)
     return ms
+def solid(p):  # the same picture without see-through pixels
+    from PIL import Image
+    i = Image.open(p+'.png').convert('RGBA'); i.putalpha(i.getchannel('A').point(lambda a: 255 if a else 0)); i.save(p+'_solid.png')
 def build():
     ms = all_models(); groups = {}
     for k, m in ms.items():
         for b in m.bones.values(): b['cubes'] = [c for c in b['cubes'] if c['m']]
-        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') or k in ARMY else 'turned' if k.startswith('turned_') else 'creatures', []).append(m.geo())
+        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); k.startswith('held_') and solid(f'{RP}/textures/gs/entity/{k}'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') or k in ARMY else 'turned' if k.startswith('turned_') else 'creatures', []).append(m.geo())
     for k in skyart.SKIES: groups['fx'].append(skyart.build(f'{RP}/textures/gs/entity/fx_{k}.png', f'gs.fx_{k}', k))
     os.makedirs(f'{RP}/models/entity', exist_ok=True)
     for g, l in groups.items(): json.dump({'format_version': '1.16.0', 'minecraft:geometry': l}, open(f'{RP}/models/entity/gs_{g}.geo.json', 'w'), separators=(',', ':'))

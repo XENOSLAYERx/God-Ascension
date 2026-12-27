@@ -64,6 +64,8 @@ Each Authority has three trials: one in the ordinary world that asks you to use 
 ## Combat
 Four-hit combos, heavy blows that break guards, dodging, blocking and perfect counters, energy, cooldowns, stagger meters. Red ground is about to be hit; green ground is safe. Eleven bosses (The Herald, The Warden, Vaelkor, Karthos, Elyssar, Aurelion, Ignara, Chronael, Zerakh, Umbraxis and The First Silence) have phases, their own patterns, dialogue, an enraged state, introductions, deaths and loot. Friends standing close join your fight and are rewarded too.
 
+**Enchantments.** The forged swords and armour go into an ordinary enchanting table. Sharpness (7% per level), Smite and Bane of Arthropods (10% per level against their targets), Fire Aspect and Knockback also count for the combo, heavy blows and counters. The swords never break, so Unbreaking and Mending do nothing for them.
+
 **Bosses change.** At half health a boss stops holding back: its body changes, the arena breaks (the floor cracks and glows, the rim falls away), and it gains two new attacks.
 
 **Finishing moves.** When a boss is nearly beaten it falls to its knees. Hit it once more to end the fight with the finishing move of your Authority; there are sixteen, each with its own staging and camera. If you wait too long, it gets up again and has recovered a little.

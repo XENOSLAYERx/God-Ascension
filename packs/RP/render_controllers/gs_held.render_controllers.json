@@ -1,0 +1,17 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.held": {
+   "geometry": "geometry.default",
+   "materials": [
+    {
+     "*": "variable.is_enchanted ? material.enchanted : material.default"
+    }
+   ],
+   "textures": [
+    "variable.is_enchanted ? texture.solid : texture.default",
+    "texture.enchanted"
+   ]
+  }
+ }
+}
