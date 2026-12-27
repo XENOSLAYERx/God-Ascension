@@ -64,12 +64,24 @@ Each Authority has three trials: one in the ordinary world that asks you to use 
 ## Combat
 Four-hit combos, heavy blows that break guards, dodging, blocking and perfect counters, energy, cooldowns, stagger meters. Red ground is about to be hit; green ground is safe. Eleven bosses (The Herald, The Warden, Vaelkor, Karthos, Elyssar, Aurelion, Ignara, Chronael, Zerakh, Umbraxis and The First Silence) have phases, their own patterns, dialogue, an enraged state, introductions, deaths and loot. Friends standing close join your fight and are rewarded too.
 
+**Bosses change.** At half health a boss stops holding back: its body changes, the arena breaks (the floor cracks and glows, the rim falls away), and it gains two new attacks.
+
+**Finishing moves.** When a boss is nearly beaten it falls to its knees. Hit it once more to end the fight with the finishing move of your Authority; there are sixteen, each with its own staging and camera. If you wait too long, it gets up again and has recovered a little.
+
 ## The gods
 Sixteen named gods, each with a history, likes and dislikes, friends and rivals. Call them from **Pantheon**. They remember what you gave, what you said about one another, your errands and your fights, and gossip spreads. From an opinion of 30 they will bless you.
+
+**Gods as allies.** From an opinion of 40 a god can be called into a fight with the War Horn. The god lands beside you, says something, and strikes the boss once with their own finishing move. The same god needs about eight minutes before coming again (five if they are devoted to you). They refuse to fight their friends, and hit rivals harder.
 
 ## Followers
 Won by miracles (Focus in hand, use it on a villager; or **Followers → Work a miracle here**), by the story, and by an Apostle.
 *Worshippers* pray for Essence. *Priests* raise faith and heal. *Temple Guardians* and *Divine Knights* defend; knights march with you. A *Champion* strengthens every defender. An *Apostle* brings new believers and more Essence. They need faith and bread, they can be hurt, and very unhappy ones leave. Every so often the Silence attacks your realm: defend it yourself, or trust your defenders.
+
+## Your army
+The **War Horn** arrives once you are at least at rank 5 and have three followers, or earlier, as soon as a god trusts you.
+* **Use** opens the war council: march, hold, follow, charge, go home, or call a god. **Sneak + Use** is a charge at whatever you are looking at.
+* Three to nine followers march, depending on your rank (at most five with minimal effects). Guardians, knights and champions fight, priests heal.
+* They come along into boss arenas. Soldiers who fall are carried home wounded and heal there.
 
 ## The Divine Realm
 From rank 4: a plaza and gate in the sky, and eight islands you raise around it (Palace, Temple, Garden, Settlement, Training Hall, Library, Summoning Circle, Divine Forge), each with three visibly different levels and its own use. Friends can visit. You cannot fall to your death there.
@@ -77,8 +89,15 @@ From rank 4: a plaza and gate in the sky, and eight islands you raise around it 
 ## The world
 Eight kinds of ancient place generate naturally: altars, shrines, fallen villages, ruined cities, temples, gateways, fortresses and a dungeon. They hold treasure, twenty inscriptions, ambushes, and a travel network of gateways. Seventeen errands, sixteen first trials and eight hidden objectives.
 
+## World events
+From chapter 2, now and then while you are only walking somewhere (never during a fight or a cinematic; switch them off under **Settings → People → World events**):
+* **Falling star.** It lands near you. Something guards what it brought.
+* **Gods duelling in the sky.** Two rivals fight above your head. When one falls, sneak beside them to help, or cast a power to cheer the winner. Both remember.
+* **A raid on a village.** Waves attack while the villagers' hope runs down. Save it and they believe; leave, and you lose believers.
+* **Travellers on the road**, surrounded, with one cart and no plan.
+
 ## Cinematics
-33 scenes in one engine: skippable, can be sped up, shortened or turned off, played only the first time if you like, and replayable from **Chronicle**. Controls and camera are always returned, including after death, disconnection or an error.
+All scenes were staged again for version 2.2: characters fight, react and move while they talk, and the war of the gods is a battle with armies, duels and a clash of champions instead of a walk. The size of the armies follows **Settings → Effects**. 36 scenes in one engine: skippable, can be sped up, shortened or turned off, played only the first time if you like, and replayable from **Chronicle**. Controls and camera are always returned, including after death, disconnection or an error.
 
 ## Text on screen
 Conversations use a framed panel with a portrait of the speaker (rendered from the character's own model) and an engraved name. Narration sits on a soft band. Ranks, chapters, Authorities and legends appear as gold lettering, notices as a small banner with an icon, and energy and wrath as painted bars, beside the icon of the selected ability and a dot for each of the six (coloured: ready, grey: recharging). While you play, gods, bosses and the System speak in a small portrait panel at the top instead of filling the chat. Everything uses the game's smooth font instead of the pixel font. `/gs:text` or Settings switches to a plain version of all of it.

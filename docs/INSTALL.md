@@ -28,6 +28,9 @@ Realms: activate the packs on the world, then upload it. Dedicated server: unzip
 | Keep sprinting | Divine speed |
 | In flight: **Sneak** while looking down | Dive |
 | Pilgrims kneeling around you: cast, sneak, or tap one | Bless them |
+| **Use** with the *War Horn* | Orders for your army, or call a god |
+| **Sneak + Use** with the *War Horn* | Your army charges at what you look at |
+| Hit a kneeling boss | Finishing move |
 | *Sigil* items | Each casts one ability, for one-tap casting from the hotbar |
 | In a cinematic: **Jump** / **Sneak twice** | Faster / skip |
 

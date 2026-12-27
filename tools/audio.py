@@ -83,6 +83,10 @@ def cues():
     C['crowd_clap'] = lambda: verb((lambda x: ([put(x, noise(int(SR*.03), q, 900, 5200)*env(int(SR*.03), .001, .028, 3), t, q.uniform(.3, 1)) for t in q.uniform(0, 1.7, 130)], x)[1])(np.zeros(SR*2)), .6, .25)
     C['crowd_hymn'] = lambda: verb(mixn(*(put(np.zeros(int(SR*7)), voices(q, 9, 1.75, nn, OO if i % 2 else AA, 1, .12, .03), i*1.45) for i, nn in enumerate(((57, 60, 64, 69), (55, 59, 62, 67), (53, 57, 60, 65), (57, 61, 64, 69))))), 3, .55); C['crowd_pray'] = lambda: verb(voices(q, 8, 1.9, (45, 48, 52), OO, .8, .5, .12)*.7, 1.4, .4)
     C['god_leap'] = lambda: verb(mixn(boom(.7, 70, 1.3, r), whoosh(r, .8, 250, 6500)), 1., .3); C['god_land'] = lambda: verb(np.tanh(mixn(boom(1.9, 38, 1.8, r), crack(r, .6), noise(SR, r, 60, 1200)*env(SR, .002, .9, 3))*1.3), 1.8, .4); C['god_sonic'] = lambda: verb(mixn(crack(r, .25), boom(.9, 60, 1.3, r), whoosh(r, .6, 400, 9000, False)), 1.2, .35); C['god_press'] = lambda: verb(mixn(boom(1.6, 30, 1.3, r), choir(N(33), 1.6, .1)*.7), 1.4, .4)
+    def blow(m, d):  # one breath into a war horn: scooped pitch, brass that opens as it swells, a little air
+        n = int(SR*d); u = np.arange(n)/SR; f = N(m)*(1-.07*np.exp(-u*16))*(1+.004*np.sin(TAU*5.2*u)*np.minimum(1, u/.5)); e = np.minimum(1, u/.07)*np.minimum(1, (d-u)/.22); x = sum(osc(f*k, n, 'saw', j*.3) for j, k in enumerate((1, 1.003, .5)))
+        return (filt(x, 70, 900)*.8+filt(x, 300, 2600)*.55*np.minimum(1, u/(d*.45)))*e+noise(n, r, 500, 2400)*e*.06
+    C['horn'] = lambda: verb(np.tanh(mixn(blow(50, .5), put(np.zeros(int(SR*2.3)), blow(57, 1.7), .5), put(np.zeros(int(SR*2.3)), blow(45, 1.7)*.5, .5))*.9), 2.2, .42)
     for k in AUTH: C['cast_'+k] = lambda k=k: auth_snd(k, 0); C['hit_'+k] = lambda k=k: auth_snd(k, 1)
     return C
 # ---- music: (bpm, progression as midi roots+quality, layers)

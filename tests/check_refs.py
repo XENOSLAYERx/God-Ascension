@@ -19,7 +19,7 @@ for p, s in code.items():
         if 'gs.'+m not in SD: miss('sound', m, n)
     for m in set(re.findall(r"'textures/(gs/[a-z_0-9/]+)'", s)): TX('textures/'+m) or miss('icon', m, n)
     for m in set(re.findall(r"'gs:([a-z_]+)'", s)):
-        if 'gs:'+m not in IT and not os.path.exists(f'{BP}/entities/{m}.json') and m not in ('data', 'dev', 'touch', 'site', 'fight', 'heavens', 'hold', 'realm', 'divine_realm') and not os.path.exists(f'{RP}/fogs/{m}.json') and f'"gs:{m}"' not in ''.join(open(q).read() for q in glob.glob(f'{BP}/entities/*.json')): miss('id', 'gs:'+m, n)
+        if 'gs:'+m not in IT and not os.path.exists(f'{BP}/entities/{m}.json') and m not in ('data', 'dev', 'touch', 'site', 'fight', 'raid', 'heavens', 'hold', 'realm', 'divine_realm') and not os.path.exists(f'{RP}/fogs/{m}.json') and f'"gs:{m}"' not in ''.join(open(q).read() for q in glob.glob(f'{BP}/entities/*.json')): miss('id', 'gs:'+m, n)
 for p in ('ui', 'gods', 'realm', 'forge'):
     s = src[f'{BP}/scripts/systems/{p}.js']
     for m in set(re.findall(r"\bI\('([a-z_]+)'\)", s)) | set(re.findall(r"[\]`'], '([a-z_]+)', (?:guard|async|\(\) =>)", s)) | set(re.findall(r"icon: '([a-z_]+)'", s)): TX('textures/gs/ui/'+m) or miss('menu icon', m, p)
