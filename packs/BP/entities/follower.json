@@ -229,6 +229,17 @@
    },
    "gs:gone": {
     "minecraft:instant_despawn": {}
+   },
+   "gs:own_health": {
+    "minecraft:health": {
+     "value": 40,
+     "max": 40
+    }
+   },
+   "gs:own_movement": {
+    "minecraft:movement": {
+     "value": 0.26
+    }
    }
   },
   "events": {
@@ -238,13 +249,17 @@
      "component_groups": [
       "gs:fighter",
       "gs:still",
-      "gs:strong"
+      "gs:strong",
+      "gs:own_health",
+      "gs:own_movement"
      ]
     },
     "add": {
      "component_groups": [
       "gs:civil",
-      "gs:home"
+      "gs:home",
+      "gs:own_health",
+      "gs:own_movement"
      ]
     }
    },
@@ -252,17 +267,24 @@
     "remove": {
      "component_groups": [
       "gs:civil",
-      "gs:still"
+      "gs:still",
+      "gs:own_movement"
      ]
     },
     "add": {
      "component_groups": [
       "gs:fighter",
-      "gs:home"
+      "gs:home",
+      "gs:own_movement"
      ]
     }
    },
    "gs:strong": {
+    "remove": {
+     "component_groups": [
+      "gs:own_health"
+     ]
+    },
     "add": {
      "component_groups": [
       "gs:strong"
@@ -272,7 +294,8 @@
    "gs:march": {
     "remove": {
      "component_groups": [
-      "gs:home"
+      "gs:home",
+      "gs:own_movement"
      ]
     },
     "add": {
@@ -285,11 +308,22 @@
    "gs:stand": {
     "remove": {
      "component_groups": [
-      "gs:follow"
+      "gs:follow",
+      "gs:own_movement"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:own_movement"
      ]
     }
    },
    "gs:heel": {
+    "remove": {
+     "component_groups": [
+      "gs:own_movement"
+     ]
+    },
     "add": {
      "component_groups": [
       "gs:follow"
@@ -300,11 +334,22 @@
     "remove": {
      "component_groups": [
       "gs:march",
-      "gs:follow"
+      "gs:follow",
+      "gs:own_movement"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:own_movement"
      ]
     }
    },
    "gs:still": {
+    "remove": {
+     "component_groups": [
+      "gs:own_movement"
+     ]
+    },
     "add": {
      "component_groups": [
       "gs:still"
@@ -314,7 +359,13 @@
    "gs:move": {
     "remove": {
      "component_groups": [
-      "gs:still"
+      "gs:still",
+      "gs:own_movement"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:own_movement"
      ]
     }
    },

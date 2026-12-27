@@ -282,6 +282,17 @@
    },
    "gs:gone": {
     "minecraft:instant_despawn": {}
+   },
+   "gs:own_health": {
+    "minecraft:health": {
+     "value": 30,
+     "max": 30
+    }
+   },
+   "gs:own_movement": {
+    "minecraft:movement": {
+     "value": 0.24
+    }
    }
   },
   "events": {
@@ -289,19 +300,22 @@
    "gs:civil": {
     "remove": {
      "component_groups": [
-      "gs:guard"
+      "gs:guard",
+      "gs:own_health"
      ]
     },
     "add": {
      "component_groups": [
-      "gs:civil"
+      "gs:civil",
+      "gs:own_health"
      ]
     }
    },
    "gs:guard": {
     "remove": {
      "component_groups": [
-      "gs:civil"
+      "gs:civil",
+      "gs:own_health"
      ]
     },
     "add": {
@@ -359,6 +373,11 @@
     }
    },
    "gs:still": {
+    "remove": {
+     "component_groups": [
+      "gs:own_movement"
+     ]
+    },
     "add": {
      "component_groups": [
       "gs:still"
@@ -368,7 +387,13 @@
    "gs:move": {
     "remove": {
      "component_groups": [
-      "gs:still"
+      "gs:still",
+      "gs:own_movement"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:own_movement"
      ]
     }
    },

@@ -260,51 +260,80 @@
    },
    "gs:gone": {
     "minecraft:instant_despawn": {}
+   },
+   "gs:own_attack": {
+    "minecraft:attack": {
+     "damage": 4
+    }
+   },
+   "gs:own_health": {
+    "minecraft:health": {
+     "value": 55,
+     "max": 55
+    }
+   },
+   "gs:own_movement": {
+    "minecraft:movement": {
+     "value": 0.32
+    }
+   },
+   "gs:own_physics": {
+    "minecraft:physics": {}
    }
   },
   "events": {
    "gs:young": {
+    "set_property": {
+     "gs:stage": 0
+    },
     "add": {
      "component_groups": [
       "gs:young"
      ]
-    },
-    "set_property": {
-     "gs:stage": 0
     }
    },
    "gs:half": {
+    "set_property": {
+     "gs:stage": 1
+    },
     "remove": {
      "component_groups": [
-      "gs:young"
+      "gs:young",
+      "gs:own_attack",
+      "gs:own_health"
      ]
     },
     "add": {
      "component_groups": [
       "gs:half"
      ]
-    },
-    "set_property": {
-     "gs:stage": 1
     }
    },
    "gs:grown": {
+    "set_property": {
+     "gs:stage": 2
+    },
     "remove": {
      "component_groups": [
       "gs:young",
-      "gs:half"
+      "gs:half",
+      "gs:own_attack",
+      "gs:own_health"
      ]
     },
     "add": {
      "component_groups": [
       "gs:grown"
      ]
-    },
-    "set_property": {
-     "gs:stage": 2
     }
    },
    "gs:mount": {
+    "remove": {
+     "component_groups": [
+      "gs:own_movement",
+      "gs:own_physics"
+     ]
+    },
     "add": {
      "component_groups": [
       "gs:air"
@@ -314,12 +343,15 @@
    "gs:dismount": {
     "remove": {
      "component_groups": [
-      "gs:air"
+      "gs:air",
+      "gs:own_movement",
+      "gs:own_physics"
      ]
     },
     "add": {
      "component_groups": [
-      "gs:walks"
+      "gs:walks",
+      "gs:own_movement"
      ]
     }
    },

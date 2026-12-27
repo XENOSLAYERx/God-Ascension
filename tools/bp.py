@@ -10,7 +10,22 @@ NODMG = D([{'cause': 'all', 'deals_damage': 'no'}])
 P_I = lambda lo, hi, d=0: {'type': 'int', 'range': [lo, hi], 'default': d, 'client_sync': True}
 P_F = lambda lo, hi, d=0.: {'type': 'float', 'range': [float(lo), float(hi)], 'default': float(d), 'client_sync': True}
 P_B = {'type': 'bool', 'default': False, 'client_sync': True}
+def steady(comps, groups, events):
+    """Taking a group away also takes away the entity's own component of the same name, even if the group was never there: a boss told to
+    fight, or a villager told to go on, then stands still with a speed of 0. Every such event puts the entity's own value back."""
+    def rem(v): return (v.get('remove') or {}).get('component_groups', [])
+    def add(v): return (v.get('add') or {}).get('component_groups', [])
+    lost = {c for v in events.values() for g in rem(v) for c in groups[g] if c in comps}
+    G = {**groups, **{'gs:own_' + c.split(':')[1].replace('.', '_'): {c: comps[c]} for c in sorted(lost)}}; E = {}; own = lambda c: 'gs:own_' + c.split(':')[1].replace('.', '_')
+    for n, v in events.items():
+        r, a = [*rem(v)], [*add(v)]; has = {c for g in a for c in groups[g]}; gone = {c for g in r for c in groups[g]}
+        for c in sorted(lost):
+            if c in has or c in gone: r.append(own(c))
+            if c in gone and c not in has: a.append(own(c))
+        E[n] = {**{k: x for k, x in v.items() if k not in ('add', 'remove')}, **({'remove': {'component_groups': r}} if r else {}), **({'add': {'component_groups': a}} if a else {})}
+    return G, E
 def ent(id, comps, props=None, groups=None, events=None, spawn=False, summon=True):
+    if groups and events: groups, events = steady(comps, groups, events)
     d = {'identifier': f'gs:{id}', 'is_spawnable': spawn, 'is_summonable': summon}
     if props: d['properties'] = props
     e = {'description': d, 'components': comps}

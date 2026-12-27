@@ -186,6 +186,11 @@
    },
    "gs:gone": {
     "minecraft:instant_despawn": {}
+   },
+   "gs:own_movement": {
+    "minecraft:movement": {
+     "value": 0.32
+    }
    }
   },
   "events": {
@@ -199,7 +204,8 @@
    "gs:hold": {
     "remove": {
      "component_groups": [
-      "gs:fight"
+      "gs:fight",
+      "gs:own_movement"
      ]
     },
     "add": {
@@ -211,23 +217,25 @@
    "gs:fight": {
     "remove": {
      "component_groups": [
-      "gs:hold"
+      "gs:hold",
+      "gs:own_movement"
      ]
     },
     "add": {
      "component_groups": [
-      "gs:fight"
+      "gs:fight",
+      "gs:own_movement"
      ]
     }
    },
    "gs:turned": {
+    "set_property": {
+     "gs:form": 1
+    },
     "add": {
      "component_groups": [
       "gs:turned"
      ]
-    },
-    "set_property": {
-     "gs:form": 1
     }
    },
    "gs:gone": {
