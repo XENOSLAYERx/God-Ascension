@@ -8,5 +8,5 @@ export default async () => {
     let done = false; const before = JSON.stringify(d.set); setAnswer((q, f) => { const B = f.gsButtons.map(plain); if (/Settings/.test(f.gsTitle)) return done ? B.length - 1 : B.indexOf(page); n = B.length - 1; if (!done) { done = true; return i; } return n; });
     await settings(p); if (JSON.stringify(d.set) === before) { ok(false, `${page} ${i} changes nothing`); break; } if (!k) rows++;
   }
-  ok(rows === 19, `${rows} settings`); ok(JSON.stringify(d.set) === S0, 'a full round ends where it began');
+  ok(rows === 20, `${rows} settings`); ok(JSON.stringify(d.set) === S0, 'a full round ends where it began');
 };

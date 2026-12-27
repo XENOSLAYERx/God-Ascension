@@ -709,6 +709,18 @@
     }
    ]
   },
+  "gs.horn": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/horn",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
   "gs.cast_thunder": {
    "category": "player",
    "min_distance": 8.0,

@@ -5,9 +5,9 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_client.py` compares every file only a device reads with Mojang's own. `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-Version 2.1.2: **105 of 108 suites run, all passed (1,579 checks)**, plus the two-part server restart test (8 checks).
+Version 2.2.0: **126 suites run, all passed (2,250 checks)**, plus the two-part server restart test (8 checks). No script errors were logged, apart from one that a test causes on purpose.
 
-**Three suites were not run on this version:** `scenes 2/14`, `story 10-10:0` and `story 10.2-10:1`. In an earlier version `scenes 2/14` had failed (in the cinematic for the last rank, one effect was too far away for a moment; cause not found), and `story 10.2-10:1` had failed in the same way as the ending above.
+**Two suites were not run on this version:** `story 10-10:0` and `story 10.2-10:1`, which play the last chapter to its end with a bot for two of the three endings. The third ending (`story 10.2-10:2`) and the cinematics of all three endings were run and passed. In an earlier version `story 10.2-10:1` had failed because an effect in the cinematic for the last rank was 205 blocks away. That is now explained: it is debris from an impact, left for a moment in the place the camera has already gone from, so nobody can see it. The test now measures the distance to the camera too, and reports such leftovers separately.
 
 **What a server cannot test.** Versions 2.0.0 and 2.1.0 passed on servers, and on a real phone every god, mob and object was invisible. A server never reads the files that tell a device how to draw. One drawing rule had a formula where the game's own files only ever have `true`, and all rules shared that file; items in the hand, which use the game's own rule, were visible. Gods, mobs and worn regalia now use the game's own rule as well, and each remaining rule has its own file. `tests/check_client.py` compares all such files with Mojang's own, field by field. Pictures in messages and menus were pink wherever their name was put together in more than one step; `tests/check_refs.py` now rejects that. **None of this has been confirmed on a device yet.** `/gs:look` shows the running version and one model of each kind.
 
@@ -20,9 +20,13 @@ Version 2.1.2: **105 of 108 suites run, all passed (1,579 checks)**, plus the tw
 | Scarred ground and light | Heal by themselves, after walking away, and after a server restart; chests untouched | Pass |
 | Being worshipped | Crowds, believers and milestones, pilgrims (blessed, ignored, abandoned), every prayer, the welcome home, the hymn | Pass |
 | Transformation | In the story, and with four players at once | Pass |
-| Cinematics | 33 scenes (see the note above for the exception), plus each boss's introduction and ending: played to the end, then skipped halfway; camera, movement, jump and sneak checked afterwards | Pass |
+| Cinematics | All 36 scenes, including each boss's introduction and ending: played to the end, then skipped halfway; camera, movement, jump and sneak checked afterwards | Pass |
+| Transformations and finishing moves | All 11 bosses transform and break their arena, kneel, and are finished by a player; all 16 finishing-move cameras played | Pass |
+| Allied gods | All 16 called into a fight; refusals and waiting times | Pass |
+| Army and War Horn | Orders, charge, arenas, wounded soldiers, going home | Pass |
+| World events | Falling star, sky duel (helping and cheering), raid won and raid abandoned, travellers, and the timing of events | Pass |
 | Bosses | Every move of every phase of all 11; then a full win with rewards and return | Pass |
-| Story | Chapters 1 to 10 played by a bot through the real altars, menus and fights, and all three endings | See the note above |
+| Story | Chapters 1 to 10 played by a bot through the real altars, menus and fights, and one of the three endings | See the note above |
 | Gods | All 16, every conversation option | Pass |
 | Side quests | All 17 completed. The five timed ones (*The Weight of Water, The Slow Errand, High and Slow, The Kind Night, Listen*) were waited out in real time | Pass |
 | Authority trials | Second trial with evolution, and third trial with the divine weapon, played for one Authority (Nature); the others share the same code | Pass |
@@ -36,7 +40,7 @@ Version 2.1.2: **105 of 108 suites run, all passed (1,579 checks)**, plus the tw
 | Speed | Four transformed players casting ultimates at the final boss | 20 ticks per second |
 
 ## What was not tested
-Please read this part. No Minecraft **client** was available here. One screenshot from a real iPhone (version 2.0.0) showed problems that no server test could see: gods too far away to be drawn, a plain sky, and text that looked poor. Version 2.1.0 fixes those, but the fixes themselves have not been seen in the game yet.
+Please read this part. No Minecraft **client** was available here. One screenshot from a real iPhone (version 2.0.0) showed problems that no server test could see: gods too far away to be drawn, a plain sky, and text that looked poor. Later versions fixed those, and version 2.1.2 has been played on a phone. Everything new in version 2.2.0 (the reworked cinematics, transformations, finishing moves, allied gods, the army and world events) has so far been seen only in a separate preview program, not in the game.
 
 * **The painted text and menus.** Dialogue boxes, titles, notices, bars and menus are drawn by the resource pack's `ui/hud_screen.json` and `ui/server_form.json`. They use only documented features, were compared with Mojang's own files for 1.26.70, and were drawn by a small stand-in program that follows their rules, with the real text of the real menus. They have not been run in Minecraft. If you see codes such as `gs_d05_` or no text at all, use `/gs:text` to switch to plain text.
 
