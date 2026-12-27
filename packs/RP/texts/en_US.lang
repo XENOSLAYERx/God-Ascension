@@ -1,4 +1,5 @@
-pack.name=§b§lGod System:§r §eDivine Ascension
+pack.name=§b§lGod System:§r §eDivine Ascension §72.1.2
+gs.pictures=2.1.2
 pack.description=An animated, cinematic RPG journey from mortal to creator.
 item.gs:weapon_thunder=Stormpiercer
 item.gs:weapon_fire=Emberbrand

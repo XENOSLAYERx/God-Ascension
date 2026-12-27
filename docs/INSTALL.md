@@ -7,7 +7,7 @@
 3. No experiments are needed. Survival and Easy or Normal difficulty are recommended.
 4. Enter the world. The opening offers to play after a few seconds.
 
-Updating: remove the old version in **Settings → Storage**, import the new one, and activate it again in the world. Progress lives in the world, not in the pack.
+Updating: remove the old version in **Settings → Storage**, import the new one, and activate it again in the world. Progress lives in the world, not in the pack. The chat then shows the version twice, for scripts and for pictures. Both must be the same: an old world can hold on to an old resource pack; remove it from the world and add the new one.
 
 ## Realms and dedicated servers
 Realms: activate the packs on the world, then upload it. Dedicated server: unzip the `.mcaddon`, put `GodSystem_BP` in `behavior_packs` and `GodSystem_RP` in `resource_packs`, and list both in the world's `world_behavior_packs.json` and `world_resource_packs.json`. Set `texturepack-required=true`.
@@ -33,7 +33,7 @@ Realms: activate the packs on the world, then upload it. Dedicated server: unzip
 
 ## If something looks wrong
 * `/gs:fix` puts camera, controls, items and form back in order. `/gs:skip` ends a cinematic. `/gs:menu` opens the System. They work without cheats.
-* Characters or objects are missing: `/gs:look` puts one model of each kind in front of you for 15 seconds. Those you cannot see are the ones your device does not draw.
+* Characters or objects are missing: `/gs:look` shows the version and puts one model of each kind in front of you for 15 seconds. Those you cannot see are the ones your device does not draw.
 * Text shows codes such as `gs_d05_`, or none at all: `/gs:text` switches between painted and plain text. It is also under Settings. Another pack that changes the HUD can cause this.
 * Everything is purple and black, or enemies are invisible: the resource pack is not active.
 * The phone is slow: **Divine System → Settings → Effects: Light** (or Minimal). It also helps to turn off camera shake, damage numbers, or set cinematics to Short.

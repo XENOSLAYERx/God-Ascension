@@ -6,7 +6,7 @@ import art2d
 from art2d import hx
 def w(p, o, compact=False): os.makedirs(os.path.dirname(p), exist_ok=True); json.dump(o, open(p, 'w'), ensure_ascii=False, **({'separators': (',', ':')} if compact else {'indent': 1}))
 MATL = 'entity_emissive_alpha'
-def centity(id, tex, geo, anims, animate, rc='controller.render.gs.default', mats=None, scripts=None, extra=None):
+def centity(id, tex, geo, anims, animate, rc='controller.render.default', mats=None, scripts=None, extra=None):
     d = {'identifier': id, 'materials': mats or {'default': MATL}, 'textures': tex if isinstance(tex, dict) else {'default': tex}, 'geometry': geo if isinstance(geo, dict) else {'default': geo}, 'animations': anims, 'scripts': {'animate': animate, **(scripts or {})}, 'render_controllers': [rc] if isinstance(rc, str) else rc}
     if extra: d.update(extra)
     w(f'{RP}/entity/{id.split(":")[1]}.entity.json', {'format_version': '1.10.0', 'minecraft:client_entity': {'description': d}})
@@ -32,7 +32,7 @@ def entities():
     for k, b in BOSSES.items(): a, s = anim_for(b[0], b[8]); centity(f'gs:boss_{k}', T(b[0]), 'geometry.gs.'+b[0], a, s, 'controller.render.gs.boss')
     for k, b in MOBS.items(): a, s = anim_for(b[0]); centity(f'gs:{k}', T(b[0]), 'geometry.gs.'+b[0], a, s, extra={'spawn_egg': {'base_color': '#1c1428', 'overlay_color': '#c58bff'}})
     for k, b in ALLIES.items():
-        a, s = anim_for(b[0]); centity(f'gs:{k}', T(b[0]), 'geometry.gs.'+b[0], a, s, 'controller.render.gs.spirit' if k == 'spirit_double' else 'controller.render.gs.default', {'default': 'entity_alphablend'} if k == 'spirit_double' else None)
+        a, s = anim_for(b[0]); centity(f'gs:{k}', T(b[0]), 'geometry.gs.'+b[0], a, s, 'controller.render.gs.spirit' if k == 'spirit_double' else 'controller.render.default', {'default': 'entity_alphablend'} if k == 'spirit_double' else None)
     CROWD = list(FOLLOWERS)+list(LOOKS); centity('gs:follower', {r: T('follower_'+r) for r in CROWD}, {r: 'geometry.gs.follower_'+r for r in CROWD}, {**{n: f'animation.gs.g.{n}' for n in ('idle', 'walk', 'pray', 'cheer', 'work', 'look', 'prostrate', 'arms', 'clap', 'dance')}, 'move': 'controller.animation.gs.follower'}, ['move', 'look'], 'controller.render.gs.follower', scripts={'scale': "query.property('gs:role') == %d ? 0.62 : 1.0" % CROWD.index('child')})
     # cinematic actor: any humanoid model, optionally as a silhouette
     ak = ['god_'+k for k in GODS]+['silence', 'hollow_knight', 'follower_worshipper', 'follower_priest']
@@ -43,21 +43,21 @@ def entities():
     centity('gs:fx', {k: T('fx_'+k) for k in FXK}, {k: 'geometry.gs.fx_'+k for k in FXK}, an, [{n: ' || '.join(f"query.property('gs:kind') == {i}" for i in l)} for n, l in cond.items() if n != 'none'], 'controller.render.gs.fx', scripts={'initialize': ['variable.s = 0.01;'], 'pre_animation': ["variable.s = variable.s + (query.property('gs:size') - variable.s) * math.min(1.0, query.delta_time * query.property('gs:grow'));"], 'scale': 'math.max(0.001, variable.s)'})
     arr = lambda n, pre, l: {f'Array.{n}': [f'{pre}.{x}' for x in l]}
     HURT = {'overlay_color': {'r': 'query.hurt_time > 0 ? 1.0 : this', 'g': 'query.hurt_time > 0 ? 0.2 : this', 'b': 'query.hurt_time > 0 ? 0.2 : this', 'a': 'query.hurt_time > 0 ? 0.35 : this'}}
-    rc = {'controller.render.gs.default': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default']},
+    rc = {
      'controller.render.gs.boss': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'], 'overlay_color': {'r': "query.property('gs:enraged') ? 1.0 : this", 'g': "query.property('gs:enraged') ? 0.1 : this", 'b': "query.property('gs:enraged') ? 0.1 : this", 'a': "query.property('gs:enraged') ? 0.18 + math.sin(query.life_time * 300) * 0.12 : this"}},
      'controller.render.gs.spirit': {'geometry': 'Geometry.default', 'materials': [{'*': 'Material.default'}], 'textures': ['Texture.default'], 'color': {'r': '0.6', 'g': '0.85', 'b': '1.0', 'a': '0.55'}, 'ignore_lighting': True},
      'controller.render.gs.follower': {'arrays': {'geometries': arr('geo', 'Geometry', CROWD), 'textures': arr('tex', 'Texture', CROWD)}, 'geometry': "Array.geo[query.property('gs:role')]", 'materials': [{'*': 'Material.default'}], 'textures': ["Array.tex[query.property('gs:role')]"]},
      'controller.render.gs.actor': {**(body := {'arrays': {'geometries': arr('geo', 'Geometry', ak), 'textures': arr('tex', 'Texture', ak)}, 'geometry': "Array.geo[query.property('gs:kind')]", 'textures': ["Array.tex[query.property('gs:kind')]"]}), 'materials': [{'*': 'Material.default'}], 'color': {**{c: f"query.property('gs:shadow') ? 0.03 : query.property('gs:{c}')" for c in 'rgb'}, 'a': '1.0'}},
      'controller.render.gs.actor_ghost': {**body, 'materials': [{'*': 'Material.ghost'}], 'color': {**{c: f"query.property('gs:{c}')" for c in 'rgb'}, 'a': '0.5 + math.sin(query.life_time * 160) * 0.08'}, 'ignore_lighting': True},
      'controller.render.gs.fx': {'arrays': {'geometries': arr('geo', 'Geometry', FXK), 'textures': arr('tex', 'Texture', FXK)}, 'geometry': "Array.geo[query.property('gs:kind')]", 'materials': [{'*': 'Material.default'}], 'textures': ["Array.tex[query.property('gs:kind')]"], 'color': {'r': "query.property('gs:r')", 'g': "query.property('gs:g')", 'b': "query.property('gs:b')", 'a': '1.0'}, 'ignore_lighting': True}}
-    # One file each: the client drops a whole file for a single value it does not accept, and with it every model that file draws.
+    # Gods, mobs and regalia use the game's own controller.render.default. One file for each of ours: the client drops a whole file for a single value it does not accept, and with it every model that file draws.
     for k, v in rc.items(): w(f"{RP}/render_controllers/gs_{k.split('.')[-1]}.render_controllers.json", {'format_version': '1.8.0', 'render_controllers': {k: v}})
     return ak
 def attachables():
     orbit = {'space', 'earth', 'creation', 'time'}
     for k in AUTH:
         w(f'{RP}/attachables/regalia_{k}.json', {'format_version': '1.10.0', 'minecraft:attachable': {'description': {'identifier': f'gs:regalia_{k}', 'materials': {'default': MATL, 'enchanted': 'armor_enchanted'}, 'textures': {'default': f'textures/gs/entity/regalia_{k}', 'enchanted': 'textures/misc/enchanted_actor_glint'}, 'geometry': {'default': f'geometry.gs.regalia_{k}'},
-          'animations': {'live': 'animation.gs.regalia_clock' if k == 'time' else 'animation.gs.regalia_orbit' if k in orbit else 'animation.gs.regalia', 'fp': 'animation.gs.regalia_fp'}, 'scripts': {'animate': ['live', {'fp': 'context.is_first_person'}]}, 'render_controllers': ['controller.render.gs.default']}}}, True)
+          'animations': {'live': 'animation.gs.regalia_clock' if k == 'time' else 'animation.gs.regalia_orbit' if k in orbit else 'animation.gs.regalia', 'fp': 'animation.gs.regalia_fp'}, 'scripts': {'animate': ['live', {'fp': 'context.is_first_person'}]}, 'render_controllers': ['controller.render.default']}}}, True)
     for k, (shape, c) in HELD.items():
         pole = shape in ('spear', 'trident', 'glaive', 'staff', 'scythe', 'axe', 'hammer')
         w(f'{RP}/attachables/held_{k}.json', {'format_version': '1.10.0', 'minecraft:attachable': {'description': {'identifier': f'gs:{k}', 'materials': {'default': MATL, 'enchanted': 'entity_alphatest_glint'}, 'textures': {'default': f'textures/gs/entity/held_{k}', 'enchanted': 'textures/misc/enchanted_item_glint'}, 'geometry': {'default': f'geometry.gs.held_{k}'},
@@ -118,7 +118,7 @@ def fog_and_text(anims):
     F = lambda s, e, c, t='render': {'fog_start': s, 'fog_end': e, 'fog_color': c, 'render_distance_type': 'render' if t == 'render' else 'fixed'}
     for n, (s, e, c) in {'void': (4, 40, '#05020C'), 'storm': (.1, .75, '#1A2238'), 'dawn': (.25, 1, '#FFE2A0'), 'silence': (6, 44, '#0B0612'), 'celestial': (.3, 1, '#B8C8FF'), 'ember': (.12, .8, '#4A1408'), 'time': (.15, .85, '#C8B878'), 'dream': (.05, .6, '#2A1A4A'), 'clear': (400, 500, '#7a4fa8')}.items():
         fixed = s > 1; w(f'{RP}/fogs/{n}.json', {'format_version': '1.16.100', 'minecraft:fog_settings': {'description': {'identifier': f'gs:{n}'}, 'distance': {'air': F(s, e, c, 'fixed' if fixed else 'render')}}})
-    L = ['pack.name=§b§lGod System:§r §eDivine Ascension', 'pack.description=An animated, cinematic RPG journey from mortal to creator.']
+    L = [f"pack.name=§b§lGod System:§r §eDivine Ascension §7{'.'.join(map(str, VERSION))}", f"gs.pictures={'.'.join(map(str, VERSION))}", 'pack.description=An animated, cinematic RPG journey from mortal to creator.']
     items = {**{f'weapon_{k}': a['weapon'] for k, a in AUTH.items()}, **{f'regalia_{k}': f'Regalia: {a["form"][0]}' for k, a in AUTH.items()}, **{f'sigil_{b["id"]}': f'Sigil: {b["name"]}' for a in AUTH.values() for b in a['ab']}, **{k: m[0] for k, m in {**MATERIALS, **RELICS, **SWORDS, **STAFFS}.items()}, **{f'{k}_{p}': f'{m[0]} {q}' for k, m in ARMOR.items() for p, q in (('helmet', 'Crown'), ('chestplate', 'Mantle'), ('leggings', 'Greaves'), ('boots', 'Treads'))}}
     L += [f'item.gs:{k}={v}' for k, v in items.items()]
     L += [f'tile.gs:{k}.name={v}' for k, v in {'celestial_brick': 'Celestial Brick', 'celestial_tile': 'Celestial Tile', 'celestial_pillar': 'Celestial Pillar', 'celestial_lamp': 'Celestial Lamp', 'void_brick': 'Void Brick', 'void_tile': 'Void Tile', 'divine_altar': 'Divine Altar', 'lore_tablet': 'Lore Tablet', 'temple_heart': 'Temple Heart', 'divine_forge': 'Divine Forge', 'light_bridge': 'Woven Light', 'gate_core': 'Heavenly Gate Core'}.items()]

@@ -106,7 +106,7 @@ def titles():
 def build(bosses):
     face = lambda k: Image.open(f'{RT}/assets/portraits/{k}.png'); FACE, CARD = {}, {}
     for i, (k, (f, n, c)) in enumerate(SPEAK.items()):
-        FACE[k] = i; col = CODE[c]; z = FIT.get(f, (1.42, .5, .47)); im = portrait(art2d.sprite(art2d.MISCOPS['ult'][0], art2d.pal('#ffd447'), 32), col, .62) if f == 'crown' else portrait(face(f), col, *z) if f else portrait(eye(col), col, .98); save(im, f'gs_d{i:02d}_', 200); save(letters(n, 50, col, 480, 72, .8, 'l', 2), f'gs_d{i:02d}_n', 64)
+        FACE[k] = i; col = CODE[c]; z = FIT.get(f, (1.42, .5, .47)); im = portrait(art2d.sprite(art2d.MISCOPS['ult'][0], art2d.pal('#ffd447'), 32), col, .62) if f == 'crown' else portrait(face(f), col, *z) if f else portrait(eye(col), col, .98); save(im, f'gs_d{i:02d}_', 200); save(letters(n, 50, col, 480, 72, .8, 'l', 2), f'gs_d{i:02d}', 64)
     save(framebox(1136, 264), 'gs_dlg', 0); save(framebox(800, 136, a=228), 'gs_ban', 0)
     x = np.linspace(-1, 1, 512); y = np.linspace(-1, 1, 64); a = np.clip(1.25-np.abs(x)**2.2*1.3, 0, 1)[None]*np.clip((1-np.abs(y)**4), 0, 1)[:, None]; n = np.zeros((64, 512, 4), 'uint8'); n[..., :3] = (12, 7, 28); n[..., 3] = a*205; n[2:4, :, :3] = n[60:62, :, :3] = rgb8(GOLD); n[2:4, :, 3] = n[60:62, :, 3] = np.clip(1-np.abs(x)*1.25, 0, 1)*200; save(Image.fromarray(n, 'RGBA'), 'gs_nar', 0)
     y, x = np.mgrid[-1:1:96j, -1:1:320j]; n = np.zeros((96, 320, 4), 'uint8'); n[..., :3] = (10, 6, 24); n[..., 3] = np.clip(1.15-(np.abs(x)**2.4+np.abs(y)**2.4)*1.2, 0, 1)*150; save(Image.fromarray(n, 'RGBA'), 'gs_shd', 0)

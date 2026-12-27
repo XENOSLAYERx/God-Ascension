@@ -24,7 +24,7 @@
     ]
    },
    "render_controllers": [
-    "controller.render.gs.default"
+    "controller.render.default"
    ]
   }
  }

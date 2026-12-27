@@ -145,7 +145,7 @@
                     }
                   }
                 ],
-                "$plate": "($who + 'n')",
+                "$plate": "('%.6s' * $atext)",
                 "layer": 4
               }
             },
@@ -672,7 +672,7 @@
                   1
                 ],
                 "shadow": false,
-                "font_type": "MinecraftTen",
+                "font_type": "smooth",
                 "font_scale_factor": 2,
                 "bindings": [
                   {
@@ -834,7 +834,8 @@
                         0.45
                       ],
                       "shadow": false,
-                      "font_type": "MinecraftTen",
+                      "font_type": "smooth",
+                      "font_scale_factor": 1.15,
                       "bindings": [
                         {
                           "binding_name": "#hud_title_text_string",
@@ -958,7 +959,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(('textures/gs/ui/gs_d' + (('%.7s' * #hud_title_text_string) - 'gs_b')))",
+                    "source_property_name": "('textures/gs/ui/' + ('%.7s' * #hud_title_text_string))",
                     "target_property_name": "#texture"
                   }
                 ]
@@ -988,7 +989,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(('textures/gs/ui/gs_d' + (('%.7s' * #hud_title_text_string) - 'gs_b')) + 'n')",
+                    "source_property_name": "('textures/gs/ui/' + ('%.6s' * #hud_title_text_string))",
                     "target_property_name": "#texture"
                   }
                 ]
@@ -1036,7 +1037,7 @@
             },
             {
               "binding_type": "view",
-              "source_property_name": "(not ((#hud_title_text_string - 'gs_b') = #hud_title_text_string))",
+              "source_property_name": "(not ((#hud_title_text_string - 'gs_d') = #hud_title_text_string))",
               "target_property_name": "#visible"
             }
           ]

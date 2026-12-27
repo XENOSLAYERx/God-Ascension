@@ -14,8 +14,9 @@ def build():
     tex = art2d.build_items(); art2d.build_armor(); art2d.build_glyphs(port); art2d.build_particles(); art2d.build_blocks(); art2d.build_ui(); art2d.pack_icon(ms['aurelion' if 'aurelion' in ms else 'god_aurelion'].render(256, yaw=24, bg=None))
     for k, im in port.items(): art2d.save(im, f'{RP}/textures/gs/ui/god_{k}.png')
     rp.w(f'{RP}/textures/item_texture.json', {'resource_pack_name': 'gs', 'texture_name': 'atlas.items', 'texture_data': tex})
-    ak = rp.entities(); rp.attachables(); rp.particles(); vfx.build(art2d.save); rp.fog_and_text(clips); audio.build(); uihud.build(); uiform.build()
+    ak = rp.entities(); rp.attachables(); rp.particles(); vfx.build(art2d.save); rp.fog_and_text(clips); audio.build()
     bp.entities(ak); bp.items(); bp.blocks(); bp.loot_recipes(); bp.worldgen(); bp.manifests(); bp.script_data(ak, clips, uiart.build([b[1] for b in BOSSES.values()])); structs.build()
+    uihud.build(); uiform.build()  # after the pictures: the first page lists them
 def pack():
     out = f'{ROOT}/dist'; os.makedirs(out, exist_ok=True); p = f'{out}/GodSystem_DivineAscension.mcaddon'
     with zipfile.ZipFile(p, 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:

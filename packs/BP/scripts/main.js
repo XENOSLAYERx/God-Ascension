@@ -1,5 +1,6 @@
 // GOD SYSTEM: DIVINE ASCENSION. Entry point: registration, event wiring, tickers, and recovery after death, travel or logout.
 import { world, system, CommandPermissionLevel, CustomCommandStatus, EntityComponentTypes } from '@minecraft/server';
+import { VERSION } from './data/gen.js';
 import { V, add, up, right, dirOf, actor, fx, drop, now, go, wait, later, safe, log, alive, reapFx, burst, wave, aura, REALM, part, flash, setQ } from './core/util.js';
 import { data, run, touch, flush, flushAll, forget, reset } from './core/store.js';
 import { pumpToasts, say, remark, toast, g, tell } from './core/text.js';
@@ -32,8 +33,11 @@ system.beforeEvents.startup.subscribe(ev => {
 const view = p => { safe(() => p.camera.setFov()); safe(() => p.fogSettings.remove('gs:heavens')); };
 /** Effects are shared by everybody who is near, so the lightest setting on the server is the one that counts. */
 export function quality() { let q = 2, x = true; for (const p of world.getAllPlayers()) { const s = data(p).set; q = Math.min(q, s.fx ?? 2); x &&= s.react !== false; } setQ(q); setReact(x); }
+/** Which version is running: the scripts, and the pictures and models. The second number comes from the resource pack itself, so an old one gives itself away. */
+const version = p => p.sendMessage({ rawtext: [{ text: `§b§lGod System§r §7Scripts §f${VERSION}§7, pictures §f` }, { translate: 'gs.pictures' }, { text: '§7. Both numbers should be the same.' }] });
 /** One of every way a model is drawn, side by side for fifteen seconds. A server cannot see whether a device draws them; a screenshot can. */
 function look(p) {
+  version(p);
   const y = p.getRotation().y, f = dirOf(y), r = right(f), at = add(p.location, f, 6), put = (n, e) => { if (e) { e.nameTag = n; later(300, () => drop(e)); } return e; }, P = s => add(at, r, s);
   put('1 God', actor(p.dimension, 'god_aurelion', P(-4), { yaw: y + 180, life: 320 })); put('2 Spirit', actor(p.dimension, 'god_nyxara', P(-1.5), { yaw: y + 180, ghost: 'void', life: 320 }));
   put('3 Effect', fx(p.dimension, 'crystal', P(1.5), { size: 1, life: 320 })); put('4 Follower', p.dimension.spawnEntity('gs:follower', P(4))); p.sendMessage('§fYou should see four things in front of you: §e1 God, 2 Spirit, 3 Effect, 4 Follower§f. They leave after 15 seconds.');
@@ -43,6 +47,7 @@ function fix(p, told) { abort(p.id); stopActivity(p); restore(p); land(p); const
 const ready = new Set();
 async function join(p) {
   const d = data(p); restore(p); strip(p); view(p); quality(); safe(() => p.fogSettings.remove('gs:fight')); safe(() => p.stopMusic()); run(p).safeT = now() + 60; vitals(p); nametag(p); unmark(p); await wait(30); if (!p.isValid) return;
+  if (d.ver !== VERSION) { d.ver = VERSION; touch(p); version(p); }
   if (inArena(p)) { sendBack(p); await wait(30); } ready.add(p.id); if (!p.isValid) return;
   if (!d.intro) { d.scenes.opening ??= 0; for (let i = 0; i < 80 && !(alive(p) && p.isOnGround); i++) await wait(10); if (!p.isValid) return; if (d.set.cine !== 'off') { const f = await intro(p); if (f) await play(p, 'opening'); } if (!p.isValid) return; d.intro = 1; touch(p); kit(p); toast(p, 'chapter', 'The Unknown System', '§7Chapter 1'); }
   kit(p);

@@ -42,7 +42,7 @@ export function headline(p, t, sub = '', o = {}) {
 export function bark(p, who, text, wait = true) { const r = run(p); if (!drawn(p) || !face(who)) return false; if (wait) { if (r.toasts.length < 8) r.toasts.push({ who, text }); } else showBark(p, who, text); return true; }
 function showBark(p, who, text) {
   const r = run(p), hold = Math.round(40 + bare(text).length * 1.1), id = r.barkId = (r.barkId ?? 0) + 1; r.toastBusy = true;
-  try { p.onScreenDisplay.setTitle(`gs_b${face(who)}_`, { fadeInDuration: 4, stayDuration: hold, fadeOutDuration: 8, subtitle: `§f${cleanText(text)}` }); } catch { }
+  try { p.onScreenDisplay.setTitle(`gs_d${face(who)}_`, { fadeInDuration: 4, stayDuration: hold, fadeOutDuration: 8, subtitle: `§f${cleanText(text)}` }); } catch { }
   system.runTimeout(() => { if (r.barkId === id) r.toastBusy = false; }, hold + 10);
 }
 const BIG = ['authority', 'rank', 'legend', 'realm', 'chapter', 'boss'];

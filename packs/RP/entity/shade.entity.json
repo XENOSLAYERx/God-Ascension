@@ -26,7 +26,7 @@
     ]
    },
    "render_controllers": [
-    "controller.render.gs.default"
+    "controller.render.default"
    ],
    "spawn_egg": {
     "base_color": "#1c1428",

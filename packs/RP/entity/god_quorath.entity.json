@@ -28,7 +28,7 @@
     "scale": "1.12"
    },
    "render_controllers": [
-    "controller.render.gs.default"
+    "controller.render.default"
    ]
   }
  }
