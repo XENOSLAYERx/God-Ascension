@@ -33,6 +33,7 @@ Realms: activate the packs on the world, then upload it. Dedicated server: unzip
 
 ## If something looks wrong
 * `/gs:fix` puts camera, controls, items and form back in order. `/gs:skip` ends a cinematic. `/gs:menu` opens the System. They work without cheats.
+* Characters or objects are missing: `/gs:look` puts one model of each kind in front of you for 15 seconds. Those you cannot see are the ones your device does not draw.
 * Text shows codes such as `gs_d05_`, or none at all: `/gs:text` switches between painted and plain text. It is also under Settings. Another pack that changes the HUD can cause this.
 * Everything is purple and black, or enemies are invisible: the resource pack is not active.
 * The phone is slow: **Divine System → Settings → Effects: Light** (or Minimal). It also helps to turn off camera shake, damage numbers, or set cinematics to Short.

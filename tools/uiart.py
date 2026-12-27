@@ -82,10 +82,9 @@ def menus():
     Image.new('RGBA', (4, 4), (4, 2, 12, 150)).save(f'{OUT}/gs_dim.png')
     for n, on in (('on', 1), ('off', 0)):
         S = 4; o = Image.new('RGBA', (96*S, 96*S)); d = ImageDraw.Draw(o); k = [4*S, 26*S, 92*S, 70*S]; d.rounded_rectangle(k, 22*S, fill=(12, 6, 24, 255)); d.rounded_rectangle([k[0]+4*S, k[1]+4*S, k[2]-4*S, k[3]-4*S], 18*S, fill=(74, 190, 110, 255) if on else (70, 62, 96, 255), outline=(*rgb8(GOLD), 255) if on else (130, 122, 160, 255), width=2*S); x = 70*S if on else 26*S; d.ellipse([x-15*S, 33*S, x+15*S, 63*S], fill=(250, 246, 230, 255) if on else (170, 164, 194, 255), outline=(12, 6, 24, 255), width=2*S); save(o.resize((96, 96), Image.LANCZOS), 'gs_'+n, 0)
-    # state of each ability slot under the bars: 0 closed, 1 ready, 2 recharging, 3 and 4 the same while selected; 5 to 9 for the ultimate
-    for i in range(10):
-        S = 4; o = Image.new('RGBA', (48*S, 48*S)); d = ImageDraw.Draw(o); s, u = i % 5, i > 4; c = rgb8('#ffb83a' if u else '#5ac8ff'); r = (22 if s > 2 else 16)*S; K = 24*S
-        diamond(d, K, K, r, (10, 5, 22, 255)); diamond(d, K, K, r-3*S, (*((60, 52, 84) if s == 0 else mixc(c, (20, 10, 40), .72) if s in (2, 4) else c), 255)); s in (1, 3) and diamond(d, K, K-2*S, r-9*S, (*mixc(c, (255, 255, 255), .7), 255)); s > 2 and d.line([(K, K-r), (K+r, K), (K, K+r), (K-r, K), (K, K-r)], fill=(255, 248, 220, 255), width=3*S, joint='curve'); save(o.resize((48, 48), Image.LANCZOS), f'gs_q{i}', 0)
+    S = 4; o = Image.new('RGBA', (56*S, 56*S)); d = ImageDraw.Draw(o)
+    for c, wd in (((12, 6, 24, 255), 15), ((*rgb8(GOLD), 255), 8)): [d.line([(x*S, 14*S), ((56-x)*S, 42*S)], fill=c, width=wd*S) for x in (14, 42)]
+    save(o.resize((56, 56), Image.LANCZOS), 'gs_cross', 0)
 def titles():
     """every title the scripts can show, with its colour"""
     T = {}; s = open(f'{SCR}/data/scenes.js').read(); q = open(f'{SCR}/data/quests.js').read()
@@ -124,6 +123,6 @@ def build(bosses):
     for i in range(21): save(barim(480, 40, i/20, '#4ab8ff', '#1a4ac8', 10), f'gs_h{i:02d}_', 64)
     for i in range(21): save(barim(480, 26, i/20, '#ffd75a', '#c88a1a', 5), f'gs_x{i:02d}_', 64)
     for i in range(11): save(barim(480, 26, i/10, '#ffb02a' if i < 10 else '#fff0a0', '#c8441a' if i < 10 else '#ffb02a', 5), f'gs_w{i:02d}_', 64)
-    Image.new('RGBA', (4, 4)).save(f'{OUT}/gs_wxx_.png'); SG = {}
+    [Image.new('RGBA', (4, 4)).save(f'{OUT}/gs_wx{i}_.png') for i in range(1, 5)]; SG = {}
     for i, b in enumerate(b for a in AUTH.values() for b in a['ab']): SG[b['id']] = i; Image.open(f"{RP}/textures/gs/items/sigil_{b['id']}.png").save(f'{OUT}/gs_a{i:03d}.png')
     return {'FACE': FACE, 'CARD': CARD, 'ICON': IC, 'SIGIL': SG}

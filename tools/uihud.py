@@ -8,12 +8,15 @@ P = "'textures/gs/ui/'"
 tag = lambda v, n=7: f"('%.{n}s' * {v})"
 has = lambda v, k: f"(not (({v} - 'gs_{k}') = {v}))"
 def img(size, tex, at='top_left', off=(0, 0), layer=1, **k): return {'type': 'image', 'size': list(size), 'texture': tex, 'anchor_from': at, 'anchor_to': at, 'offset': list(off), 'layer': layer, 'keep_ratio': False, 'bilinear': True, **k}
-def lab(size, text, at='top_left', off=(0, 0), layer=5, align='left', **k): return {'type': 'label', 'size': list(size), 'text': text, 'anchor_from': at, 'anchor_to': at, 'offset': list(off), 'layer': layer, 'text_alignment': align, 'localize': False, 'color': [1, 1, 1], 'shadow': True, **k}
+def lab(size, text, at='top_left', off=(0, 0), layer=5, align='left', **k): return {'type': 'label', 'size': list(size), 'text': text, 'anchor_from': at, 'anchor_to': at, 'offset': list(off), 'layer': layer, 'text_alignment': align, 'localize': False, 'color': [1, 1, 1], 'shadow': False, **k}
 def pan(size, at, off, controls, **k): return {'type': 'panel', 'size': list(size), 'anchor_from': at, 'anchor_to': at, 'offset': list(off), 'controls': [{n: c} for n, c in controls.items()], **k}
 G = {'binding_name': T, 'binding_type': 'global'}
 view = lambda e, t: {'binding_type': 'view', 'source_property_name': e, 'target_property_name': t}
 SM = {'font_type': 'smooth'}
 def factory(name, cid, ctl): return {'type': 'panel', 'size': ['100%', '100%'], 'factory': {'name': name, 'control_ids': {cid: f'{ctl}@hud.{ctl}'}}}
+def step(c, **k):
+    """The first seven letters are cut off, then the next seven, and so on: one simple cut per panel. Longer cuts ('%.14s') minus shorter ones failed on a real phone."""
+    return {**pan(('100%', '100%'), 'top_left', (0, 0), c), **k}
 def build():
     sub = {'bindings': [{'binding_name': '#hud_subtitle_text_string', 'binding_name_override': '#text', 'binding_type': 'global'}]}
     body = {'bindings': [G, view(f'({T} - {tag(T)})', '#text')]}
@@ -32,12 +35,12 @@ def build():
                 'back': img((284, 66), 'textures/gs/ui/gs_dlg'), 'face': img((62, 62), f'({P} + $who)', off=(-5, -8), layer=3), 'name': {**pan((120, 18), 'top_left', (61, 3), {'art': img((120, 18), f'({P} + $plate)')}), '$plate': "($who + 'n')", 'layer': 4},
                 'text': lab((210, 'default'), f'({A} - $who)', off=(65, 21), **SM)}, visible=has(A, 'd'), **{'$who': tag(A)})},
             {'gs_tell': pan(('100%', 48), 'bottom_middle', (0, -46), {'back': img(('100%', 48), 'textures/gs/ui/gs_nar', 'center'), 'text': lab(('58%', 'default'), f'({A} - $who)', 'center', align='center', **SM)}, visible=has(A, 'n'), **{'$who': tag(A)})},
-            {'gs_stat': pan((160, 60), 'bottom_middle', (0, -50), {
-                'energy': img((120, 10), f'({P} + $who)', 'bottom_right'), 'wrath': {**pan((120, 7), 'bottom_right', (0, -11), {'art': img((120, 7), f'({P} + $second)')}), '$second': '($two - $who)'},
-                'slot': {**pan((34, 34), 'bottom_left', (0, 1), {'edge': img((34, 34), 'textures/gs/ui/gs_slot'), 'art': img((26, 26), f'({P} + $third)', 'center', layer=2, bilinear=False)}, visible="(not ($third = 'gs_wxx_'))"), '$third': '($three - $two)'},
-                **{f'pip{i}': {**pan((12, 12), 'bottom_right', (-104 + i * 18, -20), {'art': img((12, 12), f"('textures/gs/ui/gs_q' + $state)")}, visible="(not ($state = 'x'))"), '$upto': tag(A, 22 + i), '$before': tag(A, 21 + i), '$state': '($upto - $before)'} for i in range(6)},
-                'shade': {**img((220, 22), 'textures/gs/ui/gs_shd', 'bottom_middle', (0, -30), 0), '$words': f'({A} - $all)', 'visible': "(not ($words = ''))"},
-                'text': lab((190, 'default'), f'({A} - $all)', 'bottom_middle', (0, -35), align='center', **SM)}, visible=has(A, 'h'), **{'$who': tag(A), '$two': tag(A, 14), '$three': tag(A, 21), '$all': tag(A, 27)})}]},
+            {'gs_stat': step({'energy': img((120, 10), f'({P} + $t1)', 'bottom_right'), 'r1': step({'r2': step({
+                'wrath': img((120, 7), f'({P} + $t2)', 'bottom_right', (0, -11)), 'r3': step({'r4': step({
+                    'slot': pan((34, 34), 'bottom_left', (0, 1), {'edge': img((34, 34), 'textures/gs/ui/gs_slot'), 'art': img((26, 26), f'({P} + $t3)', 'center', layer=2, bilinear=False)}, visible="(not ($t3 = 'gs_wx2_'))"),
+                    'r5': step({'shade': img((230, 34), 'textures/gs/ui/gs_shd', 'bottom_middle', (0, -19), 0, visible="(not ($r3 = ''))"), 'text': lab((200, 'default'), '$r3', 'bottom_middle', (0, -22), align='center', **SM)}, **{'$r3': '($r2 - $t3)'})
+                }, **{'$t3': tag('$r2')})}, **{'$r2': '($r1 - $t2)'})}, **{'$t2': tag('$r1')})}, **{'$r1': f'({A} - $t1)'})
+            }, visible=has(A, 'h'), **{'$t1': tag(A), 'size': [160, 60], 'anchor_from': 'bottom_middle', 'anchor_to': 'bottom_middle', 'offset': [0, -50]})}]},
         'gs_head': {'type': 'panel', 'size': ['100%', '100%'], 'layer': 45, 'alpha': '@hud.gs_in', 'propagate_alpha': True, 'controls': [
             {'gs_card': pan((260, 84), 'center', (0, -44), {'shade': img((320, 96), 'textures/gs/ui/gs_shd', 'center'), 'art': img((250, 50), '#texture', 'top_middle', **pic()), 'text': lab(('100%', 'default'), '#text', 'top_middle', (0, 54), align='center', **SM, font_scale_factor=1.2, **sub)}, **shown('c'))},
             {'gs_word': pan((300, 60), 'center', (0, -40), {'shade': img((260, 70), 'textures/gs/ui/gs_shd', 'center'), 'title': lab(('100%', 'default'), '#text', 'top_middle', align='center', font_type='MinecraftTen', font_scale_factor=2, **body), 'text': lab(('100%', 'default'), '#text', 'top_middle', (0, 30), align='center', **SM, **sub)}, **shown('x'))},

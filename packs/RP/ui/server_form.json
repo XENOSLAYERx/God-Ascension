@@ -233,7 +233,7 @@
                         1,
                         1
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "bindings": [
                         {
                           "binding_name": "#form_button_text",
@@ -307,7 +307,7 @@
             1,
             1
           ],
-          "shadow": true,
+          "shadow": false,
           "font_type": "smooth",
           "line_padding": 1
         }
@@ -379,8 +379,8 @@
           "type": "image",
           "texture": "textures/gs/ui/gs_dim",
           "size": [
-            "100%",
-            "100%"
+            "100% + 400px",
+            "100% + 400px"
           ],
           "layer": 0,
           "keep_ratio": false,
@@ -423,6 +423,25 @@
               }
             },
             {
+              "cross": {
+                "type": "image",
+                "size": [
+                  14,
+                  14
+                ],
+                "texture": "textures/gs/ui/gs_cross",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  -10,
+                  10
+                ],
+                "layer": 40,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
               "heading": {
                 "type": "panel",
                 "size": [
@@ -453,7 +472,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.14s' * #title_text)) - ('%.7s' * #title_text))))",
+                          "source_property_name": "(('textures/gs/ui/' + ('%.7s' * #title_text)))",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -502,7 +521,7 @@
                         0.88,
                         0.5
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "font_type": "MinecraftTen",
                       "font_scale_factor": 1.4,
                       "bindings": [
@@ -511,7 +530,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "source_property_name": "(((((#title_text - ('%.7s' * #title_text)) - 'gs_ll__') - 'gs_lw__') - 'gs_lr__') - 'gs_lc__')",
                           "target_property_name": "#text"
                         }
                       ]
@@ -591,7 +610,12 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))))",
+                          "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lh__')",
+                          "target_property_name": "#r0"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('textures/gs/ui/' + ('%.7s' * #r0))",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -633,7 +657,7 @@
                               1,
                               1
                             ],
-                            "shadow": true,
+                            "shadow": false,
                             "font_type": "smooth",
                             "bindings": [
                               {
@@ -641,7 +665,27 @@
                               },
                               {
                                 "binding_type": "view",
-                                "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                                "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lh__')",
+                                "target_property_name": "#r0"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#r0 - ('%.7s' * #r0))",
+                                "target_property_name": "#r1"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#r1 - ('%.7s' * #r1))",
+                                "target_property_name": "#r2"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#r2 - ('%.7s' * #r2))",
+                                "target_property_name": "#r3"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "#r3",
                                 "target_property_name": "#text"
                               }
                             ]
@@ -673,7 +717,22 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.35s' * #title_text)) - ('%.28s' * #title_text))))",
+                          "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lh__')",
+                          "target_property_name": "#r0"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#r0 - ('%.7s' * #r0))",
+                          "target_property_name": "#r1"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#r1 - ('%.7s' * #r1))",
+                          "target_property_name": "#r2"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('textures/gs/ui/' + ('%.7s' * #r2))",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -702,7 +761,17 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.28s' * #title_text)) - ('%.21s' * #title_text))))",
+                          "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lh__')",
+                          "target_property_name": "#r0"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#r0 - ('%.7s' * #r0))",
+                          "target_property_name": "#r1"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "('textures/gs/ui/' + ('%.7s' * #r1))",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -1103,7 +1172,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))))",
+                          "source_property_name": "(('textures/gs/ui/' + ('%.7s' * #title_text)))",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -1219,7 +1288,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))) + 'n')",
+                          "source_property_name": "(('textures/gs/ui/' + ('%.7s' * #title_text)) + 'n')",
                           "target_property_name": "#texture"
                         }
                       ]
@@ -1247,7 +1316,7 @@
                         1,
                         1
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "font_type": "smooth",
                       "bindings": [
                         {
@@ -1255,7 +1324,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lt__')",
                           "target_property_name": "#text"
                         }
                       ]
@@ -1304,7 +1373,7 @@
                         1,
                         1
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "font_type": "MinecraftTen",
                       "bindings": [
                         {
@@ -1312,7 +1381,7 @@
                         },
                         {
                           "binding_type": "view",
-                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "source_property_name": "((#title_text - ('%.7s' * #title_text)) - 'gs_lu__')",
                           "target_property_name": "#text"
                         }
                       ]
@@ -1359,8 +1428,8 @@
           "type": "image",
           "texture": "textures/gs/ui/gs_dim",
           "size": [
-            "100%",
-            "100%"
+            "100% + 400px",
+            "100% + 400px"
           ],
           "layer": 0,
           "keep_ratio": false,
@@ -1399,6 +1468,25 @@
               }
             },
             {
+              "cross": {
+                "type": "image",
+                "size": [
+                  14,
+                  14
+                ],
+                "texture": "textures/gs/ui/gs_cross",
+                "anchor_from": "top_right",
+                "anchor_to": "top_right",
+                "offset": [
+                  -10,
+                  10
+                ],
+                "layer": 40,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
               "art": {
                 "type": "image",
                 "size": [
@@ -1421,7 +1509,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(('textures/gs/ui/' + ((('%.14s' * #title_text)) - ('%.7s' * #title_text))))",
+                    "source_property_name": "(('textures/gs/ui/' + ('%.7s' * #title_text)))",
                     "target_property_name": "#texture"
                   }
                 ]
@@ -1449,7 +1537,7 @@
                   0.88,
                   0.5
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "MinecraftTen",
                 "font_scale_factor": 1.4,
                 "bindings": [
@@ -1458,7 +1546,7 @@
                   },
                   {
                     "binding_type": "view",
-                    "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                    "source_property_name": "(((((#title_text - ('%.7s' * #title_text)) - 'gs_ll__') - 'gs_lw__') - 'gs_lr__') - 'gs_lc__')",
                     "target_property_name": "#text"
                   }
                 ]

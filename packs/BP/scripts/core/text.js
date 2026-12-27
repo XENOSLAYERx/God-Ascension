@@ -28,7 +28,7 @@ export const face = who => FACE[who] === undefined ? '' : n2(FACE[who]);
 export const cardOf = t => { const i = CARD[bare(t)]; return i === undefined ? '' : `gs_c${n2(i, 3)}`; };
 /** The painted text uses a real typeface, which has no pictures in it. */
 export const cleanText = t => String(t).replace(/[\uE000-\uF8FF]+ ?/g, '').replace(/[★◆]/g, '•').replace(/§7/g, '§i').replace(/§8/g, '§7').replace(/§5/g, '§u').replace(/§4/g, '§c');
-export const slot = id => SIGIL[id] === undefined ? 'gs_wxx_' : `gs_a${n2(SIGIL[id], 3)}`;
+export const slot = id => SIGIL[id] === undefined ? 'gs_wx2_' : `gs_a${n2(SIGIL[id], 3)}`;
 /** Whose picture is in this title? */
 const PIX = {}; for (const k in FACE) if (G['p_' + k]) PIX[G['p_' + k]] = k; export const whoIs = t => { for (const c of String(t)) if (PIX[c]) return PIX[c]; return { 'The System': 'system', 'System': 'system', 'The First Silence': 'silence' }[bare(t)] ?? ''; };
 /** A short answer from the System: refusals, hints, small news. */

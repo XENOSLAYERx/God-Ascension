@@ -1,0 +1,48 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.follower": {
+   "arrays": {
+    "geometries": {
+     "Array.geo": [
+      "Geometry.worshipper",
+      "Geometry.priest",
+      "Geometry.guardian",
+      "Geometry.knight",
+      "Geometry.champion",
+      "Geometry.apostle",
+      "Geometry.mother",
+      "Geometry.elder",
+      "Geometry.child",
+      "Geometry.pilgrim",
+      "Geometry.singer"
+     ]
+    },
+    "textures": {
+     "Array.tex": [
+      "Texture.worshipper",
+      "Texture.priest",
+      "Texture.guardian",
+      "Texture.knight",
+      "Texture.champion",
+      "Texture.apostle",
+      "Texture.mother",
+      "Texture.elder",
+      "Texture.child",
+      "Texture.pilgrim",
+      "Texture.singer"
+     ]
+    }
+   },
+   "geometry": "Array.geo[query.property('gs:role')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tex[query.property('gs:role')]"
+   ]
+  }
+ }
+}

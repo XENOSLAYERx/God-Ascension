@@ -1,0 +1,22 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.boss": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "overlay_color": {
+    "r": "query.property('gs:enraged') ? 1.0 : this",
+    "g": "query.property('gs:enraged') ? 0.1 : this",
+    "b": "query.property('gs:enraged') ? 0.1 : this",
+    "a": "query.property('gs:enraged') ? 0.18 + math.sin(query.life_time * 300) * 0.12 : this"
+   }
+  }
+ }
+}

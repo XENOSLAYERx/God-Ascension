@@ -1,6 +1,6 @@
 // GOD SYSTEM: DIVINE ASCENSION. Entry point: registration, event wiring, tickers, and recovery after death, travel or logout.
 import { world, system, CommandPermissionLevel, CustomCommandStatus, EntityComponentTypes } from '@minecraft/server';
-import { V, up, now, go, wait, later, safe, log, alive, reapFx, burst, wave, aura, REALM, part, flash, setQ } from './core/util.js';
+import { V, add, up, right, dirOf, actor, fx, drop, now, go, wait, later, safe, log, alive, reapFx, burst, wave, aura, REALM, part, flash, setQ } from './core/util.js';
 import { data, run, touch, flush, flushAll, forget, reset } from './core/store.js';
 import { pumpToasts, say, remark, toast, g, tell } from './core/text.js';
 import { play, restore, skip, abort, cineButton, inScene } from './systems/cinematic.js';
@@ -26,12 +26,18 @@ import { TABLETS } from './data/quests.js';
 system.beforeEvents.startup.subscribe(ev => {
   ev.dimensionRegistry.registerCustomDimension(REALM); ev.blockComponentRegistry.registerCustomComponent('gs:touch', { onPlayerInteract: onTouch });
   const C = (name, description, f) => ev.customCommandRegistry.registerCommand({ name: 'gs:' + name, description, permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, o => { const p = o.sourceEntity; if (!isP(p)) return { status: CustomCommandStatus.Failure, message: 'Only a player can do that.' }; system.run(() => go(() => f(p))); return { status: CustomCommandStatus.Success }; });
-  C('skip', 'Skip the current cinematic', p => { if (!skip(p)) p.sendMessage('§7Nothing is playing.'); }); C('menu', 'Open the Divine System', p => menu(p)); C('text', 'Switch between painted and plain text', p => { const S = data(p).set; S.text = S.text === 'plain' ? 'drawn' : 'plain'; touch(p); p.sendMessage(`§7Text and menus are now §f${S.text === 'plain' ? 'plain' : 'painted'}§7. Type §f/gs:text§7 to switch back.`); }); C('fix', 'Restore camera, controls and items if something looks stuck', p => fix(p, true));
+  C('skip', 'Skip the current cinematic', p => { if (!skip(p)) p.sendMessage('§7Nothing is playing.'); }); C('menu', 'Open the Divine System', p => menu(p)); C('text', 'Switch between painted and plain text', p => { const S = data(p).set; S.text = S.text === 'plain' ? 'drawn' : 'plain'; touch(p); p.sendMessage(`§7Text and menus are now §f${S.text === 'plain' ? 'plain' : 'painted'}§7. Type §f/gs:text§7 to switch back.`); }); C('look', 'Show one model of each kind, to see whether your device draws them', p => look(p)); C('fix', 'Restore camera, controls and items if something looks stuck', p => fix(p, true));
 });
 /** Field of view and sky colours that an effect may have been in the middle of changing. */
 const view = p => { safe(() => p.camera.setFov()); safe(() => p.fogSettings.remove('gs:heavens')); };
 /** Effects are shared by everybody who is near, so the lightest setting on the server is the one that counts. */
 export function quality() { let q = 2, x = true; for (const p of world.getAllPlayers()) { const s = data(p).set; q = Math.min(q, s.fx ?? 2); x &&= s.react !== false; } setQ(q); setReact(x); }
+/** One of every way a model is drawn, side by side for fifteen seconds. A server cannot see whether a device draws them; a screenshot can. */
+function look(p) {
+  const y = p.getRotation().y, f = dirOf(y), r = right(f), at = add(p.location, f, 6), put = (n, e) => { if (e) { e.nameTag = n; later(300, () => drop(e)); } return e; }, P = s => add(at, r, s);
+  put('1 God', actor(p.dimension, 'god_aurelion', P(-4), { yaw: y + 180, life: 320 })); put('2 Spirit', actor(p.dimension, 'god_nyxara', P(-1.5), { yaw: y + 180, ghost: 'void', life: 320 }));
+  put('3 Effect', fx(p.dimension, 'crystal', P(1.5), { size: 1, life: 320 })); put('4 Follower', p.dimension.spawnEntity('gs:follower', P(4))); p.sendMessage('§fYou should see four things in front of you: §e1 God, 2 Spirit, 3 Effect, 4 Follower§f. They leave after 15 seconds.');
+}
 /** Puts a player back into a clean state. Safe to call at any time. */
 function fix(p, told) { abort(p.id); stopActivity(p); restore(p); land(p); const r = run(p); r.menu = false; r.busyStep = false; r.guest = null; r.realmBusy = false; r.building = false; r.toastBusy = false; r.entered = null; if (r.form) revert(p, true); strip(p); safe(() => p.stopMusic()); safe(() => p.fogSettings.remove('gs:fight')); view(p); kit(p); vitals(p); if (told) tell(p, '§aEverything has been put back where it belongs.'); }
 const ready = new Set();

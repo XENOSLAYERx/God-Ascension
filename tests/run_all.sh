@@ -4,7 +4,7 @@ cd "$(dirname "$0")/.."; R=${1:-/tmp/gs_results.txt}; : > "$R"; W=${WIDTH:-12}; 
 add(){ [ -n "$SKIP" ] && [[ "$1 $2" =~ $SKIP ]] && { echo "left out: $1 $2"; return; }; J+=("$1|$2|$3"); }  # SKIP=regex leaves suites out, and says so
 for a in thunder fire water nature light darkness war earth death soul space creation destruction fate time void; do add abil $a 100; done
 for b in herald warden vaelkor karthos elyssar aurelion ignara chronael zerakh silence umbraxis; do add bosses $b:moves 100; add bosses $b:win 100; done
-for i in $(seq 0 13); do add scenes $i/14 110; done; for i in 0 1 2 3; do add gods $i/4 90; done; for i in 1 4 8 10; do add menus $i 100; done; add stage '' 100; add settings '' 100
+for i in $(seq 0 13); do add scenes $i/14 110; done; for i in 0 1 2 3; do add gods $i/4 90; done; for i in 1 4 8 10; do add menus $i 100; done; add stage '' 100; add settings '' 100; add look '' 60
 for s in 1-1 2-2 3-3 4-4 5-5 6-6 7-7 8-8 9-9 10-10:0 10.2-10:1 10.2-10:2; do add story $s 170; done
 for s in race+green+soul choir steps+odds lights+honest appointment+letters+discipline+hearth trial; do add sides $s 200; done; add sides trial3 280
 for s in depth slow climb night listen; do add holds $s 190; done

@@ -2,14 +2,18 @@
 
 The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes with simulated players. The tests run inside a copy of the shipped pack, on the same stable API versions. Only the simulated players themselves come from a separate test pack.
 
-`tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
+`tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_client.py` compares every file only a device reads with Mojang's own. `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-Version 2.1.0: **104 of 107 suites run, all passed (1,575 checks)**, plus the two-part server restart test (8 checks). Five of them (the four menu suites and the settings suite) were run again after the test itself was corrected, and two ability suites after a bug found by this run was fixed.
+Version 2.1.1: **105 of 108 suites run; all pass (1,579 checks)**, plus the two-part server restart test (8 checks). In the full run, two suites failed and passed when repeated:
+* `scenes 0/14`: the falling star of the opening was too far from the player for a moment. The fall was changed; the suite then passed twice.
+* `story 10.2-10:2`: the test gave up after 60 seconds, and this ending lasts 61. The limit is now 110 seconds. The game itself was not at fault.
 
-**Three suites were not run on this version:** `scenes 2/14`, `story 10-10:0` and `story 10.2-10:1`. Shortly before the menus were redrawn, two of those had failed and the cause was not found yet:
-* `scenes 2/14`: in the cinematic for the last rank, one effect was for a moment too far away to be drawn.
-* `story 10.2-10:1`: the bot got stuck once at the final choice of the story, on the way to one of the three endings.
+After those two changes, only these were run again: the two suites above, `stage`, `boot`, one menu suite, `look` and the restart test.
+
+**Three suites were not run on this version:** `scenes 2/14`, `story 10-10:0` and `story 10.2-10:1`. In an earlier version `scenes 2/14` had failed (in the cinematic for the last rank, one effect was too far away for a moment; cause not found), and `story 10.2-10:1` had failed in the same way as the ending above.
+
+**What a server cannot test.** Versions 2.0.0 and 2.1.0 passed all of this, and on a real phone no character or object of the cinematics was visible. A server never reads the files that tell a device how to draw. One of them had a formula where the game's own files only ever have `true`, and all drawing rules shared that file. `tests/check_client.py` now compares all such files with Mojang's own, field by field. Whether that was the whole cause can only be seen on a device: `/gs:look` puts one model of each kind in front of you.
 
 | Checklist item | How it was tested | Result |
 |---|---|---|

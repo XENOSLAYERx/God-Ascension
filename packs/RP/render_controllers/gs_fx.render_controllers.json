@@ -1,0 +1,87 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.fx": {
+   "arrays": {
+    "geometries": {
+     "Array.geo": [
+      "Geometry.spear",
+      "Geometry.orb",
+      "Geometry.meteor",
+      "Geometry.sword",
+      "Geometry.banner",
+      "Geometry.tree",
+      "Geometry.door",
+      "Geometry.leviathan",
+      "Geometry.clock",
+      "Geometry.crystal",
+      "Geometry.hole",
+      "Geometry.boulder",
+      "Geometry.portal",
+      "Geometry.aegis",
+      "Geometry.star",
+      "Geometry.bolt",
+      "Geometry.island",
+      "Geometry.temple",
+      "Geometry.spire",
+      "Geometry.dome",
+      "Geometry.storm",
+      "Geometry.gatearch",
+      "Geometry.hand",
+      "Geometry.shardrock",
+      "Geometry.plaza",
+      "Geometry.heaven",
+      "Geometry.dawnsky"
+     ]
+    },
+    "textures": {
+     "Array.tex": [
+      "Texture.spear",
+      "Texture.orb",
+      "Texture.meteor",
+      "Texture.sword",
+      "Texture.banner",
+      "Texture.tree",
+      "Texture.door",
+      "Texture.leviathan",
+      "Texture.clock",
+      "Texture.crystal",
+      "Texture.hole",
+      "Texture.boulder",
+      "Texture.portal",
+      "Texture.aegis",
+      "Texture.star",
+      "Texture.bolt",
+      "Texture.island",
+      "Texture.temple",
+      "Texture.spire",
+      "Texture.dome",
+      "Texture.storm",
+      "Texture.gatearch",
+      "Texture.hand",
+      "Texture.shardrock",
+      "Texture.plaza",
+      "Texture.heaven",
+      "Texture.dawnsky"
+     ]
+    }
+   },
+   "geometry": "Array.geo[query.property('gs:kind')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tex[query.property('gs:kind')]"
+   ],
+   "color": {
+    "r": "query.property('gs:r')",
+    "g": "query.property('gs:g')",
+    "b": "query.property('gs:b')",
+    "a": "1.0"
+   },
+   "ignore_lighting": true
+  }
+ }
+}

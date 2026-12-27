@@ -171,7 +171,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "smooth"
               }
             }
@@ -235,7 +235,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "smooth"
               }
             }
@@ -265,7 +265,7 @@
                   120,
                   10
                 ],
-                "texture": "('textures/gs/ui/' + $who)",
+                "texture": "('textures/gs/ui/' + $t1)",
                 "anchor_from": "bottom_right",
                 "anchor_to": "bottom_right",
                 "offset": [
@@ -278,392 +278,219 @@
               }
             },
             {
-              "wrath": {
+              "r1": {
                 "type": "panel",
                 "size": [
-                  120,
-                  7
+                  "100%",
+                  "100%"
                 ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
+                "anchor_from": "top_left",
+                "anchor_to": "top_left",
                 "offset": [
                   0,
-                  -11
+                  0
                 ],
                 "controls": [
                   {
-                    "art": {
-                      "type": "image",
+                    "r2": {
+                      "type": "panel",
                       "size": [
-                        120,
-                        7
+                        "100%",
+                        "100%"
                       ],
-                      "texture": "('textures/gs/ui/' + $second)",
                       "anchor_from": "top_left",
                       "anchor_to": "top_left",
                       "offset": [
                         0,
                         0
                       ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
+                      "controls": [
+                        {
+                          "wrath": {
+                            "type": "image",
+                            "size": [
+                              120,
+                              7
+                            ],
+                            "texture": "('textures/gs/ui/' + $t2)",
+                            "anchor_from": "bottom_right",
+                            "anchor_to": "bottom_right",
+                            "offset": [
+                              0,
+                              -11
+                            ],
+                            "layer": 1,
+                            "keep_ratio": false,
+                            "bilinear": true
+                          }
+                        },
+                        {
+                          "r3": {
+                            "type": "panel",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "anchor_from": "top_left",
+                            "anchor_to": "top_left",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "controls": [
+                              {
+                                "r4": {
+                                  "type": "panel",
+                                  "size": [
+                                    "100%",
+                                    "100%"
+                                  ],
+                                  "anchor_from": "top_left",
+                                  "anchor_to": "top_left",
+                                  "offset": [
+                                    0,
+                                    0
+                                  ],
+                                  "controls": [
+                                    {
+                                      "slot": {
+                                        "type": "panel",
+                                        "size": [
+                                          34,
+                                          34
+                                        ],
+                                        "anchor_from": "bottom_left",
+                                        "anchor_to": "bottom_left",
+                                        "offset": [
+                                          0,
+                                          1
+                                        ],
+                                        "controls": [
+                                          {
+                                            "edge": {
+                                              "type": "image",
+                                              "size": [
+                                                34,
+                                                34
+                                              ],
+                                              "texture": "textures/gs/ui/gs_slot",
+                                              "anchor_from": "top_left",
+                                              "anchor_to": "top_left",
+                                              "offset": [
+                                                0,
+                                                0
+                                              ],
+                                              "layer": 1,
+                                              "keep_ratio": false,
+                                              "bilinear": true
+                                            }
+                                          },
+                                          {
+                                            "art": {
+                                              "type": "image",
+                                              "size": [
+                                                26,
+                                                26
+                                              ],
+                                              "texture": "('textures/gs/ui/' + $t3)",
+                                              "anchor_from": "center",
+                                              "anchor_to": "center",
+                                              "offset": [
+                                                0,
+                                                0
+                                              ],
+                                              "layer": 2,
+                                              "keep_ratio": false,
+                                              "bilinear": false
+                                            }
+                                          }
+                                        ],
+                                        "visible": "(not ($t3 = 'gs_wx2_'))"
+                                      }
+                                    },
+                                    {
+                                      "r5": {
+                                        "type": "panel",
+                                        "size": [
+                                          "100%",
+                                          "100%"
+                                        ],
+                                        "anchor_from": "top_left",
+                                        "anchor_to": "top_left",
+                                        "offset": [
+                                          0,
+                                          0
+                                        ],
+                                        "controls": [
+                                          {
+                                            "shade": {
+                                              "type": "image",
+                                              "size": [
+                                                230,
+                                                34
+                                              ],
+                                              "texture": "textures/gs/ui/gs_shd",
+                                              "anchor_from": "bottom_middle",
+                                              "anchor_to": "bottom_middle",
+                                              "offset": [
+                                                0,
+                                                -19
+                                              ],
+                                              "layer": 0,
+                                              "keep_ratio": false,
+                                              "bilinear": true,
+                                              "visible": "(not ($r3 = ''))"
+                                            }
+                                          },
+                                          {
+                                            "text": {
+                                              "type": "label",
+                                              "size": [
+                                                200,
+                                                "default"
+                                              ],
+                                              "text": "$r3",
+                                              "anchor_from": "bottom_middle",
+                                              "anchor_to": "bottom_middle",
+                                              "offset": [
+                                                0,
+                                                -22
+                                              ],
+                                              "layer": 5,
+                                              "text_alignment": "center",
+                                              "localize": false,
+                                              "color": [
+                                                1,
+                                                1,
+                                                1
+                                              ],
+                                              "shadow": false,
+                                              "font_type": "smooth"
+                                            }
+                                          }
+                                        ],
+                                        "$r3": "($r2 - $t3)"
+                                      }
+                                    }
+                                  ],
+                                  "$t3": "('%.7s' * $r2)"
+                                }
+                              }
+                            ],
+                            "$r2": "($r1 - $t2)"
+                          }
+                        }
+                      ],
+                      "$t2": "('%.7s' * $r1)"
                     }
                   }
                 ],
-                "$second": "($two - $who)"
-              }
-            },
-            {
-              "slot": {
-                "type": "panel",
-                "size": [
-                  34,
-                  34
-                ],
-                "anchor_from": "bottom_left",
-                "anchor_to": "bottom_left",
-                "offset": [
-                  0,
-                  1
-                ],
-                "controls": [
-                  {
-                    "edge": {
-                      "type": "image",
-                      "size": [
-                        34,
-                        34
-                      ],
-                      "texture": "textures/gs/ui/gs_slot",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  },
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        26,
-                        26
-                      ],
-                      "texture": "('textures/gs/ui/' + $third)",
-                      "anchor_from": "center",
-                      "anchor_to": "center",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 2,
-                      "keep_ratio": false,
-                      "bilinear": false
-                    }
-                  }
-                ],
-                "visible": "(not ($third = 'gs_wxx_'))",
-                "$third": "($three - $two)"
-              }
-            },
-            {
-              "pip0": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -104,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.22s' * $atext)",
-                "$before": "('%.21s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "pip1": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -86,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.23s' * $atext)",
-                "$before": "('%.22s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "pip2": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -68,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.24s' * $atext)",
-                "$before": "('%.23s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "pip3": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -50,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.25s' * $atext)",
-                "$before": "('%.24s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "pip4": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -32,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.26s' * $atext)",
-                "$before": "('%.25s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "pip5": {
-                "type": "panel",
-                "size": [
-                  12,
-                  12
-                ],
-                "anchor_from": "bottom_right",
-                "anchor_to": "bottom_right",
-                "offset": [
-                  -14,
-                  -20
-                ],
-                "controls": [
-                  {
-                    "art": {
-                      "type": "image",
-                      "size": [
-                        12,
-                        12
-                      ],
-                      "texture": "('textures/gs/ui/gs_q' + $state)",
-                      "anchor_from": "top_left",
-                      "anchor_to": "top_left",
-                      "offset": [
-                        0,
-                        0
-                      ],
-                      "layer": 1,
-                      "keep_ratio": false,
-                      "bilinear": true
-                    }
-                  }
-                ],
-                "visible": "(not ($state = 'x'))",
-                "$upto": "('%.27s' * $atext)",
-                "$before": "('%.26s' * $atext)",
-                "$state": "($upto - $before)"
-              }
-            },
-            {
-              "shade": {
-                "type": "image",
-                "size": [
-                  220,
-                  22
-                ],
-                "texture": "textures/gs/ui/gs_shd",
-                "anchor_from": "bottom_middle",
-                "anchor_to": "bottom_middle",
-                "offset": [
-                  0,
-                  -30
-                ],
-                "layer": 0,
-                "keep_ratio": false,
-                "bilinear": true,
-                "$words": "($atext - $all)",
-                "visible": "(not ($words = ''))"
-              }
-            },
-            {
-              "text": {
-                "type": "label",
-                "size": [
-                  190,
-                  "default"
-                ],
-                "text": "($atext - $all)",
-                "anchor_from": "bottom_middle",
-                "anchor_to": "bottom_middle",
-                "offset": [
-                  0,
-                  -35
-                ],
-                "layer": 5,
-                "text_alignment": "center",
-                "localize": false,
-                "color": [
-                  1,
-                  1,
-                  1
-                ],
-                "shadow": true,
-                "font_type": "smooth"
+                "$r1": "($atext - $t1)"
               }
             }
           ],
           "visible": "(not (($atext - 'gs_h') = $atext))",
-          "$who": "('%.7s' * $atext)",
-          "$two": "('%.14s' * $atext)",
-          "$three": "('%.21s' * $atext)",
-          "$all": "('%.27s' * $atext)"
+          "$t1": "('%.7s' * $atext)"
         }
       }
     ]
@@ -763,7 +590,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "smooth",
                 "font_scale_factor": 1.2,
                 "bindings": [
@@ -844,7 +671,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "MinecraftTen",
                 "font_scale_factor": 2,
                 "bindings": [
@@ -882,7 +709,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "smooth",
                 "bindings": [
                   {
@@ -1006,7 +833,7 @@
                         0.86,
                         0.45
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "font_type": "MinecraftTen",
                       "bindings": [
                         {
@@ -1043,7 +870,7 @@
                         1,
                         1
                       ],
-                      "shadow": true,
+                      "shadow": false,
                       "font_type": "smooth",
                       "font_scale_factor": 0.9,
                       "bindings": [
@@ -1189,7 +1016,7 @@
                   1,
                   1
                 ],
-                "shadow": true,
+                "shadow": false,
                 "font_type": "smooth",
                 "font_scale_factor": 0.95,
                 "bindings": [

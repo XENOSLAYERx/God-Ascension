@@ -1,0 +1,72 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.actor": {
+   "arrays": {
+    "geometries": {
+     "Array.geo": [
+      "Geometry.god_vaelkor",
+      "Geometry.god_ignara",
+      "Geometry.god_thalmyra",
+      "Geometry.god_sylvaine",
+      "Geometry.god_aurelion",
+      "Geometry.god_nyxara",
+      "Geometry.god_karthos",
+      "Geometry.god_dromund",
+      "Geometry.god_mourne",
+      "Geometry.god_elyssar",
+      "Geometry.god_quorath",
+      "Geometry.god_orivane",
+      "Geometry.god_zerakh",
+      "Geometry.god_ysmere",
+      "Geometry.god_chronael",
+      "Geometry.god_nihara",
+      "Geometry.silence",
+      "Geometry.hollow_knight",
+      "Geometry.follower_worshipper",
+      "Geometry.follower_priest"
+     ]
+    },
+    "textures": {
+     "Array.tex": [
+      "Texture.god_vaelkor",
+      "Texture.god_ignara",
+      "Texture.god_thalmyra",
+      "Texture.god_sylvaine",
+      "Texture.god_aurelion",
+      "Texture.god_nyxara",
+      "Texture.god_karthos",
+      "Texture.god_dromund",
+      "Texture.god_mourne",
+      "Texture.god_elyssar",
+      "Texture.god_quorath",
+      "Texture.god_orivane",
+      "Texture.god_zerakh",
+      "Texture.god_ysmere",
+      "Texture.god_chronael",
+      "Texture.god_nihara",
+      "Texture.silence",
+      "Texture.hollow_knight",
+      "Texture.follower_worshipper",
+      "Texture.follower_priest"
+     ]
+    }
+   },
+   "geometry": "Array.geo[query.property('gs:kind')]",
+   "textures": [
+    "Array.tex[query.property('gs:kind')]"
+   ],
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "color": {
+    "r": "query.property('gs:shadow') ? 0.03 : query.property('gs:r')",
+    "g": "query.property('gs:shadow') ? 0.03 : query.property('gs:g')",
+    "b": "query.property('gs:shadow') ? 0.03 : query.property('gs:b')",
+    "a": "1.0"
+   }
+  }
+ }
+}

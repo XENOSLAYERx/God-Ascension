@@ -66,7 +66,12 @@
     "scale": "query.property('gs:size')"
    },
    "render_controllers": [
-    "controller.render.gs.actor"
+    {
+     "controller.render.gs.actor": "!query.property('gs:ghost')"
+    },
+    {
+     "controller.render.gs.actor_ghost": "query.property('gs:ghost')"
+    }
    ]
   }
  }

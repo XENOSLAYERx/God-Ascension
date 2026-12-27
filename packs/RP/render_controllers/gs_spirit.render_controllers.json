@@ -1,0 +1,23 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.spirit": {
+   "geometry": "Geometry.default",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Texture.default"
+   ],
+   "color": {
+    "r": "0.6",
+    "g": "0.85",
+    "b": "1.0",
+    "a": "0.55"
+   },
+   "ignore_lighting": true
+  }
+ }
+}
