@@ -5,14 +5,16 @@ import { impact, cut, pillar, beam, scar, chunks, glow, struck, crack, light, ec
 import { data, run, touch } from '../core/store.js';
 import { g, tell } from '../core/text.js';
 import { ARMS, SETS, WIDE } from '../data/content.js';
-import { gear as hook, hit, area, foes, aim, heal, hold, ignite, burning, eff, shove, shakeNear, ts, isBoss, slain, strike, cone, energy, summon, hostile } from './combat.js';
+import { gear as hook, hit, area, foes, aim, heal, hold, ignite, burning, eff, shove, shakeNear, ts, isBoss, slain, strike, cone, energy, summon, hostile, raining } from './combat.js';
 /** gs:tidecaller_3 is still a tidecaller. */
 export const base = id => (id ?? '').replace(/^gs:/, '').replace(/_[23]$/, '');
 export const grade = id => +(/^gs:.*_([23])$/.exec(id ?? '')?.[1] ?? 1);
 export const AURA = { tidecaller: 'water', anvilbreaker: 'fire', hourblade: 'time', last_harvest: 'death', titancleaver: 'earth', moonfang: 'darkness', sunpiercer: 'light', kingless_axe: 'war', winterspine: 'water', starcaller: 'space' };
+/** Which Authority's colours an enchantment has. */
+export const GLOW = { chain: 'thunder', soul: 'soul', echo: 'space', ember: 'fire', frost: 'water', quake: 'earth', grave: 'death', star: 'light', giant: 'war', hunger: 'destruction', time: 'time', mercy: 'light' };
 /** What is held, read once every half second or when it changes. */
 export function armOf(p) {
-  const r = run(p), t = now(); if (r.arm && t - r.arm.t < 10) return r.arm; const i = safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)), id = i?.typeId ?? '', raw = safe(() => i?.getDynamicProperty('gs:soul')); let e = r.arm?.raw === raw && r.arm.e; if (!e) e = raw ? safe(() => JSON.parse(raw)) ?? {} : {}; return r.arm = { t, id, raw, e, k: base(id), g: grade(id), arm: ARMS[base(id)] && base(id) };
+  const r = run(p), t = now(); if (r.arm && t - r.arm.t < 10) return r.arm; const i = safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)), id = i?.typeId ?? '', raw = safe(() => i?.getDynamicProperty('gs:soul')); let e = r.arm?.raw === raw ? r.arm?.e : null; if (!e) e = raw ? safe(() => JSON.parse(raw)) ?? {} : {}; return r.arm = { t, id, raw, e, k: base(id), g: grade(id), arm: ARMS[base(id)] && base(id) };
 }
 const v = (k, e) => WIDE[k].v[Math.min(3, e[k]) - 1];
 // More damage ------------------------------------------------------------------------------------------------
@@ -38,8 +40,12 @@ hook.landed.push((p, e, n, o) => {
 function star(p, q, n, size) { const dim = p.dimension, a = add(q, V(rnd(-3, 3), 11, rnd(-3, 3))), e = fx(dim, 'star', a, { auth: 'space', size, life: 20 }); go(async () => { for (let i = 1; i <= 6; i++) { await wait(1); const k = i / 6, z = add(a, sub(q, a), k); if (e?.isValid) move(e, z); trail(dim, 'light', z); } drop(e); if (!p.isValid) return; burst(dim, 'space', up(q, .6), 2, .4); flash(dim, up(q, .6), 3, [1, .95, .75]); snd(dim, 'hit_space', q, .5, 1.4); area(p, q, 2.4, n, soft); }); }
 slain.push((p, e) => {
   const A = armOf(p), E = A.e, r = run(p), t = now(); if (E.hunger) { r.hunger = (r.hungerT ?? 0) > t ? r.hunger + 1 : 1; r.hungerT = t + 400; } if (r.suit === 'gravewarden') heal(p, 3);
-  if (E.grave && Math.random() * 100 < v('grave', E) && (r.graves ?? 0) < 3) { const q = safe(() => ({ ...e.location })) ?? p.location, dim = p.dimension; r.graves = (r.graves ?? 0) + 1; part(dim, 'death_burst', up(q, .4)); wave(dim, 'death', q, 4); snd(dim, 'boss_tell', q, .5, 1.3); const s = safe(() => summon(p, 'gs:shade_thrall', q, 500)); later(500, () => { r.graves--; safe(() => s?.isValid && s.remove()); }); }
+  if (E.grave && Math.random() * 100 < v('grave', E) && (r.graves ?? 0) < 3) { const q = safe(() => ({ ...e.location })) ?? p.location, dim = p.dimension; r.graves = (r.graves ?? 0) + 1; part(dim, 'death_burst', up(q, .4)); wave(dim, 'death', q, 4); snd(dim, 'boss_tell', q, .5, 1.3); const s = safe(() => summon(p, 'shade_thrall', q, 500, { auth: 'death' })); later(500, () => { r.graves--; }); }
 });
+// An enchanted blade leaves its own colour behind the cut, and an awakened one a second edge.
+hook.swing.push((p, L, f, i) => { const A = armOf(p), K = Object.keys(A.e), a = K.length ? GLOW[K[(run(p).swings = (run(p).swings ?? 0) + 1) % K.length]] : A.arm && AURA[A.arm]; if (!a) return; const s = 2.2 + A.g * .3; cut(p.dimension, a, add(up(L, i === 2 ? .3 : .1), f, .5), f, s, i === 2 ? { v: true, life: .3 } : i === 3 ? { free: true, roll: 0, life: .3 } : { flip: i === 1, life: .3 }); if (A.g > 2) cut(p.dimension, a, add(up(L, -.2), f, .9), f, s * .8, { flip: i !== 1, life: .36 }); });
+/** Four times a second: the thing in your hand is not asleep. */
+export function armTick(p, T) { const A = armOf(p), K = Object.keys(A.e); if (!K.length && A.g < 2) return; const f = flat(p.getViewDirection()), r = right(f), q = add(add(up(p.location, 1), r, -.45), f, .35); part(p.dimension, 'dot', V(q.x + rnd(-.2, .2), q.y + rnd(-.1, .5), q.z + rnd(-.2, .2)), { color: bright(K.length ? GLOW[K[Math.floor(T / 5) % K.length]] : 'light') }); }
 // Skills ------------------------------------------------------------------------------------------------------------
 const dirOf_ = p => flat(p.getViewDirection()), S = { arm: true };
 const SKILL = {
@@ -65,7 +71,7 @@ const SLOTS = ['Head', 'Chest', 'Legs', 'Feet'], suitOf = p => { const q = safe(
 /** Once a second. */
 export function suitTick(p) {
   const r = run(p), was = r.suit; r.suit = suitOf(p); if (r.suit !== was && r.suit) { tell(p, `§e${SETS[r.suit].name}§7, complete: §f${SETS[r.suit].bonus}`); psnd(p, 'sys_rare', .5); burst(p.dimension, { tideguard: 'water', emberplate: 'fire', hourmail: 'time', gravewarden: 'death', titanbone: 'earth' }[r.suit], up(p.location, 1), 2, .5); }
-  if (r.suit === 'tideguard') { eff(p, 'water_breathing', 60); const wet = p.isInWater || (r.rainy ?? false); if (now() - (r.rainT ?? 0) > 100) { r.rainT = now(); r.rainy = safe(() => p.dimension.getWeather() !== 'Clear' && p.dimension.id === 'minecraft:overworld' && !(p.dimension.getTopmostBlock(p.location)?.location.y > p.location.y)) ?? false; } if (wet) heal(p, 1.5); } else if (r.suit === 'emberplate') { eff(p, 'fire_resistance', 60); safe(() => p.getComponent('minecraft:onfire') && p.extinguishFire(false)); }
+  if (r.suit === 'tideguard') { eff(p, 'water_breathing', 60); if (p.isInWater || raining && safe(() => p.dimension.getSkyLightLevel(p.location) > 14)) heal(p, 1.5); } else if (r.suit === 'emberplate') { eff(p, 'fire_resistance', 60); safe(() => p.getComponent('minecraft:onfire') && p.extinguishFire(false)); }
 }
 hook.taken.push((p, by, n, q) => {
   const r = run(p); if (r.suit === 'emberplate' && by) q(() => { if (alive(by) && by.typeId !== 'minecraft:player') { ignite(by, 4); part(p.dimension, 'fire_burst', mid(by)); strike(p, by, 3, false, soft); } }); else if (r.suit === 'gravewarden' && by && /hollow|shade|zombie|skeleton|husk|stray|drowned|wither|phantom|bogged|wraith|grave|bone/.test(by.typeId)) return n * .55; else if (r.suit === 'titanbone') q(() => later(1, () => p.isValid && !p.isJumping && safe(() => p.applyKnockback({ x: 0, z: 0 }, Math.min(0, p.getVelocity().y))))); return n;

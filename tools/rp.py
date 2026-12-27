@@ -20,7 +20,7 @@ BOSSES = {  # id: (model, name, hp, dmg, speed, scale, width, height, mover)
  'zerakh': ('god_zerakh', 'Zerakh, the Honest End', 1250, 15, .31, 1.65, 1, 3.3, 'walk'), 'silence': ('silence', 'The First Silence', 1800, 17, .26, 2.1, 1.3, 4.2, 'walk'),
  'umbraxis': ('dragon', 'Umbraxis, the Starless Wyrm', 1100, 13, .3, 1.15, 3.6, 3.4, 'fly')}
 MOBS = {'hollow': ('hollow', 'Hollow', 26, 4, .25, 1, .6, 1.9), 'hollow_knight': ('hollow_knight', 'Hollow Knight', 46, 7, .24, 1.08, .7, 2.1), 'shade': ('shade', 'Silent Shade', 20, 5, .3, .95, .6, 1.9), 'choirling': ('choirling', 'Lost Choirling', 32, 5, .27, 1, .8, 2)}
-ALLIES = {'thornwolf': ('thornwolf', 'Thornwolf', 40, 6, .36, 1, .7, .9), 'spirit_double': ('follower_knight', 'Spirit Double', 50, 8, .36, 1, .6, 1.9), 'genesis_golem': ('golem', 'Genesis Golem', 140, 12, .27, 1.15, 1.2, 2.3)}
+ALLIES = {'thornwolf': ('thornwolf', 'Thornwolf', 40, 6, .36, 1, .7, .9), 'spirit_double': ('follower_knight', 'Spirit Double', 50, 8, .36, 1, .6, 1.9), 'shade_thrall': ('wraith', 'Raised Shade', 34, 7, .36, 1, .6, 1.9), 'genesis_golem': ('golem', 'Genesis Golem', 140, 12, .27, 1.15, 1.2, 2.3)}
 from alive import *
 BOSSES.update(BOSSES3); MOBS.update({k: b[:8] for k, b in MOBS3.items()})
 def anim_for(model, mover='walk'):

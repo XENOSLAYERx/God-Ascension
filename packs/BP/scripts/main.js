@@ -21,6 +21,8 @@ import { onHeart } from './systems/lights.js';
 import { stopActivity } from './systems/activity.js';
 import { talkTo, citizenDied } from './systems/town.js';
 import { touchRival } from './systems/rivals.js';
+import { skill, suitTick, armTick } from './systems/arms.js';
+import './systems/soul.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
 import { eventTick } from './systems/events.js';
@@ -77,6 +79,7 @@ const USE = {
 };
 world.afterEvents.itemUse.subscribe(({ source: p, itemStack: i }) => {
   if (!isP(p) || inScene(p) || !i) return; const id = i.typeId, r = run(p); if ((r.last.use ?? -9) + 4 > now()) return; r.last.use = now(); if (USE[id]) return go(() => USE[id](p)); if (id.startsWith('gs:sigil_')) return void cast(p, id.slice(9));
+  if (!caster(id) && skill(p)) return;
   if (caster(id)) { if (r.talkT > now()) return; const d = data(p); if (!d.awake) return; if (!d.auth) { r.msg = { t: now() + 30, m: '§7It is waiting for an Authority' }; return; } if (p.isSneaking) { const b = cycle(p); if (b) r.msg = { t: now() + 2, m: '' }; return; } const b = selected(p); if (b) cast(p, b.id); }
 });
 world.beforeEvents.playerInteractWithEntity.subscribe(ev => { const { player: p, target: e } = ev, id = e.typeId; if (id !== 'gs:follower' && id !== 'gs:citizen' && !(id === 'gs:boss_rival' && e.hasTag('gs_wait')) && !id.startsWith('gs:god_') && !(id.startsWith('minecraft:villager') && ev.itemStack?.typeId === 'gs:divine_focus')) return; ev.cancel = true; const r = run(p); r.talkT = now() + 10; if (inScene(p) || r.menu || (r.last.chat ?? -99) + 20 > now()) return; r.last.chat = now(); system.run(() => go(async () => { if (!e.isValid) return; if (id === 'gs:follower') { if (e.hasTag('gs_pilgrim')) touchPilgrim(p, e); else if (!e.hasTag('gs_temp')) await chat(p, e); } else if (id === 'gs:citizen') { if (!e.hasTag('gs_temp')) await talkTo(p, e); } else if (id === 'gs:boss_rival') { if (!fightOf(p)) await touchRival(p, e); } else if (id.startsWith('minecraft:')) await miracle(p, e); })); });
@@ -98,6 +101,6 @@ system.runInterval(() => {
   T++; each(p => { const r = run(p); if (!r.buttons && r.wasSneak !== p.isSneaking) { r.wasSneak = p.isSneaking; if (inScene(p)) { if (r.wasSneak) cineButton(p, 'Sneak'); } else sneakInput(p, r.wasSneak); } /* devices that never report buttons */ if (p.isOnGround) r.groundT = now(); if (r.fly) flyTick(p); presenceTick(p, T); if (r.dodgeT && r.dodgeT !== r.dodgeSeen) { r.dodgeSeen = r.dodgeT; emit(p, 'dodge'); } });
   if (T % 2 === 0) each(p => { const r = run(p); if (T % 10 === 0 || r.heldS !== p.selectedSlotIndex) { r.heldS = p.selectedSlotIndex; r.held = mainhand(p); r.casterHeld = caster(r.held); } hud(p); pumpToasts(p); });
   if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); }); reapFx(); }
-  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
+  if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 9) each(p => { if (alive(p) && !inScene(p)) suitTick(p); }); if (T % 5 === 3) each(p => { if (alive(p) && !inScene(p)) armTick(p, T); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
   if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); safe(() => eventTick(p)); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
 }, 1);

@@ -469,6 +469,18 @@
     }
    ]
   },
+  "gs.cine_clock": {
+   "category": "player",
+   "min_distance": 8.0,
+   "max_distance": 48.0,
+   "sounds": [
+    {
+     "name": "sounds/gs/cine_clock",
+     "volume": 0.8,
+     "load_on_low_memory": true
+    }
+   ]
+  },
   "gs.cine_heart": {
    "category": "player",
    "min_distance": 8.0,

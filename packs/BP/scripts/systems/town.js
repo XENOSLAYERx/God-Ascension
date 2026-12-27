@@ -40,9 +40,11 @@ function wake(b) {
 }
 /** Where the beds, the workplaces and the ring are. Asks the game for the blocks instead of looking at each one. */
 function survey(T) {
-  const { dim, at } = T, f = (types, r = 52) => { const out = []; for (const [sx, sz] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) { const a = V(at.x + sx * r, at.y - 14, at.z + sz * r), b = V(a.x + r - 1, at.y + 16, a.z + r - 1); try { for (const q of dim.getBlocks(new BlockVolume(a, b), { includeTypes: types }, true).getBlockLocationIterator()) out.push(q); } catch (e) { log('survey', e); } } return out; };
+  const { dim, at } = T, f = (types, r = 52) => { const out = []; for (const [sx, sz] of [[-1, -1], [0, -1], [-1, 0], [0, 0]]) { const a = V(at.x + sx * r, at.y - 24, at.z + sz * r), b = V(a.x + r - 1, at.y + 30, a.z + r - 1); try { for (const q of dim.getBlocks(new BlockVolume(a, b), { includeTypes: types }, true).getBlockLocationIterator()) out.push(q); } catch (e) { log('survey', e); } } return out; };
   const beds = f(['minecraft:bed']).filter(q => safe(() => dim.getBlock(q).permutation.getState('head_piece_bit') === false)), work = f(['composter', 'hay_block', 'furnace', 'blast_furnace', 'anvil', 'lectern', 'smithing_table', 'fletching_table', 'barrel', 'cauldron', 'crafting_table'].map(x => 'minecraft:' + x)), trim = f(['gs:celestial_trim']);
-  T.trim = trim; T.places = { beds, work, ring: trim.length ? up(trim.reduce((a, b) => add(a, b), V(0, 0, 0)), 0) : null }; if (trim.length) { const n = trim.length; T.places.ring = V(T.places.ring.x / n + .5, trim[0].y + 1, T.places.ring.z / n + .5); } return T.places;
+  // the ring has a round of trim in the middle of its floor; one or two blocks of it anywhere else are only decoration
+  const flats = new Map(); for (const q of trim) { const k = q.y, L = flats.get(k) ?? []; L.push(q); flats.set(k, L); } let ring = null; for (const L of flats.values()) for (const q of L) { const n = L.filter(o => Math.abs(o.x - q.x) < 2 && Math.abs(o.z - q.z) < 2).length; if (n >= 7 && n > (ring?.n ?? 0)) ring = { n, q }; }
+  T.places = { beds, work, ring: ring && V(ring.q.x + .5, ring.q.y + 1, ring.q.z + .5) }; return T.places;
 }
 const loaded = (dim, q) => { try { return dim.isChunkLoaded(q); } catch { return false; } };
 const near = (T, r = 72) => T.dim.getPlayers({ location: T.at, maxDistance: r });

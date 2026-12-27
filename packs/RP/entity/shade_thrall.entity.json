@@ -1,0 +1,37 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:shade_thrall",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/wraith"
+   },
+   "geometry": {
+    "default": "geometry.gs.wraith"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "float": "animation.gs.g.float",
+    "sit": "animation.gs.g.sit",
+    "look": "animation.gs.g.look",
+    "move": "controller.animation.gs.mover",
+    "hit": "animation.gs.p.atk1",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

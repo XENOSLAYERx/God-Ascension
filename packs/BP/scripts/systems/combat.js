@@ -51,7 +51,7 @@ export const carry = (p, id) => { const r = run(p), t = now(); if (!r.inv || t -
 const rel = b => b ? 1 : 0;
 export function power(p) {
   const d = data(p), r = run(p); let k = 1 + d.level * .035 + d.attr.spirit * .03 + (d.rank - 1) * .1; const st = d.auth ? d.auths[d.auth]?.weapon : 0, h = mainhand(p);
-  if (r.form) k *= 1.35; if (carry(p, 'ring_embers')) k *= 1.1; if (st && h === 'gs:weapon_' + d.auth) k *= 1.2; else if (h === 'gs:celestial_staff') k *= 1.12; else if (h === 'gs:novice_staff') k *= 1.05;
+  if (r.form) k *= 1.35; if (carry(p, 'ring_embers')) k *= 1.1; if (st && h?.startsWith('gs:weapon_' + d.auth)) k *= 1.2; else if (h?.startsWith('gs:celestial_staff')) k *= 1.12; else if (h?.startsWith('gs:novice_staff')) k *= 1.05;
   return k * (1 + buffv(p, 'might', 0) + buffv(p, 'chorus', 0)) * (1 + buffv(p, 'pact', 0)) * (1 + d.fame.m * .03);
 }
 export const mainhand = p => safe(() => p.getComponent('minecraft:equippable').getEquipment(EquipmentSlot.Mainhand)?.typeId);
@@ -62,10 +62,13 @@ const UNDEAD = /hollow|shade|zombie|skeleton|husk|stray|drowned|wither|phantom|b
 let shown = 0;
 export function number(p, pos, text) { if (!data(p).set.nums || shown > 20) return; try { const t = new TextPrimitive(V(pos.x + rnd(-.4, .4), pos.y + rnd(.2), pos.z + rnd(-.4, .4)), text); t.timeLeft = .7; t.visibleTo = [p]; t.depthTest = false; t.backgroundColorOverride = { red: 0, green: 0, blue: 0, alpha: 0 }; t.scale = clamp(1 + (parseFloat(String(text).replace(/§./g, '')) || 0) / 60, 1.1, 2.6); shown++; world.primitiveShapesManager.addText(t, p.dimension); let i = 0; const h = system.runInterval(() => { try { if (++i > 6) { system.clearRun(h); shown--; t.remove(); } else t.setLocation(up(t.location, .12)); } catch { if (i <= 6) { shown--; i = 99; } system.clearRun(h); } }, 2); } catch { } }
 // Damage ------------------------------------------------------------------
+/** What a weapon or a suit of armour adds (systems/arms.js). mult: (p, e) => factor. landed: (p, e, n, o). taken: (p, by, n, defer) => n. cheat: (p, r) => what happens instead of dying. swing: (p, where, forward, step). */
+export const gear = { mult: [], landed: [], taken: [], cheat: [], swing: [] };
 export let dealing = null, lingering = false; /** set by the boss engine: takes a hit that the game itself refused */ export const refused = { f: null }; const dealt = new Map();
 /** All divine damage. amt is the base value; the caster's power, passives, marks and evolutions are applied here. */
 export function hit(p, e, amt, o = {}) {
   if (!alive(e) || !p.isValid) return 0; const d = data(p), r = run(p), a = o.auth ?? d.auth, m = o.raw ? null : ts(e, 1); let k = o.raw ? 1 : power(p), crit = false; if (o.blade) { const E = enchants(p), y = safe(() => e.typeId) ?? ''; k *= 1 + (E.sharpness ?? 0) * .07 + (UNDEAD.test(y) ? (E.smite ?? 0) * .1 : 0) + (CRAWL.test(y) ? (E.bane_of_arthropods ?? 0) * .1 : 0); if (E.fire_aspect) ignite(e, 3 * E.fire_aspect); if (E.knockback) o = { ...o, kb: (o.kb ?? 0) + E.knockback * .45 }; }
+  if ((o.blade || o.arm) && !o.raw) for (const f of gear.mult) k *= safe(() => f(p, e), 1);
   if (m) {
     m.hostile = now() + 600;
     if (a === 'fire' && burning(e)) k *= 1.25; if (a === 'water' && evo(p, 0) && (held(e) || (m.slow ?? 0) > now())) k *= 1.35;
@@ -82,7 +85,7 @@ export function strike(p, e, n, crit, o = {}) {
   const h = hp(e); if (!h) return 0; const before = h.currentValue; dealing = p; lingering = !!o.dot; let ok = false; try { ok = e.applyDamage(n, { cause: o.cause ?? (isP(p) ? Cause.entityAttack : Cause.magic), damagingEntity: p }); } catch (x) { log('dmg', x); } finally { dealing = null; lingering = false; }
   if (!ok && alive(e) && !(ts(e)?.guard > now())) { // refused by hurt immunity: rapid hits still count
     const eff_ = n * scaleFor(e, p); if (isBoss(e) && refused.f) refused.f(p, e, eff_, h); else if (before - eff_ > 1) safe(() => h.setCurrentValue(before - eff_)); else { safe(() => h.setCurrentValue(1)); later(11, () => { if (alive(e) && p.isValid) { dealing = p; try { e.applyDamage(1000, { cause: Cause.magic, damagingEntity: p }); } finally { dealing = null; } } }); } }
-  if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) { const a = o.auth ?? data(p).auth; if (a) struck(p.dimension, a, mid(e), crit ? 2 : n > 14 ? 1 : 0); procs(p, e, n, o); if (isBoss(e)) wrath(p, 1); } }
+  if (isP(p)) { number(p, up(e.location, isBoss(e) ? 3 : 1.9), `${crit ? '§e§l' : o.dot ? '§7' : '§f'}${Math.max(1, Math.round(n))}${crit ? '!' : ''}`); if (crit) { snd(p.dimension, 'crit', e.location, .5); dots(p.dimension, mid(e), [1, .85, .3]); } if (!o.dot) { const a = o.auth ?? data(p).auth; if (a) struck(p.dimension, a, mid(e), crit ? 2 : n > 14 ? 1 : 0); procs(p, e, n, o); if (isBoss(e)) wrath(p, 1); if (o.blade) for (const f of gear.landed) safe(() => f(p, e, n, o)); } }
   if (isP(p)) ts(e, 1).last = p.id; if (o.kb) shove(e, sub(e.location, o.from ?? p.location), o.kb, o.lift ?? .35); return n;
 }
 const scaleFor = (e, p) => bossScale.get(e.id)?.(p) ?? 1; export const bossScale = new Map();
@@ -132,7 +135,7 @@ export function onHurtBefore(ev, h) {
     if (has(e, 'devour')) { r.devoured = (r.devoured ?? 0) + n; ev.cancel = true; q(() => part(e.dimension, 'void_aura', up(e.location, 1))); return; }
     if (by && has(e, 'taunt')) { const v = n; n *= .3; q(() => { if (alive(by)) { strike(e, by, v * 1.5 + 4, false, { dot: true }); line(e.dimension, 'war', up(e.location, 1), mid(by), 1); } }); }
     if (has(e, 'bastion')) { n *= .12; if (by) q(() => { if (alive(by)) { const f = fx(e.dimension, 'shardrock', up(e.location, 1.4), { size: .5, life: 12, auth: 'earth' }); later(4, () => { if (alive(by)) { hit(e, by, 5); burst(e.dimension, 'earth', mid(by)); } }); } }); }
-    if (d.auth === 'earth' && (r.still ?? 0) > 20) n *= .65; n *= 1 - Math.min(.45, (d.rank - 1) * .04); if (r.form) n *= .75; if (has(e, 'banner')) n *= .8;
+    if (d.auth === 'earth' && (r.still ?? 0) > 20) n *= .65; n *= 1 - Math.min(.45, (d.rank - 1) * .04); if (r.form) n *= .75; if (has(e, 'banner')) n *= .8; for (const f of gear.taken) n = f(e, by, n, q) ?? n;
     // block and perfect counter
     if (r.blocking && by && by.isValid) { const v = flat(e.getViewDirection()), w = flat(sub(by.location, e.location)); if (dot(v, w) > .1) { const perfect = t - r.blockT <= 7; ev.cancel = perfect; n *= .35; q(() => perfect ? counter(e, by) : (snd(e.dimension, 'block', e.location), energy(e, -4), part(e.dimension, authOf(e) + '_trail', add(up(e.location, 1.2), v, .8)))); if (perfect) return; } }
     if (r.ward > 0 && r.wardT > t) { const w = Math.min(r.ward, n); r.ward -= w; n -= w; q(() => { ringb(e.dimension, up(e.location, 1), 1.6, colOf(e)); if (r.ward <= 0) wardBreak(e); }); if (n < .01) { ev.cancel = true; return; } }
@@ -151,15 +154,16 @@ function cheat(p, r, d, t) {
   if (has(p, 'door')) return () => { hp(p).setCurrentValue(1); aura(p.dimension, 'death', up(p.location, 1)); };
   if (has(p, 'mercy')) { delete r.buff.mercy; return () => { heal(p, 8); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; tell(p, '§2Someone held a door shut. §7"Not through here. Not today."'); }; }
   if (d.auth === 'fate' && (r.last.fate ?? -1e9) + 3600 < t) { r.last.fate = t; return () => { heal(p, 6); circle(p.dimension, 'fate_burst', p.location, 1.2, 8, 1); psnd(p, 'cast_fate'); r.iframe = now() + 20; tell(p, '§dA thread that should have been cut was not.'); }; }
+  for (const f of gear.cheat) { const w = f(p, r); if (w) return w; }
   if (carry(p, 'lantern_mourne') && (r.last.lantern ?? -1e9) + 12000 < t) { r.last.lantern = t; return () => { heal(p, 14); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; tell(p, '§2Mourne\'s lantern gutters. §7"Not tonight."'); }; }
 }
 // Melee --------------------------------------------------------------------------------------
-const WEAPON = /^gs:(weapon_|divine_focus|celestial_blade|silence_edge|novice_staff|celestial_staff)/;
+const WEAPON = /^gs:(weapon_|divine_focus|celestial_blade|silence_edge|novice_staff|celestial_staff|tidecaller|anvilbreaker|hourblade|last_harvest|titancleaver|moonfang|sunpiercer|kingless_axe|winterspine|starcaller)/;
 export const armed = p => WEAPON.test(mainhand(p) ?? '');
 export const caster = id => /^gs:(weapon_|divine_focus|novice_staff|celestial_staff)/.test(id ?? '');
-function melee(p, e, ev) { const d = data(p), r = run(p); if (!d.awake) return; let n = ev.damage + d.attr.might * .22 + d.level * .06; if (armed(p)) { const i = r.combo % 4; n *= [1, 1.05, 1.15, 1.6][i]; if (r.heavyT > now()) n *= 2; } if (r.form) n *= 1.3; n *= 1 + buffv(p, 'might', 0) + buffv(p, 'pact', 0);
+function melee(p, e, ev) { const d = data(p), r = run(p); if (!d.awake) return; let n = ev.damage + d.attr.might * .22 + d.level * .06; if (armed(p)) { const i = r.combo % 4; n *= [1, 1.05, 1.15, 1.6][i]; if (r.heavyT > now()) n *= 2; } if (r.form) n *= 1.3; n *= 1 + buffv(p, 'might', 0) + buffv(p, 'pact', 0); for (const f of gear.mult) n *= f(p, e);
   if (has(p, 'embrace')) { n *= 3; delete r.buff.embrace; system.run(() => { safe(() => p.removeEffect('invisibility')); ts(e, 1).silent = now() + 20; }); }
-  ev.damage = n; system.run(() => { if (!e.isValid) return; energy(p, 2.5); ts(e, 1).hostile = now() + 600; number(p, up(e.location, isBoss(e) ? 3 : 1.9), `§f${Math.round(n)}`); if (d.auth) { burst(p.dimension, d.auth, mid(e)); procs(p, e, n, {}); } snd(p.dimension, 'hit', e.location, .5, rnd(.9, 1.15)); }); }
+  ev.damage = n; system.run(() => { if (!e.isValid) return; energy(p, 2.5); ts(e, 1).hostile = now() + 600; number(p, up(e.location, isBoss(e) ? 3 : 1.9), `§f${Math.round(n)}`); if (d.auth) { burst(p.dimension, d.auth, mid(e)); procs(p, e, n, {}); } for (const f of gear.landed) safe(() => f(p, e, n, { blade: true })); snd(p.dimension, 'hit', e.location, .5, rnd(.9, 1.15)); }); }
 /** Every swing with a divine weapon plays the next strike of the combo and cuts a cone in front of the player. */
 export function swing(p) {
   const r = run(p), d = data(p), t = now(); if (!d.awake || r.scene || r.lock > t || !armed(p)) return; if (t - (r.swingT ?? -9) < 5) return; r.swingT = t; if (p.isSneaking && d.energy >= 8) return heavy(p);
@@ -171,6 +175,7 @@ export function cone(p, r, c = .5) { const f = flat(p.getViewDirection()); retur
 function arc(p, a, i) {
   const f = flat(p.getViewDirection()), dim = p.dimension, o = up(p.location, 1.15), k = run(p).form ? 1.35 : 1, L = add(o, f, .5);
   if (i < 2) cut(dim, a, L, f, 2.9 * k, { flip: i === 1 }); else if (i === 2) cut(dim, a, add(up(o, .3), f, 1.1), f, 2.7 * k, { v: true }); else { cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: 40 }); cut(dim, a, add(up(o, .2), f, 1.6), f, 3 * k, { free: true, roll: -40 }); impact(dim, a, add(p.location, f, 2.4), 2.4 * k, 1, { noscar: true }); }
+  for (const g_ of gear.swing) safe(() => g_(p, L, f, i));
   if (run(p).form && data(p).rank >= 4) { const y = { ...L }; go(async () => { for (let j = 1; j <= 5; j++) { cut(dim, a, add(y, f, j * 1.7), f, 2.2 + j * .15, { life: .2, v: i === 2 }); for (const e of foes(p, add(y, f, j * 1.7), 1.9, 5)) if ((ts(e, 1).cutT ?? 0) < now()) { ts(e).cutT = now() + 8; hit(p, e, 2.2, { blade: true, kb: .3 }); } await wait(1); } }); } // in divine form every swing throws its edge forward
 }
 export function heavy(p) {

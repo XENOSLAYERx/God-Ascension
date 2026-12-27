@@ -40,7 +40,7 @@ BEASTS = {'phoenix': ('Phoenix', 60, 9), 'stormwolf': ('Storm Wolf', 90, 11), 'd
 CALM = {'lumen_deer': ('lumen_deer', 'Lumen Stag', 20, .3, 1, .9, 1.6, 'walk'), 'sky_whale': ('sky_whale', 'Sky Whale', 200, .1, 2.6, 4, 3, 'fly'), 'glowmoth': ('glowmoth', 'Glowmoth', 4, .2, 1, .5, .5, 'fly')}
 WORLDS = {'tide': 'The Sky Ocean', 'ember': 'The Burning Forge', 'hour': 'The Frozen Moment', 'grave': 'The Land of the Dead'}
 ARMS = {  # id: name, shape, blade, accent, damage, what it does on its own, name of the skill, what the skill does, cooldown in seconds
- 'tidecaller': ('Tidecaller', 'trident', '#7ff0ff', '#2a8ad8', 11, 'Every third hit throws a wave at everyone near.', 'High Tide', 'A wall of water that runs ahead of you.', 9),
+ 'tidecaller': ('Undertow', 'trident', '#7ff0ff', '#2a8ad8', 11, 'Every third hit throws a wave at everyone near.', 'High Tide', 'A wall of water that runs ahead of you.', 9),
  'anvilbreaker': ('Anvilbreaker', 'hammer', '#ffb040', '#e0501a', 14, 'Hits set the ground on fire.', 'Hammerfall', 'Leap, and land like a falling forge.', 12),
  'hourblade': ('Hourblade', 'rapier', '#ffeaa0', '#c8a040', 10, 'Every fifth hit stops the target.', 'One Free Second', 'Everything near you stops. You do not.', 16),
  'last_harvest': ('Last Harvest', 'scythe', '#9affc8', '#3a9a70', 12, 'Heals you for part of the damage.', 'Reap', 'A wide cut that takes more from the weak.', 11),
@@ -55,7 +55,7 @@ SETS = {  # id: name, plate, trim, gem, protection, material, bonus for all four
  'tideguard': ('Tideguard', '#2a7a9a', '#d8f0e8', '#7ff0ff', (3, 7, 5, 3), 'tide_pearl', 'You heal in water and rain, and breathe anywhere.'),
  'emberplate': ('Emberplate', '#3a3038', '#ff8a2a', '#ffd060', (4, 8, 6, 3), 'living_ember', 'Fire cannot hurt you. Whoever hits you burns.'),
  'hourmail': ('Hourmail', '#c8b88a', '#8a6a2a', '#fff0b0', (3, 8, 6, 3), 'still_second', 'Once a minute a deadly hit simply has not happened yet.'),
- 'gravewarden': ('Gravewarden', '#3a4448', '#a8b8a8', '#8affc0', (4, 8, 6, 3), 'grave_ash', 'Kills heal you, and the dead leave you alone at night.'),
+ 'gravewarden': ('Gravewarden', '#3a4448', '#a8b8a8', '#8affc0', (4, 8, 6, 3), 'grave_ash', 'Kills heal you, and the dead can only half hurt you.'),
  'titanbone': ('Titanbone', '#cbbf9c', '#7a6a4a', '#ffd060', (5, 9, 7, 4), 'titan_bone', 'Nothing can push you, and you hit back harder.'),
 }
 WIDE = {  # kinds of divine enchantment. id: name, colour, what it does at levels 1, 2, 3, which items
