@@ -144,33 +144,42 @@ def build_armor():
             else: box(0, 16, 4, 12, 4, ('plate', base, trim, 't')); im[29:32, 0:16] = 0; im[28, 0:16] = [*pix.pal(trim)[3], 255]; box(16, 16, 8, 12, 4, P_); im[20:27, 16:40] = 0; im[27, 16:40] = [*pix.pal(trim)[4], 255]
             save(Image.fromarray(im.clip(0, 255).astype('uint8'), 'RGBA'), f'{RP}/textures/gs/armor/{k}_{layer}.png')
 
-# --- glyph font (font/glyph_E1.png): U+E100 + row*16 + col
-GL = {}
+# --- glyph fonts. In game one texel of a glyph sheet is one text pixel, and a line of text is 10 pixels high.
+# glyph_E1 (16 px cells): icons 11 px tall in rows 2-12, so they sit level with the words and never touch the lines above and below.
+# glyph_E2 (32 px cells): portraits for the dialogue box, which leaves three lines of room for them.
+GL, MISCOPS = {}, {}
 def build_glyphs(portraits):
-    C = 32; sh = Image.new('RGBA', (C*16, C*16)); n = [0]
-    def put(name, im): i = n[0]; sh.alpha_composite(im.resize((C, C), Image.LANCZOS if im.width > C else Image.NEAREST), (i % 16*C, i//16*C)); GL[name] = chr(0xE100+i); n[0] += 1
+    C = 16; sh = Image.new('RGBA', (C*16, C*16)); n = [0]; Z = 11
+    def put(name, im, y=2): i = n[0]; sh.alpha_composite(im, (i % 16*C, i//16*C+y)); GL[name] = chr(0xE100+i); n[0] += 1
     AI = {'thunder': 'dash', 'fire': 'dive', 'water': 'wave', 'nature': 'tree', 'light': 'flare', 'darkness': 'eclipse', 'war': 'muster', 'earth': 'crystal', 'death': 'scythe', 'soul': 'ghost', 'space': 'star', 'creation': 'genesis', 'destruction': 'end', 'fate': 'omen', 'time': 'clock', 'void': 'hole'}
-    for k, a in AUTH.items(): put('a_'+k, sprite(IC[AI[k]], a['c'], 16))
+    for k, a in AUTH.items(): put('a_'+k, sprite(IC[AI[k]], a['c'], Z))
     RC = ['#9a9a9a', '#ffffff', '#8fe06a', '#7fdcff', '#5a8aff', '#ff9ae8', '#ffb030', '#ff5a5a', '#a05aff', '#ffe95a']
     for i, c in enumerate(RC):
         ops = f'S 16 16 {8+i*.7} {4+i*.3} {3+i} 0|1;' + ('O 16 16 13 1.5|.6;' if i > 2 else '') + ('L 1.5 4 28 28 28|.7;' if i > 4 else '') + ('P 8 6 11 1 16 5 21 1 24 6|.9;' if i > 6 else '') + f'C 16 16 {2+i*.2}|.4'
-        put(f'r_{i+1}', sprite(ops, pal(c), 16))
+        put(f'r_{i+1}', sprite(ops, pal(c), Z))
     MISC = {'energy': ('P 18 2 8 18 15 18 13 30 24 13 17 13 21 2|1', '#7fe3ff'), 'heart': ('P 16 29 3 16 3 9 8 5 13 6 16 10 19 6 24 5 29 9 29 16|1;C 10 11 2|.6', '#ff5a6a'), 'xp': ('S 16 16 14 6 5 0|1', '#b8ff7a'), 'quest': ('P 6 3 22 3 26 7 26 29 6 29|.9;L 2 11 11 21 11|.3;L 2 11 16 21 16|.3;L 2 11 21 17 21|.3', '#ffe0a0'), 'faith': ('P 13 29 13 14 16 3 19 14 19 29|1;P 9 29 9 18 13 14 13 29|.7;P 19 29 19 14 23 18 23 29|.7', '#ffd9a0'),
      'realm': ('P 3 29 3 14 7 14 7 9 12 9 16 2 20 9 25 9 25 14 29 14 29 29|.8;P 13 29 13 20 19 20 19 29|.1', '#d8c8ff'), 'sword': (W['sword'], '#d8e4f0'), 'shield': (IC['shield'], '#9ab8d8'), 'gear': ('S 16 16 15 11 8 0|.8;C 16 16 9|.8;C 16 16 4|0', '#b0b8c0'), 'skip': ('P 4 6 16 16 4 26|1;P 15 6 27 16 15 26|1;L 2.5 28 6 28 26|1', '#ffffff'),
      'lock': ('P 6 14 26 14 26 29 6 29|.8;A 16 14 7 180 360 3|.6;C 16 21 2.4|.1', '#909090'), 'check': ('L 4 5 17 13 25 27 7|1', '#7aff8a'), 'skull': (IC['skull'], '#e8e8e8'), 'book': ('P 4 6 15 9 15 28 4 25|1;P 28 6 17 9 17 28 28 25|.7', '#c89a6a'), 'coin': ('C 16 16 12|.8;C 16 16 9|1;S 16 16 6 2 4 0|.5', '#9fe8ff'), 'food': ('E 16 18 12 8|.8;L 1.5 10 13 8 18|.4;L 1.5 16 12 14 18|.4;L 1.5 22 13 20 18|.4', '#e0a860'),
      'people': (IC['choir'], '#c8d8f0'), 'star': (IC['star'], '#fff0a0'), 'warn': ('P 16 2 30 28 2 28|1;L 3 16 11 16 18|.1;C 16 23 1.8|.1', '#ffb030'), 'map': ('P 3 6 11 3 21 7 29 4 29 26 21 29 11 25 3 28|.9;L 1.3 11 3 11 25|.3;L 1.3 21 7 21 29|.3;C 25 12 2|.1', '#d8c8a0'), 'eye': (IC['mark'], '#ff9a9a'), 'ult': (IC['crown'], '#ffd447')}
-    for k, (o, c) in MISC.items(): put(k, sprite(o, pal(c), 16))
-    # bar segments: cap / full / half / empty - energy (cyan), health (red), xp (green)
+    MISCOPS.update(MISC)
+    for k, (o, c) in MISC.items(): put(k, sprite(o, pal(c), Z))
+    # bars: pips of 16 x 7 pixels, each filled in quarters - energy (cyan), health (red), xp (green), ultimate (gold)
     for nm, c in (('e', '#4fc8ff'), ('h', '#ff4a5a'), ('x', '#a0f060'), ('u', '#ffd447')):
-        for st in ('full', 'half', 'void'):
-            im = Image.new('RGBA', (C, C)); d = ImageDraw.Draw(im); d.rectangle([0, 9, C-1, 22], fill=(10, 16, 34, 230)); d.line([0, 9, C-1, 9], fill=(90, 130, 190, 255), width=2); d.line([0, 22, C-1, 22], fill=(50, 80, 130, 255), width=2)
-            w = {'full': C, 'half': C//2, 'void': 0}[st]
-            for x in range(w):
-                for y in range(12, 20): im.putpixel((x, y), (*map(int, pix.pal(c)[5 if y < 14 else 3 if y < 18 else 1]), 255))
-            put(f'b{nm}_{st}', im)
+        for q in range(5):
+            im = Image.new('RGBA', (16, 7), (14, 18, 38, 235)); K = pix.pal(c); fw = q*4
+            for x in range(16): im.putpixel((x, 0), (58, 74, 112, 255)); im.putpixel((x, 6), (6, 8, 18, 255))
+            for x in range(fw):
+                for y in range(1, 6): im.putpixel((x, y), (*map(int, K[(6, 5, 4, 3, 2)[y-1]]), 255))
+            if 0 < q < 4: [im.putpixel((fw-1, y), (*map(int, K[6]), 255)) for y in range(1, 6)]
+            put(f'b{nm}_{q}', im, 4)
     while n[0] % 16: n[0] += 1
-    for k, im in portraits.items(): put('p_'+k, im)
+    for k, im in portraits.items(): put('p_'+k, im.resize((12, 12), Image.LANCZOS))
     save(sh, f'{RP}/font/glyph_E1.png')
+    big = Image.new('RGBA', (512, 512))
+    for i, (k, im) in enumerate(portraits.items()):
+        f = Image.new('RGBA', (32, 32), (12, 10, 26, 255)); f.alpha_composite(im.resize((32, 32), Image.LANCZOS)); a = next((x for x in AUTH.values() if x['god'] == k), None); d = ImageDraw.Draw(f); d.rectangle([0, 0, 31, 31], outline=tuple(map(int, pix.pal('#d8a83c')[3]))); d.line([0, 0, 31, 0], fill=tuple(map(int, pix.pal('#d8a83c')[5]))); d.line([0, 0, 0, 31], fill=tuple(map(int, pix.pal('#d8a83c')[5])))
+        big.alpha_composite(f, (i % 16*32, i//16*32)); GL['P_'+k] = chr(0xE200+i)
+    save(big, f'{RP}/font/glyph_E2.png')
 
 # --- particles: 256x256 atlas, 32px cells (8x8) + sigils 512x512, 128px (4x4) + tall bolts
 CELL = {}

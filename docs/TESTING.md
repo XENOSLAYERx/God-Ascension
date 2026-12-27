@@ -5,7 +5,11 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-The last full run covered this exact build: **105 of 105 suites passed (1,453 checks)**, plus the two-part server restart test (8 checks). Earlier runs found real bugs, which were fixed before this one.
+Version 2.1.0: **104 of 107 suites run, all passed (1,575 checks)**, plus the two-part server restart test (8 checks). Five of them (the four menu suites and the settings suite) were run again after the test itself was corrected, and two ability suites after a bug found by this run was fixed.
+
+**Three suites were not run on this version:** `scenes 2/14`, `story 10-10:0` and `story 10.2-10:1`. Shortly before the menus were redrawn, two of those had failed and the cause was not found yet:
+* `scenes 2/14`: in the cinematic for the last rank, one effect was for a moment too far away to be drawn.
+* `story 10.2-10:1`: the bot got stuck once at the final choice of the story, on the way to one of the three endings.
 
 | Checklist item | How it was tested | Result |
 |---|---|---|
@@ -16,21 +20,25 @@ The last full run covered this exact build: **105 of 105 suites passed (1,453 ch
 | Scarred ground and light | Heal by themselves, after walking away, and after a server restart; chests untouched | Pass |
 | Being worshipped | Crowds, believers and milestones, pilgrims (blessed, ignored, abandoned), every prayer, the welcome home, the hymn | Pass |
 | Transformation | In the story, and with four players at once | Pass |
-| Cinematics | All 33 scenes, plus each boss's introduction and ending: played to the end, then skipped halfway; camera, movement, jump and sneak checked afterwards | Pass |
+| Cinematics | 33 scenes (see the note above for the exception), plus each boss's introduction and ending: played to the end, then skipped halfway; camera, movement, jump and sneak checked afterwards | Pass |
 | Bosses | Every move of every phase of all 11; then a full win with rewards and return | Pass |
-| Story | Chapters 1 to 10 played by a bot through the real altars, menus and fights, and all three endings | Pass |
+| Story | Chapters 1 to 10 played by a bot through the real altars, menus and fights, and all three endings | See the note above |
 | Gods | All 16, every conversation option | Pass |
 | Side quests | All 17 completed. The five timed ones (*The Weight of Water, The Slow Errand, High and Slow, The Kind Night, Listen*) were waited out in real time | Pass |
 | Authority trials | Second trial with evolution, and third trial with the divine weapon, played for one Authority (Nature); the others share the same code | Pass |
 | Realm | All 9 buildings at all 3 levels, costs, followers (including getting a lost one back), income, promotions, marching, a siege, forging, falling off. Paths and doorways were checked at level 1 | Pass |
 | Menus | Every button pressed at ranks 1, 4, 8 and 10; text checked for errors | Pass |
 | Death, leaving, reload | Dying in a boss fight, leaving during a cinematic, a damaged save, a full server restart | Pass |
+| Cinematic staging | The player's body follows the camera into the sky and comes back to the same spot; every character and object stays close enough to be drawn (the game draws nothing beyond 70 blocks) | Pass |
+| Painted text | Every speaker, title and icon the scripts can name has its picture; layout rules evaluated for every kind of message | Pass (outside the game) |
 | Multiplayer | Two players: shared boss, separate saves, realm visits, player damage off by default | Pass |
 | World generation | All 8 structures located in a new world and compared with the ground around them | Pass |
 | Speed | Four transformed players casting ultimates at the final boss | 20 ticks per second |
 
 ## What was not tested
-Please read this part. No Minecraft **client** was available, so nobody has yet looked at this in the game itself.
+Please read this part. No Minecraft **client** was available here. One screenshot from a real iPhone (version 2.0.0) showed problems that no server test could see: gods too far away to be drawn, a plain sky, and text that looked poor. Version 2.1.0 fixes those, but the fixes themselves have not been seen in the game yet.
+
+* **The painted text and menus.** Dialogue boxes, titles, notices, bars and menus are drawn by the resource pack's `ui/hud_screen.json` and `ui/server_form.json`. They use only documented features, were compared with Mojang's own files for 1.26.70, and were drawn by a small stand-in program that follows their rules, with the real text of the real menus. They have not been run in Minecraft. If you see codes such as `gs_d05_` or no text at all, use `/gs:text` to switch to plain text.
 
 * **How it looks and feels on a phone.** Models, animations and structures were previewed in a separate renderer, not in Minecraft. Frame rate on a phone was not measured, and the new effects are heavier than the old ones; Settings → Effects has two lighter levels.
 * **Sound.** Levels were measured. Nobody has listened to the mix, including the new crowd voices.

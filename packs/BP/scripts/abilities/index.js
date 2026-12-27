@@ -4,7 +4,7 @@ import { V, add, up, now, go, wait, later, safe, anim, sigil, snd, psnd, aura, c
 import { data, run, touch, has } from '../core/store.js';
 import { impact, swirl, gather, avatar, heavens, punch, glow, pillar, halo as haloAt, light } from '../core/vfx.js';
 import { foes, aim, evo, energy, carry, maxEnergy, isBoss, shakeNear, ts, wrath, overdrive } from '../systems/combat.js';
-import { remark, g, bar } from '../core/text.js';
+import { remark, g, bar, drawn, n2, slot, cleanText } from '../core/text.js';
 import { AUTH } from '../data/content.js';
 export const AB = {}; for (const k in AUTH) for (const b of AUTH[k].ab) AB[b.id] = { ...b, auth: k, ult: b.key === 'ult', i: AUTH[k].ab.indexOf(b) };
 export const registered = () => Object.keys(REG);
@@ -40,7 +40,14 @@ function ultCam(p, wind) {
 /** Combat HUD on the action bar: energy, the ability row, and cooldowns. */
 export function hud(p) {
   const d = data(p), r = run(p); if (!d.awake || !d.set.hud || r.scene || r.menu) return; const t = now(), held = r.casterHeld, l = unlocked(p), full = d.energy >= maxEnergy(p) - .5; if (!held && full && !r.form && !(r.msg?.t > t)) { if (r.hudOn) { r.hudOn = false; safe(() => p.onScreenDisplay.setActionBar(' ')); } return; }
-  r.hudOn = true; let s = r.msg?.t > t ? r.msg.m + '\n' : ''; const b = selected(p);
-  if (held && b) { const L = cdLeft(p, b.id); s += `${AUTH[d.auth].code}§l${b.name}§r ${L > 0 ? `§8${(L / 20).toFixed(1)}s` : d.energy < b.cost ? '§c' + b.cost : '§7' + b.cost}\n`; s += l.map((x, i) => { const cd = cdLeft(p, x.id); return `${i === r.sel ? '§f»' : '§8'}${cd > 0 ? '§8' + Math.ceil(cd / 20) : x.key === 'ult' ? '§6★' : '§b◆'}${i === r.sel ? '§f«' : ''}`; }).join(' §r') + '\n'; }
-  if (r.wrath > 0 && d.auth) s += has(p, 'overdrive') ? '§6§lOVERDRIVE§r ' : r.wrath >= 100 ? '§6§lWRATH READY§r ' : `§6${'▮'.repeat(Math.floor(r.wrath / 20))}§8${'▮'.repeat(5 - Math.floor(r.wrath / 20))} `; s += `§r${g('energy')}${bar(d.energy, maxEnergy(p), 'be', 10)} §b${Math.floor(d.energy)}`; if (r.ward > 0 && r.wardT > t) s += ` ${g('shield')}§f${Math.ceil(r.ward)}`; if (r.form) s += ` ${g('star')}§e${Math.ceil((r.form.until - t) / 20)}`; if (s !== r.hudS || t - (r.hudT ?? 0) > 30) { r.hudS = s; r.hudT = t; safe(() => p.onScreenDisplay.setActionBar(s)); }
+  r.hudOn = true; const b = selected(p), od = has(p, 'overdrive'), msg = r.msg?.t > t ? r.msg.m + '\n' : ''; let s;
+  if (drawn(p)) {
+    const w = r.wrath > 0 && d.auth ? n2(od ? 10 : Math.min(10, Math.floor(r.wrath / 10))) : 'xx', on = held && b, A = d.auth ? AUTH[d.auth].ab : [], state = i => { const x = A[i], k = l.indexOf(x), v = k < 0 ? 0 : (cdLeft(p, x.id) > 0 ? 2 : 1) + (k === r.sel ? 2 : 0); return on && x ? v + (x.key === 'ult' ? 5 : 0) : 'x'; }, L = on ? cdLeft(p, b.id) : 0, X = [];
+    if (on) X.push(`${AUTH[d.auth].code}§l${b.name}§r ${L > 0 ? `§7${(L / 20).toFixed(1)}s` : d.energy < b.cost ? '§c' + b.cost : '§f' + b.cost}`); if (od) X.push('§6§lOVERDRIVE§r'); else if (r.wrath >= 100) X.push('§6§lWRATH READY§r'); if (r.ward > 0 && r.wardT > t) X.push(`§7Ward §f${Math.ceil(r.ward)}`); if (r.form) X.push(`§7Form §e${Math.ceil((r.form.until - t) / 20)}s`);
+    s = `gs_h${n2(Math.round(20 * Math.min(1, d.energy / maxEnergy(p))))}_gs_w${w}_${on ? slot(b.id) : 'gs_wxx_'}${[0, 1, 2, 3, 4, 5].map(state).join('')}${cleanText(msg + X.join('   '))}`.trimEnd();
+  } else {
+    s = msg; if (held && b) { const L = cdLeft(p, b.id); s += `${AUTH[d.auth].code}§l${b.name}§r ${L > 0 ? `§8${(L / 20).toFixed(1)}s` : d.energy < b.cost ? '§c' + b.cost : '§7' + b.cost}\n`; s += l.map((x, i) => { const cd = cdLeft(p, x.id); return `${i === r.sel ? '§f»' : '§8'}${cd > 0 ? '§8' + Math.ceil(cd / 20) : x.key === 'ult' ? '§6★' : '§b◆'}${i === r.sel ? '§f«' : ''}`; }).join(' §r') + '\n'; }
+    if (r.wrath > 0 && d.auth) s += od ? '§6§lOVERDRIVE§r ' : r.wrath >= 100 ? '§6§lWRATH READY§r ' : `§6${'▮'.repeat(Math.floor(r.wrath / 20))}§8${'▮'.repeat(5 - Math.floor(r.wrath / 20))} `; s += `§r${g('energy')}${bar(d.energy, maxEnergy(p), 'be', 10)} §b${Math.floor(d.energy)}`; if (r.ward > 0 && r.wardT > t) s += ` ${g('shield')}§f${Math.ceil(r.ward)}`; if (r.form) s += ` ${g('star')}§e${Math.ceil((r.form.until - t) / 20)}`;
+  }
+  if (s !== r.hudS || t - (r.hudT ?? 0) > 30) { r.hudS = s; r.hudT = t; safe(() => p.onScreenDisplay.setActionBar(s)); }
 }

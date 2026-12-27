@@ -20,4 +20,4 @@ Requires Minecraft Bedrock **1.26.70 or newer**. No experimental toggles. Works 
 
 `python3 tools/build.py` regenerates everything and writes `dist/`. It needs Python 3 with numpy and Pillow, and ffmpeg for the sounds. Files in `packs/BP/scripts` are written by hand and are never overwritten, except `data/gen.js` and `data/content.js`.
 
-Every model, texture, sound and structure was made for this project by those generators. Nothing was copied from other packs.
+Every model, texture, sound and structure was made for this project by those generators. Nothing was copied from other packs. The lettering uses the typeface Cinzel (SIL Open Font License, see `assets/fonts/OFL.txt`).

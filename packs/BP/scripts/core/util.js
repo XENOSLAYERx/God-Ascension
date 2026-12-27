@@ -101,13 +101,13 @@ export function psnd(p, id, volume = 1, pitch = 1) { try { p.playSound(id.includ
 const live = new Map();
 /** Spawns a 3D effect model (spear, meteor, clock...). It always removes itself. */
 export function fx(dim, kind, pos, o = {}) {
-  if (live.size > 70) { const k = live.keys().next().value; drop(live.get(k)?.e); }
+  if (live.size > 70) { for (const l of live.values()) if (!l.keep) { drop(l.e); break; } }
   try {
     const e = dim.spawnEntity('gs:fx', pos, { initialRotation: o.yaw ?? 0 }), c = o.color ?? (o.auth ? RGB[o.auth][0] : [1, 1, 1]);
     e.setProperty('gs:kind', FX_KIND[kind] ?? 0); e.setProperty('gs:grow', o.grow ?? 8); e.setProperty('gs:size', o.size ?? 1);
     e.setProperty('gs:r', c[0]); e.setProperty('gs:g', c[1]); e.setProperty('gs:b', c[2]);
     if (o.yaw !== undefined || o.pitch !== undefined) e.setRotation({ x: o.pitch ?? 0, y: o.yaw ?? 0 });
-    live.set(e.id, { e, die: now() + (o.life ?? 60) }); return e;
+    live.set(e.id, { e, die: now() + (o.life ?? 60), keep: o.keep }); return e;
   } catch (er) { log('fx', er); }
 }
 export function actor(dim, kind, pos, o = {}) {

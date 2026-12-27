@@ -1,9 +1,9 @@
 // The pantheon: opinions with memory, relationships between gods, audiences, gifts, blessings, and visits you did not ask for.
 import { world } from '@minecraft/server';
-import { ActionFormData } from '@minecraft/server-ui';
+import { ActionFormData } from '../core/form.js';
 import { V, add, up, flat, sub, polar, TAU, rnd, pick, wait, later, go, now, safe, log, alive, anim, burst, wave, sigil, trail, snd, psnd, groundAt, yawOf, clamp, dist2, part } from '../core/util.js';
 import { data, run, touch } from '../core/store.js';
-import { g, toast, say, bar } from '../core/text.js';
+import { g, toast, say, bar, tell } from '../core/text.js';
 import { show, STYLE, portrait } from './cinematic.js';
 import { AUTH, GODS } from '../data/content.js';
 import { TALK, ABOUT } from '../data/gods.js';
@@ -18,7 +18,7 @@ export const mood = o => o <= -20 ? 0 : o >= 35 ? 2 : 1;
 export const moodName = o => o <= -50 ? '§4Hates you' : o <= -20 ? '§cHostile' : o < 0 ? '§6Wary' : o < 20 ? '§7Curious' : o < 40 ? '§fFriendly' : o < 70 ? '§aTrusts you' : '§bDevoted';
 /** Changes an opinion. Friends of that god hear about it, and so do their rivals. */
 export function op(p, k, n, quiet) {
-  const G = godState(p, k), a = G.o; G.o = clamp(Math.round(G.o + n), -100, 100); touch(p); if (moodName(a) !== moodName(G.o)) toast(p, G.o > a ? 'info' : 'warn', GODS[k].name, moodName(G.o)); else if (!quiet && n) p.sendMessage(`§8${portrait(k)} ${GODS[k].name} ${n > 0 ? '§a▲' : '§c▼'}${Math.abs(Math.round(n))}`);
+  const G = godState(p, k), a = G.o; G.o = clamp(Math.round(G.o + n), -100, 100); touch(p); if (moodName(a) !== moodName(G.o)) toast(p, G.o > a ? 'info' : 'warn', GODS[k].name, moodName(G.o)); else if (!quiet && n) tell(p, `${GODS[k].name} thinks a little ${n > 0 ? '§abetter' : '§cless'}§f of you.`);
   if (Math.abs(n) >= 5) { for (const f of TALK[k].fr) if (data(p).gods[f]) data(p).gods[f].o = clamp(data(p).gods[f].o + Math.round(n * .2), -100, 100); for (const f of TALK[k].ri) if (data(p).gods[f]) data(p).gods[f].o = clamp(data(p).gods[f].o - Math.round(n * .15), -100, 100); }
 }
 export const known = d => Object.keys(GODS).filter(k => d.gods[k]);
@@ -28,7 +28,7 @@ const present = new Map(); // entity id -> { god, p }
 export const isPresent = e => present.has(e.id);
 export const cost = d => Math.max(3, 10 - (d.realm?.b.summoning ?? 0) * 3);
 export async function audience(p, k, free) {
-  const d = data(p), r = run(p); if (r.guest || r.act || fightOf(p) || r.scene) { p.sendMessage('§7Not now.'); return false; } if (foes(p, p.location, 14, 1).length) { p.sendMessage('§7Something nearby would interrupt. Find a quieter place.'); return false; } if (!free && d.essence < cost(d)) { p.sendMessage(`§7An audience costs ${cost(d)} Essence.`); psnd(p, 'sys_deny'); return false; } if (!free) essence(p, -cost(d));
+  const d = data(p), r = run(p); if (r.guest || r.act || fightOf(p) || r.scene) { tell(p, '§7Not now.'); return false; } if (foes(p, p.location, 14, 1).length) { tell(p, '§7Something nearby would interrupt. Find a quieter place.'); return false; } if (!free && d.essence < cost(d)) { tell(p, `§7An audience costs ${cost(d)} Essence.`); psnd(p, 'sys_deny'); return false; } if (!free) essence(p, -cost(d));
   const dim = p.dimension, a = GODS[k].auth, f = flat(p.getViewDirection()), q = groundAt(dim, up(add(p.location, f, 4), 2), 8); r.guest = k; let e; try {
     sigil(dim, a, up(q, .05), 4, 3); psnd(p, 'cast_' + a, .8, .7); for (let i = 0; i < 6; i++) { burst(dim, a, up(q, 5 - i * .8)); await wait(4); } e = dim.spawnEntity('gs:god_' + k, q, { initialRotation: yawOf(sub(p.location, q)) }); present.set(e.id, { god: k, p: p.id }); e.nameTag = `${AUTH[a].code}${GODS[k].name}`; anim(e, 'g.arrive'); wave(dim, a, q, 12); await wait(24); if (!p.isValid) return false;
     const G = godState(p, k); await talk(p, k, e); if (!p.isValid) return true; anim(e, 'g.bow'); await wait(24); const first = G.m.seen !== day(); G.m.seen = day(); d.stats.audiences = (d.stats.audiences ?? 0) + 1; const S = d.story.flags.aud ??= []; if (d.story.ch === 4 && d.story.step === 1) { if (!S.includes(k)) { S.push(k); emit(p, 'audience'); } } if (first && G.o < 90) G.o += 1; touch(p); return true;
@@ -44,7 +44,7 @@ export async function talk(p, k, e) {
     add_('The other gods', 'gods', () => gossip(p, k, e)); add_('The First Silence', 'talk', () => { anim(e, 'g.look'); return T.s; }); add_('What am I, to you?', 'title', () => { anim(e, 'g.talk_a'); return ABOUT.find(([f]) => safe(() => f(d, k), false))[1]; });
     if (side && S !== 3 && (G.o >= -10 || k === 'zerakh')) add_(S === 1 ? 'About that errand...' : '§eCan I help you?', 'quests', async () => { if (S === 1) return `§7${SIDES[side].t}.\n\n§f${pick(['Whenever you like.', 'I am not counting the days. I am, a little.', 'Take your time.'])}`; const r = await show(p, new ActionFormData().title(`${portrait(k)} ${c}${name}`).body(`§f${SIDES[side].ask}\n\n§7${SIDES[side].t}`).button('§aI will do it').button('Not today')); if (r.selection === 0) { acceptSide(p, side); anim(e, 'g.bow'); return 'Thank you.'; } return 'Another time, then.'; });
     add_('Offer a gift', 'gift', () => gift(p, k, e)); if (G.o >= 30) add_('Ask for a blessing', 'pray', () => bless(p, k, e)); if (T.duel && d.boss[k] && d.rank >= 6) add_('§cA friendly fight?', 'fight', async () => { run(p).duel = k; return null; }); add_('Take your leave', 'leave', () => null);
-    const f = new ActionFormData().title(`${portrait(k)} ${c}${name}§r §8${GODS[k].title}`).body(`§f${say1}\n\n§8${moodName(G.o)} ${bar(G.o + 100, 200, 'be', 8)}\n`); for (const [t, ic] of B) f.button(t, I(ic)); if (d.set.voice) psnd(p, 'god_talk', .5); const r = await show(p, f); if (r.canceled || r.selection === undefined) break; const n = await B[r.selection][2](); if (!n) break; say1 = n;
+    const f = new ActionFormData().title(`${portrait(k)} ${c}${name}§r §8${GODS[k].title}`).body(`§f${say1}`).look({ sub: `§7${GODS[k].title}, ${moodName(G.o)}` }); for (const [t, ic] of B) f.button(t, I(ic)); if (d.set.voice) psnd(p, 'god_talk', .5); const r = await show(p, f); if (r.canceled || r.selection === undefined) break; const n = await B[r.selection][2](); if (!n) break; say1 = n;
   } if (run(p).duel === k) { run(p).duel = null; later(50, () => go(() => bossGate(p, k, p.location))); }
 }
 async function gossip(p, k, e) {

@@ -10,7 +10,7 @@
      "type": "int",
      "range": [
       0,
-      23
+      26
      ],
      "default": 0,
      "client_sync": true
@@ -115,7 +115,7 @@
     ]
    },
    "minecraft:timer": {
-    "time": 110,
+    "time": 260,
     "looping": false,
     "time_down_event": {
      "event": "gs:gone"

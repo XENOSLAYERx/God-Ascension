@@ -80,8 +80,13 @@ Eight kinds of ancient place generate naturally: altars, shrines, fallen village
 ## Cinematics
 33 scenes in one engine: skippable, can be sped up, shortened or turned off, played only the first time if you like, and replayable from **Chronicle**. Controls and camera are always returned, including after death, disconnection or an error.
 
+## Text on screen
+Conversations use a framed panel with a portrait of the speaker (rendered from the character's own model) and an engraved name. Narration sits on a soft band. Ranks, chapters, Authorities and legends appear as gold lettering, notices as a small banner with an icon, and energy and wrath as painted bars, beside the icon of the selected ability and a marker for each of the six (bright: ready, dark: recharging). While you play, gods, bosses and the System speak in a small portrait panel at the top instead of filling the chat. Everything uses the game's smooth font instead of the pixel font. `/gs:text` or Settings switches to a plain version of all of it.
+
+The menus of the System have their own design: a framed page with engraved headings, large buttons with an icon and a line that explains them, your portrait with rank and bars on the first page, and the god's portrait beside their words in conversations. Settings are switches: one tap changes and saves.
+
 ## Closest alternatives, where Bedrock does not allow the original idea
-* **Custom menus.** Add-ons cannot open free-form screens reliably on every device, so the System uses Minecraft's own touch forms with custom icons and symbols. This is also why every button works with a thumb.
+* **Custom menus.** Add-ons cannot open free-form screens. The menus are the game's own touch forms, redrawn by the resource pack. Scrolling, touch and controllers work as in any other form of the game.
 * **First-person animation.** Full-body animations show in third person, in cinematics and to other players; in first person you see the hand, the weapon and the effects.
 * **Changing the player's model.** Transformations are worn regalia (wings, halos, crowns, weapons) with auras and movement animations. This keeps your own skin.
 * **Voices.** Characters speak in text with short synthesised voice sounds.

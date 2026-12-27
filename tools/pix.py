@@ -99,6 +99,13 @@ def marble(f, w, h, r, c, trim=None):
     o = img(t, c)
     if trim and SOLID(f) and h > 4: o[0] = img(np.array([[4, 5]*w])[:, :w], trim)[0]; o[1] = img(np.array([[2]*w]), trim)[0]
     return o
+def tiles(f, w, h, r, c, trim):
+    """polished floor: square slabs in two tones with fine joints and a gold edge"""
+    t = np.full((h, w), FACE[f])
+    if SOLID(f): return img(t, c)
+    y, x = np.mgrid[:h, :w]; n = 7; k = (x//n+y//n) % 2; t = t-1+k; t += (r.integers(0, 4, (h//n+1, w//n+1)) == 0)[y//n, x//n].astype(int); t[(x % n == 0) | (y % n == 0)] = 1; t[((x % n == 1) & (y % n > 0)) | ((y % n == 1) & (x % n > 0))] += 1; o = img(t, c)
+    if h > 20: e = (x < 2) | (y < 2) | (x >= w-2) | (y >= h-2); o[e] = img(np.full((h, w), 4), trim)[e]
+    return o
 def bark(f, w, h, r, c): t = np.full((h, w), FACE[f])+(np.repeat(r.integers(-1, 2, w)[None], h, 0) if SOLID(f) else 0); return img(clusters(t, r, h*w//14), c)
 def leaves(f, w, h, r, c):
     t = np.full((h, w), FACE[f])

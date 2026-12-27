@@ -1,4 +1,5 @@
 """All 3D models, built from clean boxes + painted alpha-cut planes. build() writes geometry + textures."""
+import skyart
 import math
 from content import *
 from model import Model, os, json
@@ -171,7 +172,7 @@ def golem():
     for L, x in (('leftArm', 8), ('rightArm', -14)): B(L, (x, 18, -3), (6, 9, 6), ('marble', w)); B(L, (x-1, 5, -4), (8, 11, 8), ('marble', w, g)); B(L, (x-1, 23, -4), (8, 6, 8), ('gold', g))
     for L, x in (('leftLeg', 1), ('rightLeg', -7)): B(L, (x, 0, -3), (6, 11, 7), ('marble', w, g))
     m.bones['leftArm']['pivot'] = (8, 25, 0); m.bones['rightArm']['pivot'] = (-8, 25, 0); return m
-FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock']
+FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock', 'plaza']+skyart.SKIES
 def fx(k):
     m = Model('gs.fx_'+k, 128, 128, vis=(12, 12, 4)); m.bone('root'); m.bone('spin', (0, 8, 0), 'root'); m.bone('spin2', (0, 8, 0), 'root'); B = m.cube; W, L = '#f0f4ff', '#c4d0e8'; b = 'spin'; MB, G = ('marble', '#eee8da'), ('gold', '#e8b43c'); MT = ('marble', '#eee8da', '#e8b43c'); GR = ('stone', '#9a8f7c', None, '#7fb852')
     if k == 'spear': B(b, (-.5, 7.5, -14), (1, 1, 30), ('glow', L)); B(b, (-1.5, 6.5, -20), (3, 3, 7), ('crystal', W)); B(b, (-.5, 7.5, -25), (1, 1, 5), ('glow', W)); B(b, (-4, 7.5, -15), (8, 1, 2), ('crystal', L)); B(b, (-.5, 4, -15), (1, 8, 2), ('crystal', L)); B(b, (-1, 7, 14), (2, 2, 3), ('crystal', L))
@@ -206,6 +207,15 @@ def fx(k):
     elif k in ('dome', 'storm'): m.vis = (30, 30, 0); c = ('sky', '#0a0a24', '#5a3aa8', 60) if k == 'dome' else ('sky', '#1a2236', '#5a78a8', 900); s = 48; [B('root', o, z, c) for o, z in (((-s/2, 0, -s/2), (s, s, 0)), ((-s/2, 0, s/2), (s, s, 0)), ((-s/2, 0, -s/2), (0, s, s)), ((s/2, 0, -s/2), (0, s, s)), ((-s/2, s, -s/2), (s, 0, s)), ((-s/2, 0, -s/2), (s, 0, s)))]
     elif k == 'hand': B('root', (-3, 0, -2), (6, 12, 4), ('bone', '#d4dccc')); B('root', (-4, 10, -2), (8, 5, 4), ('bone', '#e4e8d8')); [B('root', (x, 15, -1), (1, 7, 2), ('bone', '#d4dccc'), (18, 0, r), (x, 15, 0)) for x, r in ((-4, -12), (-1.5, -3), (1, 4), (3, 13))]; B('root', (4, 10, -1), (1, 6, 2), ('bone', '#d4dccc'), (10, 0, 44), (4, 10, 0))
     elif k == 'shardrock': B(b, (-6, 2, -5), (12, 9, 10), MT, (20, 30, 15)); B(b, (-3, 9, -3), (5, 5, 6), G, (10, 0, 40)); B('spin2', (6, 12, 4), (4, 4, 4), ('stone', '#9a8f7c'), (30, 0, 20)); B('spin2', (-10, 4, -6), (3, 3, 3), MB, (10, 40, 0))
+    elif k == 'plaza':  # the floor of heaven: its top is y = 0, so whoever stands on the stage stands on it. Open towards -z, where the camera is.
+        ST = lambda c: ('stone', c)
+        B('root', (-42, -5, -42), (84, 5, 84), ('tiles', '#a9a0cc', '#e8b43c')); B('root', (-24, -5.6, -56), (48, 5, 112), ('tiles', '#8f86b8', '#e8b43c')); B('root', (-56, -5.6, -24), (112, 5, 48), ('tiles', '#8f86b8', '#e8b43c')); B('root', (-25, -7, -58), (50, 3, 116), G); B('root', (-58, -7, -25), (116, 3, 50), G); B('root', (-44, -7, -44), (88, 3, 88), G)
+        B('root', (-46, -14, -40), (92, 8, 80), ST('#9a8f7c')); B('root', (-34, -14, -50), (68, 8, 100), ST('#9a8f7c')); B('root', (-34, -24, -30), (66, 11, 58), ST('#8a806e')); B('root', (-22, -34, -20), (40, 11, 38), ST('#7a7060')); B('root', (-10, -44, -9), (18, 11, 17), ST('#6e6456'))
+        [B('root', (-30, .05, -1), (60, .3, 2), ('glow', '#ffd98a'), (0, r, 0), (0, 0, 0)) for r in (0, 45, 90, 135)]; [B('root', (-4, -.5, 26), (8, 1.1, 3), G, (0, r, 0), (0, 0, 0)) for r in range(0, 360, 20)]; B('root', (-6, 0, -6), (12, .7, 12), G); B('root', (-4, 0, -4), (8, 1, 8), ('glow', '#fff0c0'))
+        for i, (x, z, h) in enumerate(((-52, 0, 30), (52, 0, 30), (-42, 30, 38), (42, 30, 26), (-22, 50, 46), (22, 50, 46))):
+            B('root', (x-5, -4, z-5), (10, 5, 10), MT); B('root', (x-3, 1, z-3), (6, h, 6), MB); B('root', (x-4, 3, z-4), (8, 2, 8), G)
+            if h > 28: B('root', (x-5, h+1, z-5), (10, 3, 10), MT); B('root', (x-4, h+4, z-4), (8, 2, 8), G); B(b, (x-2, h+7, z-2), (4, 5, 4), ('glow', '#8fe8ff'))
+        B('root', (-27, 47, 45), (54, 5, 10), MT); B('root', (-20, 52, 46), (40, 3, 8), G); B('root', (-4, 47, 43), (8, 8, 2), ('glow', '#ffe9a8'))
     return m
 def all_models():
     ms = {'god_'+k: god(k) for k in GODS}; ms['silence'] = silence(); ms['colossus'] = colossus(); ms['dragon'] = dragon(); ms['thornwolf'] = wolf(); ms['golem'] = golem()
@@ -214,13 +224,15 @@ def all_models():
     for k in LOOKS: ms['follower_'+k] = folk(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
     for k in HELD: ms['held_'+k] = held(k)
-    for k in FXK: ms['fx_'+k] = fx(k)
+    for k in FXK:
+        if k not in skyart.SKIES: ms['fx_'+k] = fx(k)
     return ms
 def build():
     ms = all_models(); groups = {}
     for k, m in ms.items():
         for b in m.bones.values(): b['cubes'] = [c for c in b['cubes'] if c['m']]
         m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') else 'creatures', []).append(m.geo())
+    for k in skyart.SKIES: groups['fx'].append(skyart.build(f'{RP}/textures/gs/entity/fx_{k}.png', f'gs.fx_{k}', k))
     os.makedirs(f'{RP}/models/entity', exist_ok=True)
     for g, l in groups.items(): json.dump({'format_version': '1.16.0', 'minecraft:geometry': l}, open(f'{RP}/models/entity/gs_{g}.geo.json', 'w'), separators=(',', ':'))
     return ms

@@ -5,7 +5,7 @@ import { data, run, touch, has } from '../core/store.js';
 import { bossScale, cracked, eff, foes, friends, shakeNear, ts, isP, ally, heal, energy, shove } from './combat.js';
 import { impact, heavens, pillar, blast } from '../core/vfx.js';
 import { play, inScene, STYLE } from './cinematic.js';
-import { toast, say, g, remark } from '../core/text.js';
+import { toast, say, g, remark, bark, headline } from '../core/text.js';
 import { BOSS_STATS } from '../data/gen.js';
 import { BOSS } from '../data/bosses.js';
 import { need, addXp, essence, give } from './progress.js';
@@ -48,13 +48,13 @@ async function loop(f) {
   }
 }
 export const hpct = e => { const h = e.getComponent('minecraft:health'); return h ? h.currentValue / h.effectiveMax : 0; };
-const talk = (f, t) => { const [c, n] = STYLE[f.def.voice ?? f.id] ?? ['§f', f.st.name]; for (const q of living(f)) { q.sendMessage(`§8[${c}${n}§8] §f${t}`); safe(() => q.onScreenDisplay.setTitle(' ', { fadeInDuration: 0, stayDuration: 60, fadeOutDuration: 10, subtitle: `${c}“${t}”` })); U.psnd(q, 'god_talk', .7, .8); } };
+const talk = (f, t) => { const [c, n] = STYLE[f.def.voice ?? f.id] ?? ['§f', f.st.name]; for (const q of living(f)) { if (!bark(q, f.def.voice ?? f.id, t, false)) q.sendMessage(`§8[${c}${n}§8] §f${t}`); U.psnd(q, 'god_talk', .7, .8); } };
 export { talk };
 function nextPhase(f) { f.phase++; const ph = f.def.phases[f.phase]; if (ph.say) talk(f, ph.say); f.next = now() + 24; f.bag = []; }
 async function transition(f) { const { e } = f; ts(e, 1).guard = now() + 60; f.staggered = 0; hold(f, true); ban(f, f.def.body === 'colossus' ? 'colossus.roar' : f.def.body === 'dragon' ? 'dragon.roar' : 'g.enrage'); snd(f.dim, 'boss_enrage', e.location); impact(f.dim, f.auth, e.location, 8, 3, { noscar: true }); heavens(f.dim, f.auth, e.location, 90, 60); for (let i = 0; i < 3; i++) { pillar(f.dim, f.auth, e.location, 1.6 + i * .4, 26, .7); wave(f.dim, f.auth, e.location, 14 + i * 5); for (const q of living(f)) if (dist(q.location, e.location) < 7) shove(q, sub(q.location, e.location), 1.4, .3); await wait(10); } shake(f, .5, .6); nextPhase(f); const ph = f.def.phases[f.phase]; if (ph.enter) await safeMove(f, ph.enter); await wait(16); if (alive(e)) hold(f, false); }
 function enrage(f) { f.enraged = true; f.dmg *= 1.3; safe(() => f.e.setProperty('gs:enraged', true)); snd(f.dim, 'boss_enrage', f.e.location); if (f.def.enrageSay) talk(f, f.def.enrageSay); }
 /** Heavy hits, counters and some abilities fill the stagger meter; full means a long opening. */
-function crack(f, k) { if (f.staggered > now() || (ts(f.e)?.guard ?? 0) > now()) return; f.crack += k; if (f.crack < (f.def.poise ?? 10)) return; f.crack = 0; f.staggered = now() + 80; f.interrupt = true; hold(f, true); ts(f.e, 1).vuln = now() + 90; ban(f, f.def.body === 'colossus' ? 'colossus.stagger' : f.def.body === 'dragon' ? 'dragon.stagger' : 'g.stagger'); snd(f.dim, 'boss_stagger', f.e.location); flash(f.dim, mid(f.e), 7, [1, .95, .7]); for (const q of living(f)) { safe(() => q.onScreenDisplay.setTitle(' ', { fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6, subtitle: '§e§lSTAGGERED' })); energy(q, 15); } later(80, () => { if (alive(f.e) && !f.over) { f.interrupt = false; hold(f, false); } }); }
+function crack(f, k) { if (f.staggered > now() || (ts(f.e)?.guard ?? 0) > now()) return; f.crack += k; if (f.crack < (f.def.poise ?? 10)) return; f.crack = 0; f.staggered = now() + 80; f.interrupt = true; hold(f, true); ts(f.e, 1).vuln = now() + 90; ban(f, f.def.body === 'colossus' ? 'colossus.stagger' : f.def.body === 'dragon' ? 'dragon.stagger' : 'g.stagger'); snd(f.dim, 'boss_stagger', f.e.location); flash(f.dim, mid(f.e), 7, [1, .95, .7]); for (const q of living(f)) { safe(() => headline(q, '§e§lSTAGGERED', '', { fadeInDuration: 0, stayDuration: 24, fadeOutDuration: 6 })); energy(q, 15); } later(80, () => { if (alive(f.e) && !f.over) { f.interrupt = false; hold(f, false); } }); }
 export const hold = (f, on) => safe(() => f.e.isValid && f.def.body !== 'dragon' && f.e.triggerEvent(on ? 'gs:hold' : 'gs:fight'));
 export const ban = (f, a) => anim(f.e, a);
 export const shake = (f, i, d) => { for (const q of living(f)) if (data(q).set.shake) safe(() => q.camera.addShake({ intensity: Math.min(1, i), duration: d, type: 'Positional' })); };

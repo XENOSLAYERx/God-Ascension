@@ -2,7 +2,7 @@
 import { world, system } from '@minecraft/server';
 import { V, add, up, sub, dist, dist2, polar, mix, flat, right, dirOf, TAU, rnd, irnd, pick, wait, later, go, now, safe, log, alive, part, burst, wave, sigil, trail, circle, dotline, line, snd, psnd, flash, tele, anim, drop, fade, fx, actor, move, resize, groundAt, topAt, yawOf, mid, REALM, bright } from '../core/util.js';
 import { data, run, touch } from '../core/store.js';
-import { g, bar, say, toast } from '../core/text.js';
+import { g, bar, say, toast, headline, tell } from '../core/text.js';
 import { inScene } from './cinematic.js';
 import { arena, freeArena, remember, sendBack, fightOf } from './bosses.js';
 import { heal, eff } from './combat.js';
@@ -30,7 +30,7 @@ export const memory = (p, center, n, lines = {}) => activity(p, 'memory', async 
 /** Rings through the landscape against the clock. */
 export const race = (p, n, secs) => activity(p, 'race', async c => {
   let a = p.getRotation().y / 180 * Math.PI; a = Math.atan2(-Math.sin(a), Math.cos(a)); let q = { ...p.location }; const R = []; for (let i = 0; i < n; i++) { a += rnd(-.7, .7); let z = null; for (let k = 0; k < 5 && !z; k++) { const w = polar(q, a + (k % 2 ? k : -k) * .3, 11), t = topAt(c.dim, w.x, w.z); if (t && Math.abs(t.y - q.y) < 9 && !safe(() => c.dim.getBlock(up(t, -1))?.isLiquid)) z = t; } if (!z) { const w = polar(q, a, 9); z = groundAt(c.dim, up(w, 6), 24); } q = z; R.push(up(z, 1.5)); }
-  const ring = (z, on, y) => { for (let i = 0; i < (on ? 10 : 4); i++) { const t = i / (on ? 10 : 4) * TAU; part(c.dim, on ? 'thunder_trail' : 'dot', add(add(z, right(dirOf(y)), Math.cos(t) * 1.7), V(0, Math.sin(t) * 1.7, 0)), on ? undefined : { color: [.4, .7, 1] }); } }; for (const s of ['3', '2', '1']) { if (!c.ok()) return false; p.onScreenDisplay.setTitle(`§b§l${s}`, { fadeInDuration: 0, stayDuration: 14, fadeOutDuration: 4 }); psnd(p, 'sys_tick', 1, 1); await wait(16); } psnd(p, 'cine_thunder', .6, 1.4); eff(p, 'speed', secs * 20, 1);
+  const ring = (z, on, y) => { for (let i = 0; i < (on ? 10 : 4); i++) { const t = i / (on ? 10 : 4) * TAU; part(c.dim, on ? 'thunder_trail' : 'dot', add(add(z, right(dirOf(y)), Math.cos(t) * 1.7), V(0, Math.sin(t) * 1.7, 0)), on ? undefined : { color: [.4, .7, 1] }); } }; for (const s of ['3', '2', '1']) { if (!c.ok()) return false; headline(p, `§b§l${s}`, '', { fadeInDuration: 0, stayDuration: 14, fadeOutDuration: 4 }); psnd(p, 'sys_tick', 1, 1); await wait(16); } psnd(p, 'cine_thunder', .6, 1.4); eff(p, 'speed', secs * 20, 1);
   c.path = R; const t0 = now(); let i = 0; while (i < R.length) { await wait(2); if (!c.ok()) return false; const left = secs - (now() - t0) / 20; if (left <= 0) { psnd(p, 'sys_deny'); c.msg('§cThe storm was faster', 60); return false; } const z = R[i], y = yawOf(sub(z, p.location)); if (now() % 4 < 2) { ring(z, true, y); if (R[i + 1]) ring(R[i + 1], false, yawOf(sub(R[i + 1], z))); dotline(c.dim, [.5, .8, 1], up(z, -1), up(z, 9), 1.6); } if (dist(up(p.location, 1), z) < 2.7) { i++; flash(c.dim, z, 4, [.6, .85, 1]); snd(c.dim, 'hit_thunder', z, .7, 1 + i * .08); } c.msg(`${g('warn')} §f${left.toFixed(1)}s  §b${i}/${n}`, 6); } wave(c.dim, 'thunder', p.location, 14); return true;
 });
 /** Stay within a condition for a while. cond(p) is checked twice a second; breaking it starts again. */
@@ -42,7 +42,7 @@ export const escort = (p, o) => activity(p, 'escort', async c => {
   for (let i = 0; i < 4800; i++) {
     await wait(2); if (!c.ok()) return false; if (!s.isValid) return false; const dp = dist2(p.location, q), dg = dist2(q, goal); if (dg < 3.2) break; const target = dist2(p.location, goal) < dg + 2 ? p.location : goal;
     if (dp < 9 && dp > 1.6) { const d = flat(sub(target, q)); const z = groundAt(c.dim, up(add(q, d, .26), 1.6), 6); q = Math.abs(z.y - q.y) < 2.2 ? z : V(z.x, q.y, z.z); move(s, q, yawOf(d)); if (i % 12 === 0) anim(s, 'g.walk'); wt = 0; } else if (dp >= 9) { if (wt++ % 60 === 20) { c.msg('§7It has stopped. It is waiting for you.', 50); anim(s, 'g.look'); } if (dp > 46) return false; }
-    if (i % 5 === 0) part(c.dim, 'soulmote', up(q, 1), { color: [.7, .95, 1] }); const pr = 1 - dg / D0; if (li < L.length && pr > (li + .5) / L.length) { p.sendMessage(`§8[§3Lost Soul§8] §f${L[li]}`); psnd(p, 'sys_tick', .5, 1.4); li++; }
+    if (i % 5 === 0) part(c.dim, 'soulmote', up(q, 1), { color: [.7, .95, 1] }); const pr = 1 - dg / D0; if (li < L.length && pr > (li + .5) / L.length) { tell(p, `§8[§3Lost Soul§8] §f${L[li]}`); psnd(p, 'sys_tick', .5, 1.4); li++; }
     if (now() > next && c.mobs.filter(alive).length < 3) { next = now() + 260; const z = groundAt(c.dim, up(polar(q, rnd(TAU), 9), 3), 10); part(c.dim, 'silence', up(z, 1)); safe(() => c.mobs.push(c.dim.spawnEntity('gs:hollow', z))); }
     for (const m of c.mobs) if (alive(m) && dist2(m.location, q) < 2) { q = add(q, flat(sub(q, goal)), 1.4); anim(s, 'g.stagger'); c.msg('§cThe spirit shrinks back', 30); snd(c.dim, 'hit_soul', q, .6); safe(() => m.applyKnockback({ x: rnd(-1, 1), z: rnd(-1, 1) }, .3)); }
     if (i % 40 === 0) c.msg(`${g('people')} ${bar(Math.max(0, pr), 1, 'be', 8)}`, 90);

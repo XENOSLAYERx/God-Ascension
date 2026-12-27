@@ -185,7 +185,10 @@
       "Geometry.storm",
       "Geometry.gatearch",
       "Geometry.hand",
-      "Geometry.shardrock"
+      "Geometry.shardrock",
+      "Geometry.plaza",
+      "Geometry.heaven",
+      "Geometry.dawnsky"
      ]
     },
     "textures": {
@@ -213,7 +216,10 @@
       "Texture.storm",
       "Texture.gatearch",
       "Texture.hand",
-      "Texture.shardrock"
+      "Texture.shardrock",
+      "Texture.plaza",
+      "Texture.heaven",
+      "Texture.dawnsky"
      ]
     }
    },

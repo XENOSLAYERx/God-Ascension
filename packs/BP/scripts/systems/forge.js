@@ -1,9 +1,9 @@
 // The Divine Forge: relics, rings and gear, with an animation at the anvil instead of a crafting grid.
-import { ActionFormData } from '@minecraft/server-ui';
+import { ActionFormData } from '../core/form.js';
 import { ItemStack } from '@minecraft/server';
 import { up, add, V, wait, burst, wave, flash, psnd, snd, fx, drop, resize, anim, groundAt } from '../core/util.js';
 import { data, run } from '../core/store.js';
-import { g, toast } from '../core/text.js';
+import { g, toast, tell } from '../core/text.js';
 import { show } from './cinematic.js';
 import { count, take, give, essence } from './progress.js';
 import { blv } from './realm.js';
@@ -19,7 +19,7 @@ const nice = i => ({ god_core: 'God Core', celestial_ingot: 'Celestial Ingot', s
 export async function forgeMenu(p) {
   const d = data(p), here = Math.max(1, blv(d, 'forge')); while (p.isValid) {
     const f = new ActionFormData().title(`${g('gear')} Divine Forge ${here > 1 ? '§b' + 'I'.repeat(here) : ''}`).body(`§7Essence: §b${Math.floor(d.essence)}\n§8Shards can be melted into Essence here.`); f.button(`Melt shards into Essence\n§8You carry ${count(p, 'essence_shard')}`, 'textures/gs/ui/authority'); const can = x => x[2] <= here && d.essence >= x[3] && Object.entries(x[4]).every(([k, n]) => count(p, k) >= n);
-    for (const x of FORGE) f.button(`${x[2] > here ? '§8' + g('lock') : can(x) ? '§a' : '§7'}${x[1]}\n§8${x[2] > here ? `Forge level ${x[2]}` : `${x[3]} Essence, ${Object.values(x[4]).reduce((a, b) => a + b, 0)} materials`}`, `textures/gs/items/${x[0]}`); const r = await show(p, f); if (r.canceled) return; if (r.selection === 0) { const n = count(p, 'essence_shard'); if (n && take(p, 'essence_shard', n)) { essence(p, n); psnd(p, 'sys_rare', .7); p.sendMessage(`§b+${n} Essence`); } else psnd(p, 'sys_deny', .5); continue; }
+    for (const x of FORGE) f.button(`${x[2] > here ? '§8' + g('lock') : can(x) ? '§a' : '§7'}${x[1]}\n§8${x[2] > here ? `Forge level ${x[2]}` : `${x[3]} Essence, ${Object.values(x[4]).reduce((a, b) => a + b, 0)} materials`}`, `textures/gs/items/${x[0]}`); const r = await show(p, f); if (r.canceled) return; if (r.selection === 0) { const n = count(p, 'essence_shard'); if (n && take(p, 'essence_shard', n)) { essence(p, n); psnd(p, 'sys_rare', .7); tell(p, `§b+${n} Essence`); } else psnd(p, 'sys_deny', .5); continue; }
     const x = FORGE[r.selection - 1], ok = can(x), q = await show(p, new ActionFormData().title(`${g('gear')} ${x[1]}`).body(`§f${x[5]}\n\n${d.essence >= x[3] ? '§a' : '§c'}${x[3]} Essence\n${Object.entries(x[4]).map(([k, n]) => `${count(p, k) >= n ? '§a' : '§c'}${nice(k)}  ${count(p, k)}/${n}`).join('\n')}\n`).button(ok ? '§lForge it' : '§8You lack something').button('Back')); if (q.selection !== 0 || !ok || !can(x)) continue; for (const [k, n] of Object.entries(x[4])) take(p, k, n); essence(p, -x[3]); await smith(p, d.auth ?? 'fire'); if (!p.isValid) return; give(p, x[0], x[6] ?? 1); toast(p, 'rare', x[1], `§7${x[5]}`); return;
   }
 }

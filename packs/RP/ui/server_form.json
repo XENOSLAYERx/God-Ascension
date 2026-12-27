@@ -1,0 +1,1505 @@
+{
+  "namespace": "server_form",
+  "long_form": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_name": "#title_text"
+        }
+      },
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_type": "view",
+          "source_property_name": "((#title_text - 'gs_l') = #title_text)",
+          "target_property_name": "#visible"
+        }
+      }
+    ]
+  },
+  "custom_form": {
+    "modifications": [
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_name": "#title_text"
+        }
+      },
+      {
+        "array_name": "bindings",
+        "operation": "insert_back",
+        "value": {
+          "binding_type": "view",
+          "source_property_name": "((#title_text - 'gs_l') = #title_text)",
+          "target_property_name": "#visible"
+        }
+      }
+    ]
+  },
+  "main_screen_content": {
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": {
+          "gs_form_area": {
+            "type": "panel",
+            "size": [
+              "100%",
+              "100%"
+            ],
+            "factory": {
+              "name": "server_form_factory",
+              "control_ids": {
+                "long_form": "@server_form.gs_long",
+                "custom_form": "@server_form.gs_custom"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "gs_row": {
+    "type": "panel",
+    "size": [
+      "100%",
+      31
+    ],
+    "controls": [
+      {
+        "press@common.button": {
+          "$pressed_button_name": "button.form_button_click",
+          "size": [
+            "100%",
+            29
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "bindings": [
+            {
+              "binding_type": "collection_details",
+              "binding_collection_name": "form_buttons"
+            }
+          ],
+          "controls": [
+            {
+              "default": {
+                "type": "image",
+                "texture": "textures/gs/ui/gs_btn",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
+              "hover": {
+                "type": "image",
+                "texture": "textures/gs/ui/gs_btnh",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
+              "pressed": {
+                "type": "image",
+                "texture": "textures/gs/ui/gs_btnp",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            }
+          ]
+        }
+      },
+      {
+        "face": {
+          "type": "stack_panel",
+          "orientation": "horizontal",
+          "size": [
+            "100%",
+            29
+          ],
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "layer": 6,
+          "controls": [
+            {
+              "edge": {
+                "type": "panel",
+                "size": [
+                  4,
+                  "100%"
+                ]
+              }
+            },
+            {
+              "icon_area": {
+                "type": "panel",
+                "size": [
+                  27,
+                  "100%"
+                ],
+                "bindings": [
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not (#texture = ''))",
+                    "target_property_name": "#visible",
+                    "source_control_name": "icon",
+                    "resolve_sibling_scope": true
+                  }
+                ],
+                "controls": [
+                  {
+                    "icon": {
+                      "type": "image",
+                      "size": [
+                        22,
+                        22
+                      ],
+                      "layer": 2,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_texture",
+                          "binding_name_override": "#texture",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_name": "#form_button_texture_file_system",
+                          "binding_name_override": "#texture_file_system",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(not ((#texture = '') or (#texture = 'loading')))",
+                          "target_property_name": "#visible"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "words": {
+                "type": "panel",
+                "size": [
+                  "fill",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "line": {
+                      "type": "label",
+                      "size": [
+                        "100% - 10px",
+                        "default"
+                      ],
+                      "text": "#form_button_text",
+                      "anchor_from": "left_middle",
+                      "anchor_to": "left_middle",
+                      "offset": [
+                        4,
+                        0
+                      ],
+                      "layer": 3,
+                      "text_alignment": "left",
+                      "localize": false,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#form_button_text",
+                          "binding_type": "collection",
+                          "binding_collection_name": "form_buttons"
+                        }
+                      ],
+                      "font_type": "smooth"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "gs_rows": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "factory": {
+      "name": "buttons",
+      "control_ids": {
+        "button": "@server_form.gs_row",
+        "label": "@server_form.dynamic_label",
+        "header": "@server_form.dynamic_header",
+        "divider": "@settings_common.option_group_section_divider"
+      }
+    },
+    "collection_name": "form_buttons",
+    "bindings": [
+      {
+        "binding_name": "#form_button_contents",
+        "binding_name_override": "#collection_length"
+      }
+    ]
+  },
+  "gs_text": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%c"
+    ],
+    "controls": [
+      {
+        "words": {
+          "type": "label",
+          "size": [
+            "100% - 8px",
+            "default"
+          ],
+          "text": "#form_text",
+          "anchor_from": "top_left",
+          "anchor_to": "top_left",
+          "offset": [
+            4,
+            2
+          ],
+          "layer": 5,
+          "text_alignment": "left",
+          "localize": false,
+          "color": [
+            1,
+            1,
+            1
+          ],
+          "shadow": true,
+          "font_type": "smooth",
+          "line_padding": 1
+        }
+      }
+    ]
+  },
+  "gs_list": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100% - 6px",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "rows@server_form.gs_rows": {}
+      }
+    ]
+  },
+  "gs_read": {
+    "type": "stack_panel",
+    "orientation": "vertical",
+    "size": [
+      "100% - 6px",
+      "100%c"
+    ],
+    "anchor_from": "top_left",
+    "anchor_to": "top_left",
+    "controls": [
+      {
+        "words@server_form.gs_text": {}
+      },
+      {
+        "gap": {
+          "type": "panel",
+          "size": [
+            "100%",
+            8
+          ]
+        }
+      },
+      {
+        "rows@server_form.gs_rows": {}
+      }
+    ]
+  },
+  "gs_long": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 6,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#title_text - 'gs_l') = #title_text))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "dim": {
+          "type": "image",
+          "texture": "textures/gs/ui/gs_dim",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0,
+          "keep_ratio": false,
+          "bilinear": true
+        }
+      },
+      {
+        "page": {
+          "type": "panel",
+          "size": [
+            "94%",
+            "94%"
+          ],
+          "max_size": [
+            440,
+            236
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "frame": {
+                "type": "image",
+                "texture": "textures/gs/ui/gs_panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
+              "close@common.close_button": {
+                "layer": 20,
+                "$close_button_offset": [
+                  -7,
+                  7
+                ]
+              }
+            },
+            {
+              "heading": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "art": {
+                      "type": "image",
+                      "size": [
+                        170,
+                        34
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        5
+                      ],
+                      "layer": 3,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.14s' * #title_text)) - ('%.7s' * #title_text))))",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(((not ((#title_text - 'gs_lh') = #title_text)) or (not ((#title_text - 'gs_ll') = #title_text))) or ((not ((#title_text - 'gs_lw') = #title_text)) or (not ((#title_text - 'gs_lr') = #title_text))))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "heading_words": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "words": {
+                      "type": "label",
+                      "size": [
+                        "80%",
+                        "default"
+                      ],
+                      "text": "#text",
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        12
+                      ],
+                      "layer": 5,
+                      "text_alignment": "center",
+                      "localize": false,
+                      "color": [
+                        1,
+                        0.88,
+                        0.5
+                      ],
+                      "shadow": true,
+                      "font_type": "MinecraftTen",
+                      "font_scale_factor": 1.4,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "target_property_name": "#text"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#title_text - 'gs_ll') = #title_text)) or ((not ((#title_text - 'gs_lw') = #title_text)) or (not ((#title_text - 'gs_lr') = #title_text))))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "home": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "side": {
+                      "type": "panel",
+                      "size": [
+                        "38%",
+                        "100% - 52px"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        9,
+                        42
+                      ],
+                      "controls": [
+                        {
+                          "glass": {
+                            "type": "image",
+                            "texture": "textures/gs/ui/gs_inset",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 0,
+                            "keep_ratio": false,
+                            "bilinear": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "face": {
+                      "type": "image",
+                      "size": [
+                        58,
+                        58
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        15,
+                        48
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))))",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "who": {
+                      "type": "panel",
+                      "size": [
+                        "38% - 74px",
+                        58
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        78,
+                        48
+                      ],
+                      "controls": [
+                        {
+                          "line": {
+                            "type": "label",
+                            "size": [
+                              "100%",
+                              "default"
+                            ],
+                            "text": "#text",
+                            "anchor_from": "left_middle",
+                            "anchor_to": "left_middle",
+                            "offset": [
+                              0,
+                              0
+                            ],
+                            "layer": 6,
+                            "text_alignment": "left",
+                            "localize": false,
+                            "color": [
+                              1,
+                              1,
+                              1
+                            ],
+                            "shadow": true,
+                            "font_type": "smooth",
+                            "bindings": [
+                              {
+                                "binding_name": "#title_text"
+                              },
+                              {
+                                "binding_type": "view",
+                                "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                                "target_property_name": "#text"
+                              }
+                            ]
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "level": {
+                      "type": "image",
+                      "size": [
+                        "38% - 14px",
+                        7
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        16,
+                        111
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.35s' * #title_text)) - ('%.28s' * #title_text))))",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "energy": {
+                      "type": "image",
+                      "size": [
+                        "38% - 14px",
+                        10
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        16,
+                        121
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.28s' * #title_text)) - ('%.21s' * #title_text))))",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "words@common.scrolling_panel": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        13,
+                        135
+                      ],
+                      "size": [
+                        "38% - 8px",
+                        "100% - 144px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_text",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  },
+                  {
+                    "rows@common.scrolling_panel": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -10,
+                        43
+                      ],
+                      "size": [
+                        "62% - 28px",
+                        "100% - 53px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_list",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_lh') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "list": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "side": {
+                      "type": "panel",
+                      "size": [
+                        "38%",
+                        "100% - 52px"
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        9,
+                        42
+                      ],
+                      "controls": [
+                        {
+                          "glass": {
+                            "type": "image",
+                            "texture": "textures/gs/ui/gs_inset",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 0,
+                            "keep_ratio": false,
+                            "bilinear": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "words@common.scrolling_panel": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        13,
+                        47
+                      ],
+                      "size": [
+                        "38% - 8px",
+                        "100% - 60px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_text",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  },
+                  {
+                    "rows@common.scrolling_panel": {
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -10,
+                        43
+                      ],
+                      "size": [
+                        "62% - 28px",
+                        "100% - 53px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_list",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_ll') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "wide": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "rows@common.scrolling_panel": {
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        43
+                      ],
+                      "size": [
+                        "100% - 60px",
+                        "100% - 53px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_list",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_lw') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "read": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "side": {
+                      "type": "panel",
+                      "size": [
+                        "100% - 40px",
+                        "100% - 53px"
+                      ],
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        43
+                      ],
+                      "controls": [
+                        {
+                          "glass": {
+                            "type": "image",
+                            "texture": "textures/gs/ui/gs_inset",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 0,
+                            "keep_ratio": false,
+                            "bilinear": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "words@common.scrolling_panel": {
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        48
+                      ],
+                      "size": [
+                        "100% - 52px",
+                        "100% - 63px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_read",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_lr') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "talk": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "side": {
+                      "type": "panel",
+                      "size": [
+                        "100% - 86px",
+                        84
+                      ],
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        76,
+                        9
+                      ],
+                      "controls": [
+                        {
+                          "glass": {
+                            "type": "image",
+                            "texture": "textures/gs/ui/gs_inset",
+                            "size": [
+                              "100%",
+                              "100%"
+                            ],
+                            "layer": 0,
+                            "keep_ratio": false,
+                            "bilinear": true
+                          }
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "face": {
+                      "type": "image",
+                      "size": [
+                        74,
+                        74
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        8,
+                        13
+                      ],
+                      "layer": 5,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))))",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "words@common.scrolling_panel": {
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        81,
+                        30
+                      ],
+                      "size": [
+                        "100% - 96px",
+                        60
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_text",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  },
+                  {
+                    "rows@common.scrolling_panel": {
+                      "anchor_from": "top_middle",
+                      "anchor_to": "top_middle",
+                      "offset": [
+                        0,
+                        97
+                      ],
+                      "size": [
+                        "100% - 24px",
+                        "100% - 107px"
+                      ],
+                      "$show_background": false,
+                      "$scrolling_content": "server_form.gs_list",
+                      "$scroll_size": [
+                        4,
+                        "100% - 4px"
+                      ],
+                      "$scrolling_pane_size": [
+                        "100%",
+                        "100%"
+                      ],
+                      "$scrolling_pane_offset": [
+                        0,
+                        0
+                      ],
+                      "$scroll_bar_right_padding_size": [
+                        0,
+                        0
+                      ],
+                      "layer": 4
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "((not ((#title_text - 'gs_lt') = #title_text)) or (not ((#title_text - 'gs_lu') = #title_text)))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "plate": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "name": {
+                      "type": "image",
+                      "size": [
+                        120,
+                        18
+                      ],
+                      "texture": "#texture",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        82,
+                        12
+                      ],
+                      "layer": 6,
+                      "keep_ratio": false,
+                      "bilinear": true,
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(('textures/gs/ui/' + ((('%.21s' * #title_text)) - ('%.14s' * #title_text))) + 'n')",
+                          "target_property_name": "#texture"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "words": {
+                      "type": "label",
+                      "size": [
+                        "100% - 230px",
+                        "default"
+                      ],
+                      "text": "#text",
+                      "anchor_from": "top_right",
+                      "anchor_to": "top_right",
+                      "offset": [
+                        -28,
+                        16
+                      ],
+                      "layer": 6,
+                      "text_alignment": "right",
+                      "localize": false,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": true,
+                      "font_type": "smooth",
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "target_property_name": "#text"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_lt') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            },
+            {
+              "label": {
+                "type": "panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "controls": [
+                  {
+                    "words": {
+                      "type": "label",
+                      "size": [
+                        "100% - 110px",
+                        "default"
+                      ],
+                      "text": "#text",
+                      "anchor_from": "top_left",
+                      "anchor_to": "top_left",
+                      "offset": [
+                        84,
+                        15
+                      ],
+                      "layer": 6,
+                      "text_alignment": "left",
+                      "localize": false,
+                      "color": [
+                        1,
+                        1,
+                        1
+                      ],
+                      "shadow": true,
+                      "font_type": "MinecraftTen",
+                      "bindings": [
+                        {
+                          "binding_name": "#title_text"
+                        },
+                        {
+                          "binding_type": "view",
+                          "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                          "target_property_name": "#text"
+                        }
+                      ]
+                    }
+                  }
+                ],
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(not ((#title_text - 'gs_lu') = #title_text))",
+                    "target_property_name": "#visible"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "gs_custom": {
+    "type": "panel",
+    "size": [
+      "100%",
+      "100%"
+    ],
+    "layer": 6,
+    "bindings": [
+      {
+        "binding_name": "#title_text"
+      },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#title_text - 'gs_l') = #title_text))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "dim": {
+          "type": "image",
+          "texture": "textures/gs/ui/gs_dim",
+          "size": [
+            "100%",
+            "100%"
+          ],
+          "layer": 0,
+          "keep_ratio": false,
+          "bilinear": true
+        }
+      },
+      {
+        "page": {
+          "type": "panel",
+          "size": [
+            280,
+            150
+          ],
+          "layer": 2,
+          "controls": [
+            {
+              "frame": {
+                "type": "image",
+                "texture": "textures/gs/ui/gs_panel",
+                "size": [
+                  "100%",
+                  "100%"
+                ],
+                "layer": 0,
+                "keep_ratio": false,
+                "bilinear": true
+              }
+            },
+            {
+              "close@common.close_button": {
+                "layer": 20,
+                "$close_button_offset": [
+                  -7,
+                  7
+                ]
+              }
+            },
+            {
+              "art": {
+                "type": "image",
+                "size": [
+                  170,
+                  34
+                ],
+                "texture": "#texture",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  0,
+                  5
+                ],
+                "layer": 3,
+                "keep_ratio": false,
+                "bilinear": true,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(('textures/gs/ui/' + ((('%.14s' * #title_text)) - ('%.7s' * #title_text))))",
+                    "target_property_name": "#texture"
+                  }
+                ]
+              }
+            },
+            {
+              "words": {
+                "type": "label",
+                "size": [
+                  "80%",
+                  "default"
+                ],
+                "text": "#text",
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  0,
+                  12
+                ],
+                "layer": 5,
+                "text_alignment": "center",
+                "localize": false,
+                "color": [
+                  1,
+                  0.88,
+                  0.5
+                ],
+                "shadow": true,
+                "font_type": "MinecraftTen",
+                "font_scale_factor": 1.4,
+                "bindings": [
+                  {
+                    "binding_name": "#title_text"
+                  },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#title_text - ('%.35s' * #title_text))",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            },
+            {
+              "fields@common.scrolling_panel": {
+                "anchor_from": "top_middle",
+                "anchor_to": "top_middle",
+                "offset": [
+                  0,
+                  44
+                ],
+                "size": [
+                  "100% - 32px",
+                  "100% - 56px"
+                ],
+                "$show_background": false,
+                "$scrolling_content": "server_form.custom_form_scrolling_content",
+                "$scroll_size": [
+                  4,
+                  "100% - 4px"
+                ],
+                "$scrolling_pane_size": [
+                  "100%",
+                  "100%"
+                ],
+                "$scrolling_pane_offset": [
+                  0,
+                  0
+                ],
+                "$scroll_bar_right_padding_size": [
+                  0,
+                  0
+                ],
+                "layer": 4
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

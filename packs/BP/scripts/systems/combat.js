@@ -3,7 +3,7 @@ import { world, system, TextPrimitive, EquipmentSlot, ItemStack } from '@minecra
 import { V, add, sub, mul, norm, flat, dist, dist2, dot, up, right, rnd, irnd, pick, clamp, now, go, wait, later, safe, log, alive, hp, mid, part, burst, trail, aura, wave, flash, ringb, dots, line, circle, snd, psnd, anim, fx, polar, TAU, bright, Cause } from '../core/util.js';
 import { impact, cut, struck, undone, echo, chunks, pillar, halo as haloAt, punch, light } from '../core/vfx.js';
 import { data, run, has, buff, buffv, touch } from '../core/store.js';
-import { remark, g } from '../core/text.js';
+import { remark, g, headline, tell } from '../core/text.js';
 import { AUTH } from '../data/content.js';
 import { RGB, BOSS_STATS } from '../data/gen.js';
 export const isP = e => e?.typeId === 'minecraft:player';
@@ -103,13 +103,13 @@ function procs(p, e, n, o) {
 /** Wrath: earned by fighting. When it is full, the next power begins an Overdrive by itself. */
 export function wrath(p, n) { const r = run(p), d = data(p); if (!d.auth || has(p, 'overdrive')) return; const w = r.wrath ?? 0; r.wrath = clamp(w + n, 0, 100); if (w < 100 && r.wrath >= 100) { psnd(p, 'energy_full', .8, .7); haloAt(p.dimension, d.auth, up(p.location, 1), 3); r.msg = { t: now() + 50, m: '§6§lYour wrath is full. §eCast anything.' }; } }
 export function overdrive(p, ticks = 240) {
-  const r = run(p), a = data(p).auth, dim = p.dimension; r.wrath = 0; buff(p, 'overdrive', ticks, 1); buff(p, 'might', ticks, .4); eff(p, 'speed', ticks, 1); impact(dim, a, p.location, 5, 2, { noscar: true }); snd(dim, 'boss_enrage', p.location, .6, 1.4); snd(dim, 'ult_charge', p.location, .7, 1.5); punch(p, 12); shakeNear(p, p.location, .4, .4); safe(() => p.onScreenDisplay.setTitle('§6§lOVERDRIVE', { subtitle: '§ePowers are free. Do not hold back.', fadeInDuration: 2, stayDuration: 26, fadeOutDuration: 10 })); area(p, p.location, 5, 6, { kb: 1.6, lift: .4 });
+  const r = run(p), a = data(p).auth, dim = p.dimension; r.wrath = 0; buff(p, 'overdrive', ticks, 1); buff(p, 'might', ticks, .4); eff(p, 'speed', ticks, 1); impact(dim, a, p.location, 5, 2, { noscar: true }); snd(dim, 'boss_enrage', p.location, .6, 1.4); snd(dim, 'ult_charge', p.location, .7, 1.5); punch(p, 12); shakeNear(p, p.location, .4, .4); safe(() => headline(p, '§6§lOVERDRIVE', '§ePowers are free. Do not hold back.', { fadeInDuration: 2, stayDuration: 26, fadeOutDuration: 10 })); area(p, p.location, 5, 6, { kb: 1.6, lift: .4 });
   go(async () => { for (let t = 0; t < ticks && p.isValid; t += 6) { aura(p.dimension, a, up(p.location, 1)); if (t % 24 === 0) { haloAt(p.dimension, a, up(p.location, 1), 2.2); wave(p.dimension, a, p.location, 3); } await wait(6); } });
 }
 const CALL = { 3: ['§eTRIPLE', 1], 5: ['§6MASSACRE', 1.1], 8: ['§6§lDIVINE FURY', 1.2], 12: ['§c§lCATACLYSM', 1.3], 20: ['§d§lGOD AMONG MORTALS', 1.5] };
 export const slain = []; // called with every kill: (p, e, streak)
 export function onKill(p, e) {
-  const d = data(p), r = run(p), a = d.auth; d.stats.kills++; r.streak = (r.streakT ?? 0) > now() ? (r.streak ?? 0) + 1 : 1; r.streakT = now() + 130; wrath(p, 7); if (a) { const h = hp(e)?.effectiveMax ?? 10; undone(p.dimension, a, e.location, h > 60); energy(p, 2); } const call = CALL[r.streak]; if (call) { r.msg = { t: now() + 40, m: `${call[0]} §r§f×${r.streak}` }; psnd(p, 'crit', .7, call[1]); if (r.streak >= 5) safe(() => p.onScreenDisplay.setTitle(' ', { subtitle: `${call[0]} §r§f×${r.streak}`, fadeInDuration: 1, stayDuration: 20, fadeOutDuration: 8 })); } slain.forEach(f => safe(() => f(p, e, r.streak))); if (r.streak === 8) remark(p, 'streak'); else if (hp(e)?.effectiveMax > 90) remark(p, 'bigkill'); else if (Math.random() < .06) remark(p, 'kill');
+  const d = data(p), r = run(p), a = d.auth; d.stats.kills++; r.streak = (r.streakT ?? 0) > now() ? (r.streak ?? 0) + 1 : 1; r.streakT = now() + 130; wrath(p, 7); if (a) { const h = hp(e)?.effectiveMax ?? 10; undone(p.dimension, a, e.location, h > 60); energy(p, 2); } const call = CALL[r.streak]; if (call) { r.msg = { t: now() + 40, m: `${call[0]} §r§f×${r.streak}` }; psnd(p, 'crit', .7, call[1]); if (r.streak >= 5) safe(() => headline(p, ' ', `${call[0]} §r§f×${r.streak}`, { fadeInDuration: 1, stayDuration: 20, fadeOutDuration: 8 })); } slain.forEach(f => safe(() => f(p, e, r.streak))); if (r.streak === 8) remark(p, 'streak'); else if (hp(e)?.effectiveMax > 90) remark(p, 'bigkill'); else if (Math.random() < .06) remark(p, 'kill');
   if (a === 'war' && evo(p, 0)) for (const b of ['might', 'taunt', 'banner']) if (has(p, b)) r.buff[b].until += 40; if (a === 'darkness' && evo(p, 0) && (ts(e)?.silent ?? 0) > now()) delete r.cd.darkness_embrace;
 }
 /** Reaper's Tithe reacts to every death nearby, not only the player's kills. */
@@ -145,9 +145,9 @@ function wardBreak(p) { const r = run(p); r.ward = 0; if (authOf(p) === 'light' 
 /** Effects that refuse death, in order. Each has its own long recharge. */
 function cheat(p, r, d, t) {
   if (has(p, 'door')) return () => { hp(p).setCurrentValue(1); aura(p.dimension, 'death', up(p.location, 1)); };
-  if (has(p, 'mercy')) { delete r.buff.mercy; return () => { heal(p, 8); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; p.sendMessage('§2Someone held a door shut. §7"Not through here. Not today."'); }; }
-  if (d.auth === 'fate' && (r.last.fate ?? -1e9) + 3600 < t) { r.last.fate = t; return () => { heal(p, 6); circle(p.dimension, 'fate_burst', p.location, 1.2, 8, 1); psnd(p, 'cast_fate'); r.iframe = now() + 20; p.sendMessage('§dA thread that should have been cut was not.'); }; }
-  if (carry(p, 'lantern_mourne') && (r.last.lantern ?? -1e9) + 12000 < t) { r.last.lantern = t; return () => { heal(p, 14); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; p.sendMessage('§2Mourne\'s lantern gutters. §7"Not tonight."'); }; }
+  if (has(p, 'mercy')) { delete r.buff.mercy; return () => { heal(p, 8); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; tell(p, '§2Someone held a door shut. §7"Not through here. Not today."'); }; }
+  if (d.auth === 'fate' && (r.last.fate ?? -1e9) + 3600 < t) { r.last.fate = t; return () => { heal(p, 6); circle(p.dimension, 'fate_burst', p.location, 1.2, 8, 1); psnd(p, 'cast_fate'); r.iframe = now() + 20; tell(p, '§dA thread that should have been cut was not.'); }; }
+  if (carry(p, 'lantern_mourne') && (r.last.lantern ?? -1e9) + 12000 < t) { r.last.lantern = t; return () => { heal(p, 14); burst(p.dimension, 'death', up(p.location, 1), 3, .6); snd(p.dimension, 'cine_bell', p.location, .8); r.iframe = now() + 40; tell(p, '§2Mourne\'s lantern gutters. §7"Not tonight."'); }; }
 }
 // Melee --------------------------------------------------------------------------------------
 const WEAPON = /^gs:(weapon_|divine_focus|celestial_blade|silence_edge|novice_staff|celestial_staff)/;

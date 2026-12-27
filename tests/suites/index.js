@@ -11,9 +11,8 @@ export async function until(f, t = 400, s = 4) { for (let i = 0; i < t; i += s) 
 export async function player(name = 'Tester', x = 0, z = 0) { try { ov().runCommand(`tickingarea add circle ${x} 0 ${z} 4 t_${name}`); } catch { } await until(() => ov().isChunkLoaded({ x, y: 64, z }), 600); await wait(20); const y = ov().getTopmostBlock({ x, z }).location.y + 1; har('spawn', { name, x, y, z }); const p = await until(() => world.getAllPlayers().find(q => q.name === name), 200); if (!p) throw new Error('no player ' + name); await until(() => p.isOnGround || p.isInWater, 200); return p; }
 // Forms are answered by a queue of choices or by a function; everything shown is recorded.
 export const forms = []; export let answer = () => 0; export const setAnswer = f => { answer = f; };
-io.show = async (p, form) => { await wait(2); forms.push(form); const a = answer(p, form); return a === null || a === undefined ? { canceled: true } : typeof a === 'object' ? { canceled: false, ...a } : { canceled: false, selection: a }; };
-import { ActionFormData } from '@minecraft/server-ui';
-const A = ActionFormData.prototype; for (const [m, f] of [['title', (o, t) => { o.gsTitle = String(t); }], ['body', (o, t) => { o.gsBody = String(t); }], ['button', (o, t) => { (o.gsButtons ??= []).push(String(t)); }]]) { const old = A[m]; try { A[m] = function (...a) { f(this, ...a); return old.apply(this, a); }; } catch (e) { L('patch ' + e); } }
+io.show = async (p, form) => { await wait(2); forms.push(form); form.build(p); { const t = form.tags && drawn(p) ? form.tags() : ''; if (t && !/^gs_l[hlwtur]__(gs_c\d{3}|gs_wxx_)(gs_d\d\d_|gs_wxx_)(gs_h\d\d_|gs_wxx_)(gs_x\d\d_|gs_wxx_)/.test(t)) ok(false, 'menu tags ' + t); } const a = answer(p, form); return a === null || a === undefined ? { canceled: true } : typeof a === 'object' ? { canceled: false, ...a } : { canceled: false, selection: a }; };
+import { drawn } from '../core/text.js';
 const T = {}; for (const s of SUITES) T[s] = () => import(`./${s}.js`);
 world.afterEvents.worldLoad.subscribe(() => system.runTimeout(async () => {
   for (const c of ['gamerule domobspawning false', 'gamerule dodaylightcycle false', 'time set noon', 'weather clear 999999', 'difficulty easy']) try { ov().runCommand(c); } catch (e) { L(c + ' ' + e); }

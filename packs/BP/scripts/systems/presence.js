@@ -3,7 +3,7 @@ import { V, add, sub, mul, up, flat, norm, dist, dist2, rnd, clamp, now, later, 
 import { data, run, has, buff } from '../core/store.js';
 import { impact, punch, light, echo, swirl, halo, glow, crack, mote, spark, blast, pillar, smoke } from '../core/vfx.js';
 import { foes, area, energy, eff, shakeNear, shove, isBoss, ts, wrath, heal } from './combat.js';
-import { remark } from '../core/text.js';
+import { remark, tell } from '../core/text.js';
 export const landed = []; // (p, height): after every meteor landing
 const ok = p => { const r = run(p), d = data(p); return d.awake && d.auth && d.rank >= 3 && !r.scene && p.getGameMode() !== 'Spectator'; };
 /** Sneak and jump: a leap over houses. Higher ranks leap higher. */
@@ -41,5 +41,5 @@ export function pressure(p) {
     if (isBoss(e)) continue; const m = ts(e, 1), hp = safe(() => e.getComponent('minecraft:health').effectiveMax) ?? 99; if (hp > most || (m.awe ?? 0) > now()) continue; m.awe = now() + 240; n++;
     eff(e, 'slowness', 34, 6); eff(e, 'weakness', 80, 1); anim(e, 'g.crushed'); const g = e.location; part(e.dimension, a + '_crack', groundAt(e.dimension, up(g, .4), 3), { radius: 1.1, life: 2 }); part(e.dimension, 'dustpuff', up(g, .2), { n: 4, radius: .6, color: [.72, .67, .62] }); glow(e.dimension, a, up(g, 1), 1.1, .5);
   }
-  if (n) { snd(p.dimension, 'god_press', p.location, .55, rnd(.95, 1.1)); wave(p.dimension, a, up(p.location, .1), R); if (!d.seen.press) { d.seen.press = 1; p.sendMessage('§7Weak things kneel when you come close. They cannot help it.'); } }
+  if (n) { snd(p.dimension, 'god_press', p.location, .55, rnd(.95, 1.1)); wave(p.dimension, a, up(p.location, .1), R); if (!d.seen.press) { d.seen.press = 1; tell(p, '§7Weak things kneel when you come close. They cannot help it.'); } }
 }

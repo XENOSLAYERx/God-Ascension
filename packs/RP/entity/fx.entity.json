@@ -30,7 +30,10 @@
     "storm": "textures/gs/entity/fx_storm",
     "gatearch": "textures/gs/entity/fx_gatearch",
     "hand": "textures/gs/entity/fx_hand",
-    "shardrock": "textures/gs/entity/fx_shardrock"
+    "shardrock": "textures/gs/entity/fx_shardrock",
+    "plaza": "textures/gs/entity/fx_plaza",
+    "heaven": "textures/gs/entity/fx_heaven",
+    "dawnsky": "textures/gs/entity/fx_dawnsky"
    },
    "geometry": {
     "spear": "geometry.gs.fx_spear",
@@ -56,7 +59,10 @@
     "storm": "geometry.gs.fx_storm",
     "gatearch": "geometry.gs.fx_gatearch",
     "hand": "geometry.gs.fx_hand",
-    "shardrock": "geometry.gs.fx_shardrock"
+    "shardrock": "geometry.gs.fx_shardrock",
+    "plaza": "geometry.gs.fx_plaza",
+    "heaven": "geometry.gs.fx_heaven",
+    "dawnsky": "geometry.gs.fx_dawnsky"
    },
    "animations": {
     "spin": "animation.gs.fx.spin",
