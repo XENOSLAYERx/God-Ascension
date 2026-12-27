@@ -84,7 +84,7 @@ const SET = {
   'Effects': ['transform', 'Lower these if the phone is slow', [['fx', 'Effects', 'Lower this if the phone is slow', [2, 1, 0], ['Full', 'Light', 'Minimal']], ['react', 'Powers scar the ground', 'It heals by itself']]],
   'Sound': ['talk', 'Music, and the System itself', [['music', 'Music', 'In cinematics and boss fights'], ['voice', 'The System talks', 'Remarks while you play']]],
   'Movement': ['travel', 'Flying, leaping, running', [['fly', 'Double jump to fly', 'From the rank of God'], ['leap', 'Sneak and jump to leap', 'From the rank of Demigod'], ['haste', 'Divine speed', 'When you keep sprinting']]],
-  'People': ['followers', 'Believers, monsters, other players', [['crowd', 'People praise you', 'And pilgrims come to visit'], ['press', 'Weak monsters kneel', 'When you come near'], ['pvp', 'Fights with other players', 'Your powers can hurt them']]],
+  'People': ['followers', 'Believers, monsters, other players', [['crowd', 'People praise you', 'And pilgrims come to visit'], ['press', 'Weak monsters kneel', 'When you come near'], ['events', 'World events', 'Falling stars, duels, raids'], ['pvp', 'Fights with other players', 'Your powers can hurt them']]],
 };
 export async function settings(p) {
   const S = data(p).set, save = () => { touch(p); flush(p); return true; };

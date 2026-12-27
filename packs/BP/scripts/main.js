@@ -20,6 +20,7 @@ import { onTouch, beacon, unmark } from './systems/sites.js';
 import { stopActivity } from './systems/activity.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
+import { eventTick } from './systems/events.js';
 import { charge, council, hornKit } from './systems/army.js';
 import { strayFollower, enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, regroup, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
 import { menu } from './systems/ui.js';
@@ -95,5 +96,5 @@ system.runInterval(() => {
   if (T % 2 === 0) each(p => { const r = run(p); if (T % 10 === 0 || r.heldS !== p.selectedSlotIndex) { r.heldS = p.selectedSlotIndex; r.held = mainhand(p); r.casterHeld = caster(r.held); } hud(p); pumpToasts(p); });
   if (T % 5 === 0) each(p => formTick(p, T)); if (T % 10 === 0) { each(p => { if (alive(p)) { passives(p, T); beacon(p, T); } realmSafety(p); arenaSafety(p); }); reapFx(); }
   if (T % 10 === 5) each(sideTick); if (T % 20 === 15) each(p => { if (alive(p) && !inScene(p)) { pressure(p); worshipTick(p); } }); if (T % 20 === 3) each(p => { if (alive(p)) storyTick(p); }); if (T % 20 === 7) each(p => { echoTick(p); marchTick(p); }); if (T % 20 === 11) flushAll(); if (T % 40 === 13) each(lifeTick); if (T % 100 === 17) each(p => { realmTick(p); incTick(p); vitals(p); if (!inScene(p) && !run(p).act && !fightOf(p)) { kit(p); hornKit(p); } }); if (T % 200 === 19) { sweepMarks(); safe(() => sweepBridges(world, false)); safe(healTick); safe(quality); }
-  if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
+  if (T % 1200 === 600) each(p => { const r = run(p), d = data(p); if (d.awake && !fightOf(p) && !inScene(p)) remark(p, 'idle', 7000); safe(() => eventTick(p)); const n = r.visitT ??= now() + 12000 + Math.random() * 12000; if (now() > n) { r.visitT = now() + 18000 + Math.random() * 14000; go(() => visit(p)); } });
 }, 1);
