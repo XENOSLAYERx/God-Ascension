@@ -33,5 +33,6 @@ def pack():
 if __name__ == '__main__':
     t = time.time(); a = sys.argv[1:]
     if not a or 'build' in a: build()
+    if 'structs' in a: structs.build(); bp.worldgen()
     if not a or 'pack' in a: pack()
     print(f'{time.time()-t:.1f}s')

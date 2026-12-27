@@ -24,6 +24,45 @@
  "gs:celestial_lamp": {
   "sound": "glass"
  },
+ "gs:void_lamp": {
+  "sound": "glass"
+ },
+ "gs:ember_lamp": {
+  "sound": "glass"
+ },
+ "gs:town_heart": {
+  "sound": "stone"
+ },
+ "gs:soul_altar": {
+  "sound": "stone"
+ },
+ "gs:dungeon_gate": {
+  "sound": "stone"
+ },
+ "gs:rift_core": {
+  "sound": "stone"
+ },
+ "gs:dungeon_seal": {
+  "sound": "glass"
+ },
+ "gs:sky_glass": {
+  "sound": "glass"
+ },
+ "gs:tide_crystal": {
+  "sound": "stone"
+ },
+ "gs:ember_crystal": {
+  "sound": "stone"
+ },
+ "gs:hour_crystal": {
+  "sound": "stone"
+ },
+ "gs:grave_crystal": {
+  "sound": "stone"
+ },
+ "gs:titan_crystal": {
+  "sound": "stone"
+ },
  "gs:divine_altar": {
   "sound": "stone"
  },

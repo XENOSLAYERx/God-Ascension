@@ -1,6 +1,6 @@
 """Single source of truth for content shared by the asset generators and the scripts.
 `export_js()` writes packs/BP/scripts/data/content.js."""
-VERSION = (2, 2, 1)
+VERSION = (3, 0, 0)
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BP, RP = f'{ROOT}/packs/BP', f'{ROOT}/packs/RP'
@@ -216,8 +216,14 @@ MATERIALS = {
  'celestial_ingot': ('Celestial Ingot', 'ingot', '#ffe9a8', 'Metal that remembers being a star.'),
  'silence_fragment': ('Silence Fragment', 'fragment', '#8a5cc0', 'It makes no sound when dropped.'),
  'god_core': ('God Core', 'core', '#ff9ad0', 'The still-beating authority of a fallen god.'),
+ 'tide_pearl': ('Tide Pearl', 'pearl', '#7fe8ff', 'From the sea above the clouds. It is always a little wet.'),
+ 'living_ember': ('Living Ember', 'ember_', '#ff9a3c', 'It has been burning since before there was wood.'),
+ 'still_second': ('Still Second', 'second', '#ffe48a', 'One second, removed from its hour. Do not drop it.'),
+ 'grave_ash': ('Grave Ash', 'ash', '#8affc0', 'What is left when somebody finally lets go.'),
+ 'titan_bone': ('Titan Bone', 'titanbone', '#ffd98a', 'Heavier than it should be. It remembers walking.'),
  'starsilk': ('Starsilk', 'silk', '#c8d0ff', 'Thread from Ysmere\'s abandoned loom.'),
 }
+WORLD_ORE = {'tide_crystal': 'tide_pearl', 'ember_crystal': 'living_ember', 'hour_crystal': 'still_second', 'grave_crystal': 'grave_ash', 'titan_crystal': 'titan_bone'}
 RELICS = {
  'system_interface': ('Divine System', 'interface', '#7fe3ff', 'Use: open the Divine System.', 1),
  'divine_focus': ('Divine Focus', 'focus', '#ffe9a8', 'Use: cast. Sneak + Use: next ability. Attack: divine strikes.', 1),

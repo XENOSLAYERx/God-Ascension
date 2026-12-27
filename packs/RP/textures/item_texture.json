@@ -398,6 +398,21 @@
   "gs_god_core": {
    "textures": "textures/gs/items/god_core"
   },
+  "gs_tide_pearl": {
+   "textures": "textures/gs/items/tide_pearl"
+  },
+  "gs_living_ember": {
+   "textures": "textures/gs/items/living_ember"
+  },
+  "gs_still_second": {
+   "textures": "textures/gs/items/still_second"
+  },
+  "gs_grave_ash": {
+   "textures": "textures/gs/items/grave_ash"
+  },
+  "gs_titan_bone": {
+   "textures": "textures/gs/items/titan_bone"
+  },
   "gs_starsilk": {
    "textures": "textures/gs/items/starsilk"
   },

@@ -1,0 +1,18 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:town_vale/start"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/center",
+     "projection": "rigid"
+    },
+    "weight": 1
+   }
+  ]
+ }
+}

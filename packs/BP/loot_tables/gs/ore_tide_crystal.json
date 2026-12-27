@@ -1,0 +1,1 @@
+{"pools":[{"rolls":{"min":1,"max":3},"entries":[{"type":"item","name":"gs:tide_pearl","weight":1,"functions":[{"function":"set_count","count":{"min":1,"max":1}}]}]}]}

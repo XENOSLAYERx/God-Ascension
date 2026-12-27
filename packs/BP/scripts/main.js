@@ -17,6 +17,7 @@ import { transform, revert, strip, formTick, jumpInput, flyTick, land, formed } 
 import { bossHurtBefore, bossDied, orphan, fightOf, sendBack, inArena, arenaSafety } from './systems/bosses.js';
 import { addXp, vitals, nametag, kit, need, give, count, take, ascend, grant, essence } from './systems/progress.js';
 import { onTouch, beacon, unmark } from './systems/sites.js';
+import { onHeart } from './systems/lights.js';
 import { stopActivity } from './systems/activity.js';
 import { storyTick, sideTick, echoTick, emit, onKillEvent, hidden, advance } from './systems/quests.js';
 import { talk, isPresent, visit } from './systems/gods.js';
@@ -27,7 +28,7 @@ import { menu } from './systems/ui.js';
 import { TABLETS } from './data/quests.js';
 
 system.beforeEvents.startup.subscribe(ev => {
-  ev.dimensionRegistry.registerCustomDimension(REALM); ev.blockComponentRegistry.registerCustomComponent('gs:touch', { onPlayerInteract: onTouch });
+  ev.dimensionRegistry.registerCustomDimension(REALM); ev.blockComponentRegistry.registerCustomComponent('gs:touch', { onPlayerInteract: onTouch }); ev.blockComponentRegistry.registerCustomComponent('gs:heart', { onTick: onHeart });
   const C = (name, description, f) => ev.customCommandRegistry.registerCommand({ name: 'gs:' + name, description, permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, o => { const p = o.sourceEntity; if (!isP(p)) return { status: CustomCommandStatus.Failure, message: 'Only a player can do that.' }; system.run(() => go(() => f(p))); return { status: CustomCommandStatus.Success }; });
   C('skip', 'Skip the current cinematic', p => { if (!skip(p)) p.sendMessage('§7Nothing is playing.'); }); C('menu', 'Open the Divine System', p => menu(p)); C('text', 'Switch between painted and plain text', p => { const S = data(p).set; S.text = S.text === 'plain' ? 'drawn' : 'plain'; touch(p); p.sendMessage(`§7Text and menus are now §f${S.text === 'plain' ? 'plain' : 'painted'}§7. Type §f/gs:text§7 to switch back.`); }); C('look', 'Show one model of each kind, to see whether your device draws them', p => look(p)); C('fix', 'Restore camera, controls and items if something looks stuck', p => fix(p, true));
 });

@@ -54,6 +54,48 @@
   },
   "gs_light_bridge": {
    "textures": "textures/gs/blocks/light_bridge"
+  },
+  "gs_void_lamp": {
+   "textures": "textures/gs/blocks/void_lamp"
+  },
+  "gs_ember_lamp": {
+   "textures": "textures/gs/blocks/ember_lamp"
+  },
+  "gs_town_heart": {
+   "textures": "textures/gs/blocks/town_heart"
+  },
+  "gs_soul_altar_top": {
+   "textures": "textures/gs/blocks/soul_altar_top"
+  },
+  "gs_soul_altar_side": {
+   "textures": "textures/gs/blocks/soul_altar_side"
+  },
+  "gs_dungeon_gate": {
+   "textures": "textures/gs/blocks/dungeon_gate"
+  },
+  "gs_rift_core": {
+   "textures": "textures/gs/blocks/rift_core"
+  },
+  "gs_dungeon_seal": {
+   "textures": "textures/gs/blocks/dungeon_seal"
+  },
+  "gs_sky_glass": {
+   "textures": "textures/gs/blocks/sky_glass"
+  },
+  "gs_tide_crystal": {
+   "textures": "textures/gs/blocks/tide_crystal"
+  },
+  "gs_ember_crystal": {
+   "textures": "textures/gs/blocks/ember_crystal"
+  },
+  "gs_hour_crystal": {
+   "textures": "textures/gs/blocks/hour_crystal"
+  },
+  "gs_grave_crystal": {
+   "textures": "textures/gs/blocks/grave_crystal"
+  },
+  "gs_titan_crystal": {
+   "textures": "textures/gs/blocks/titan_crystal"
   }
  }
 }

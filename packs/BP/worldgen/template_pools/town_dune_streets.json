@@ -1,0 +1,26 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:town_dune/streets"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/street_a",
+     "projection": "terrain_matching"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/street_b",
+     "projection": "terrain_matching"
+    },
+    "weight": 5
+   }
+  ]
+ }
+}

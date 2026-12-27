@@ -1,10 +1,10 @@
 """Procedural architecture -> .mcstructure. White stone, gold trim, teal roofs; ruins are the same buildings, broken."""
 import math, os
-import numpy as np
+import numpy as np, json
 from content import BP
 from nbt import Byte, Long, TList as _TL, dump
 TList = lambda t, items: _TL(items, t)
-V = (1 << 24) | (21 << 16) | (60 << 8) | 33
+V = (1 << 24) | (26 << 16) | (70 << 8)
 A = 'minecraft:air'
 def st(b, d, up=0): return (b, (('upside_down_bit', bool(up)), ('weirdo_direction', d)))
 QS = 'minecraft:quartz_stairs'; SB = 'minecraft:stone_brick_stairs'
@@ -13,6 +13,7 @@ GL, W, GR, DI, SN, CB, MC, SBK, MSB, CSB, LF = ('minecraft:'+x for x in ('light_
 LOG, PL, FEN, LAN, BS, CAR, GLD, QZ, SMQ = 'minecraft:cherry_log', 'minecraft:oak_planks', 'minecraft:oak_fence', 'minecraft:sea_lantern', 'minecraft:bookshelf', 'minecraft:red_carpet', 'minecraft:gold_block', 'minecraft:quartz_block', 'minecraft:smooth_quartz'
 def altar(site): return ('gs:divine_altar', (('gs:site', site), ('gs:spent', False)))
 SITES = ['ancient_altar', 'hidden_shrine', 'fallen_village', 'ruined_city', 'forgotten_temple', 'celestial_gateway', 'god_fortress', 'divine_dungeon', 'realm_altar']
+KNOWN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'blocks.json')))['blocks']  # every block of the game with its states, as the server lists them
 class S:
     def __init__(s, w, h, l, seed=1): s.d = (w, h, l); s.g = np.full((w, h, l), -1, int); s.pal, s.ix, s.be = [], {}, {}; s.r = np.random.default_rng(seed)
     def i(s, b):
@@ -87,12 +88,27 @@ class S:
                     if n in swap: q = s.r.random(); s.g[x, y, z] = s.i(swap[n][0 if q < .5 else 1 if q < .75 else 2])
                     elif n == QS: s.g[x, y, z] = s.i((SB, s.pal[k][1]))
                     elif n in (GL, L): s.g[x, y, z] = s.i(A if s.r.random() < .8 else n)
+    def joinup(s):
+        """fences, panes, bars and walls reach for their neighbours; the game only works this out for blocks placed by hand"""
+        w, h, l = s.d; nm = [p[0].split(':')[1] for p in s.pal]; kind = lambda n: 'fence' if n.endswith('_fence') else 'pane' if n.endswith('pane') or n.endswith('_bars') else 'wall' if n.endswith('_wall') else None; full = lambda n: not any(x in n for x in ('air', 'leaves', 'lantern', 'carpet', 'slab', 'stairs', 'door', 'fence_gate', 'grass_p', 'water', 'torch', 'flower', 'chest', 'ladder', 'light_block', 'campfire', 'barrel', 'pumpkin', 'melon', 'short', 'pot', 'tulip', 'bluet', 'daisy', 'allium', 'jigsaw', 'bed', 'lectern', 'anvil', 'cauldron', 'chain', 'bell', 'rod', 'candle', 'skull', 'vine', 'cluster', 'wheat', 'carrots', 'potatoes', 'beetroot'))
+        K = [kind(n) for n in nm]; F = [full(n) and not k for n, k in zip(nm, K)]; g0 = s.g.copy()
+        for x, y, z in np.argwhere(np.isin(s.g, [i for i, k in enumerate(K) if k])) if any(K) else ():
+            i = g0[x, y, z]; q = dict(s.pal[i][1]); near = {}
+            for d, a, c in (('west', -1, 0), ('east', 1, 0), ('north', 0, -1), ('south', 0, 1)):
+                X, Z = x+a, z+c; j = g0[X, y, Z] if 0 <= X < w and 0 <= Z < l else -1; near[d] = bool(j >= 0 and (K[j] == K[i] or F[j] or {K[i], K[j]} == {'pane', 'wall'}))
+            if K[i] == 'wall': q.update({f'wall_connection_type_{d}': 'short' if v else 'none' for d, v in near.items()}); q['wall_post_bit'] = not ((near['west'] and near['east']) != (near['north'] and near['south']) and sum(near.values()) == 2)
+            else: q.update({f'minecraft:connection_{d}': v for d, v in near.items()})
+            s.g[x, y, z] = s.i((s.pal[i][0], tuple(sorted(q.items()))))
+    def check(s, name):
+        for n, stt in s.pal:
+            if n.startswith('gs:'): continue
+            d = KNOWN.get(n.split(':')[1]); assert d is not None, (name, 'no such block', n); assert all(k in d for k, _ in stt), (name, n, stt, d)
     def save(s, name):
-        w, h, l = s.d; B = []
+        s.joinup(); s.check(name); w, h, l = s.d; B = []
         for n, stt in s.pal: B.append({'name': n, 'states': {k: (Byte(int(v)) if isinstance(v, bool) else v) for k, v in stt}, 'version': V})
         e = {str((x*h+y)*l+z): {'block_entity_data': {**d, 'x': x, 'y': y, 'z': z}} for (x, y, z), d in s.be.items()}
         flat = s.g.reshape(-1).tolist(); o = {'format_version': 1, 'size': TList(3, [w, h, l]), 'structure': {'block_indices': TList(9, [TList(3, flat), TList(3, [-1]*len(flat))]), 'entities': TList(10, []), 'palette': {'default': {'block_palette': TList(10, B), 'block_position_data': e}}}, 'structure_world_origin': TList(3, [0, 0, 0])}
-        os.makedirs(f'{BP}/structures/gs', exist_ok=True); open(f'{BP}/structures/gs/{name}.mcstructure', 'wb').write(dump(o, ''))
+        os.makedirs(os.path.dirname(f'{BP}/structures/gs/{name}'), exist_ok=True); open(f'{BP}/structures/gs/{name}.mcstructure', 'wb').write(dump(o, ''))
 TAU = 2*math.pi
 # ---------------------------------------------------------------- divine realm: 35x35 plots, floor at y=14
 Y = 14; C = 17
@@ -204,13 +220,32 @@ def arena(theme):
     return s
 BUILD = {'palace': palace, 'temple': temple, 'garden': garden, 'settlement': settlement, 'training': training, 'library': library, 'summoning': summoning, 'forge': forge}
 WORLD = [ancient_altar, hidden_shrine, fallen_village, ruined_city, forgotten_temple, celestial_gateway, god_fortress, divine_dungeon]
-def build():
+THEME = {'god_fortress': 'void', 'divine_dungeon': 'void', 'arena_void': 'void', 'arena_ember': 'ember'}
+LIT = {}  # site -> what the lamps are and where, seen from its altar, so that places built by an older version can be lit as well
+def finish(a):
+    """lights one building and writes it. Runs in several processes at once."""
+    import light
+    k, s, th = a; at = np.argwhere(s.g == s.ix[altar(SITES.index(k))])[0] if k in SITES[:8] else None; marks = [] if at is None else [[int(v) for v in q-at]+[s.pal[s.g[tuple(q)]][0]] for q in np.argwhere(np.isin(s.g, [i for i, p in enumerate(s.pal) if p[0] in ('gs:lore_tablet', 'minecraft:chest')]))]
+    g0 = s.g.copy(); was = lambda q: s.pal[g0[q]][0] if g0[q] >= 0 else A; L = light.light(s, th, 10 if k.startswith(('town', 'dungeon', 'isle')) else 8); left = light.dark(s)[0]; assert left <= 2, (k, 'still dark', left); s.save(k)
+    return k, (None if at is None and not k.startswith('realm_') else {'m': marks, 'l': [[x-int(at[0]), y-int(at[1]), z-int(at[2]), b, was((x, y, z))] if at is not None else [x, y, z, b, was((x, y, z))] for x, y, z, b in L]}), len(L)
+def everything():
+    import towns
     out = {}
     for f in WORLD: out[f.__name__] = f()
-    out['realm_plaza'] = plaza()
+    out['divine_dungeon'].buried = True; out['realm_plaza'] = plaza()
     for k, f in BUILD.items():
         for lv in (1, 2, 3): out[f'realm_{k}_{lv}'] = f(lv)
     for t in ('sky', 'ember', 'dream', 'time', 'void'): out[f'arena_{t}'] = arena(t)
     for lv in (1, 2, 3): out[f'realm_gate_{lv}'] = gatebuild(lv)
-    for k, s in out.items(): s.save(k)
-    return out
+    for k, s in out.items():
+        if k.startswith(('realm', 'arena')): s.ground = 15 if k.startswith('realm') else 9
+    out = {k: (s, THEME.get(k, 'ruin' if k in SITES else 'celestial')) for k, s in out.items()}; [out.update(m.build()) for m in (towns, *MORE)]; return out
+MORE = []
+def build():
+    from concurrent.futures import ProcessPoolExecutor
+    with ProcessPoolExecutor(4) as ex: R = list(ex.map(finish, [(k, s, th) for k, (s, th) in everything().items()], chunksize=2))
+    for k, v, _ in R:
+        if v: LIT[k] = v
+    # one list of lamps per building: where, which lamp, and what stood there before
+    key = lambda b: (b[0] if isinstance(b, tuple) else b)+('^' if isinstance(b, tuple) and dict(b[1]).get('hanging') else ''); N = sorted({key(q[3]) for v in LIT.values() for q in v['l']}); O = sorted({q[4] for v in LIT.values() for q in v['l']})
+    os.makedirs(f'{BP}/scripts/data', exist_ok=True); open(f'{BP}/scripts/data/lamps.js', 'w').write('// GENERATED by tools/structs.py: where the lamps of each building go, so that places from older versions can be lit too.\n'+f'export const LAMP = {json.dumps(N)}, WAS = {json.dumps(O)};\n'+f"export const LIT = {json.dumps({k: {'m': v['m'], 'l': [[*map(int, q[:3]), N.index(key(q[3])), O.index(q[4])] for q in v['l']]} for k, v in LIT.items()}, separators=(',', ':'))};\n"); return R

@@ -1,0 +1,106 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:town_vale/houses"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/cottage_a",
+     "projection": "rigid"
+    },
+    "weight": 5
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/cottage_b",
+     "projection": "rigid"
+    },
+    "weight": 5
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/cottage_c",
+     "projection": "rigid"
+    },
+    "weight": 4
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/smithy",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/inn",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/chapel",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/farm",
+     "projection": "rigid"
+    },
+    "weight": 4
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/watch",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/park",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/ring",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/hall",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_vale/camp",
+     "projection": "rigid"
+    },
+    "weight": 2
+   }
+  ]
+ }
+}

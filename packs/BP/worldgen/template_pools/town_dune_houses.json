@@ -1,0 +1,106 @@
+{
+ "format_version": "1.21.20",
+ "minecraft:template_pool": {
+  "description": {
+   "identifier": "gs:town_dune/houses"
+  },
+  "elements": [
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/cottage_a",
+     "projection": "rigid"
+    },
+    "weight": 5
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/cottage_b",
+     "projection": "rigid"
+    },
+    "weight": 5
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/cottage_c",
+     "projection": "rigid"
+    },
+    "weight": 4
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/smithy",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/inn",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/chapel",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/farm",
+     "projection": "rigid"
+    },
+    "weight": 4
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/watch",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/park",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/ring",
+     "projection": "rigid"
+    },
+    "weight": 3
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/hall",
+     "projection": "rigid"
+    },
+    "weight": 2
+   },
+   {
+    "element": {
+     "element_type": "minecraft:single_pool_element",
+     "location": "gs/town_dune/camp",
+     "projection": "rigid"
+    },
+    "weight": 2
+   }
+  ]
+ }
+}

@@ -1,0 +1,28 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:block": {
+  "description": {
+   "identifier": "gs:ember_crystal",
+   "menu_category": {
+    "category": "nature"
+   }
+  },
+  "components": {
+   "minecraft:display_name": "tile.gs:ember_crystal.name",
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "gs_ember_crystal"
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 2.4
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 12
+   },
+   "minecraft:light_emission": 9,
+   "minecraft:loot": "loot_tables/gs/ore_ember_crystal.json"
+  }
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:block": {
+  "description": {
+   "identifier": "gs:soul_altar",
+   "menu_category": {
+    "category": "items"
+   }
+  },
+  "components": {
+   "minecraft:display_name": "tile.gs:soul_altar.name",
+   "minecraft:geometry": "minecraft:geometry.full_block",
+   "minecraft:material_instances": {
+    "*": {
+     "texture": "gs_soul_altar_side"
+    },
+    "up": {
+     "texture": "gs_soul_altar_top"
+    },
+    "down": {
+     "texture": "gs_void_tile"
+    }
+   },
+   "minecraft:destructible_by_mining": {
+    "seconds_to_destroy": 1.6
+   },
+   "minecraft:destructible_by_explosion": {
+    "explosion_resistance": 12
+   },
+   "minecraft:light_emission": 10,
+   "gs:touch": {}
+  }
+ }
+}
