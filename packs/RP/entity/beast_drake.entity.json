@@ -1,0 +1,31 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:beast_drake",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/drake"
+   },
+   "geometry": {
+    "default": "geometry.gs.drake"
+   },
+   "animations": {
+    "stand": "animation.gs.drake.stand",
+    "fly": "animation.gs.drake.fly",
+    "bite": "animation.gs.wolf.bite",
+    "ctl": "controller.animation.gs.beast"
+   },
+   "scripts": {
+    "animate": [
+     "ctl"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

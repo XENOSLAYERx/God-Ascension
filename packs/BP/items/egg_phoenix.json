@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"gs:egg_phoenix","menu_category":{"category":"items"}},"components":{"minecraft:icon":"gs_egg_phoenix","minecraft:display_name":{"value":"item.gs:egg_phoenix"},"minecraft:max_stack_size":1,"minecraft:rarity":"rare","minecraft:should_despawn":false}}}

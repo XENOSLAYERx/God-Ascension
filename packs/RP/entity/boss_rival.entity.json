@@ -1,0 +1,66 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:boss_rival",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "rival_bram": "textures/gs/entity/rival_bram",
+    "rival_sable": "textures/gs/entity/rival_sable",
+    "rival_kael": "textures/gs/entity/rival_kael",
+    "rival_harrow": "textures/gs/entity/rival_harrow",
+    "rival_thistle": "textures/gs/entity/rival_thistle",
+    "rival_dorrin": "textures/gs/entity/rival_dorrin",
+    "rival_wren": "textures/gs/entity/rival_wren",
+    "rival_olvane": "textures/gs/entity/rival_olvane",
+    "rival_grukka": "textures/gs/entity/rival_grukka",
+    "rival_mask": "textures/gs/entity/rival_mask",
+    "rival_rhosyn": "textures/gs/entity/rival_rhosyn",
+    "rival_tobin": "textures/gs/entity/rival_tobin"
+   },
+   "geometry": {
+    "rival_bram": "geometry.gs.rival_bram",
+    "rival_sable": "geometry.gs.rival_sable",
+    "rival_kael": "geometry.gs.rival_kael",
+    "rival_harrow": "geometry.gs.rival_harrow",
+    "rival_thistle": "geometry.gs.rival_thistle",
+    "rival_dorrin": "geometry.gs.rival_dorrin",
+    "rival_wren": "geometry.gs.rival_wren",
+    "rival_olvane": "geometry.gs.rival_olvane",
+    "rival_grukka": "geometry.gs.rival_grukka",
+    "rival_mask": "geometry.gs.rival_mask",
+    "rival_rhosyn": "geometry.gs.rival_rhosyn",
+    "rival_tobin": "geometry.gs.rival_tobin"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "look": "animation.gs.g.look",
+    "pray": "animation.gs.g.pray",
+    "cheer": "animation.gs.g.cheer",
+    "work": "animation.gs.g.work",
+    "sit": "animation.gs.g.sit",
+    "clap": "animation.gs.g.clap",
+    "dance": "animation.gs.g.dance",
+    "talk_a": "animation.gs.g.talk_a",
+    "sleep": "animation.gs.g.sleep",
+    "move": "controller.animation.gs.mover",
+    "hit": "animation.gs.f.swing_a",
+    "hit2": "animation.gs.f.swing_b",
+    "melee": "controller.animation.gs.soldier"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.rival"
+   ]
+  }
+ }
+}

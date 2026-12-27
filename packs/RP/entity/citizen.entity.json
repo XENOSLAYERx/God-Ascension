@@ -1,0 +1,71 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:citizen",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "citizen_farmer": "textures/gs/entity/citizen_farmer",
+    "citizen_gardener": "textures/gs/entity/citizen_gardener",
+    "citizen_smith": "textures/gs/entity/citizen_smith",
+    "citizen_innkeep": "textures/gs/entity/citizen_innkeep",
+    "citizen_guard": "textures/gs/entity/citizen_guard",
+    "citizen_sentry": "textures/gs/entity/citizen_sentry",
+    "citizen_merchant": "textures/gs/entity/citizen_merchant",
+    "citizen_scholar": "textures/gs/entity/citizen_scholar",
+    "citizen_boy": "textures/gs/entity/citizen_boy",
+    "citizen_girl": "textures/gs/entity/citizen_girl",
+    "citizen_elder": "textures/gs/entity/citizen_elder",
+    "citizen_sister": "textures/gs/entity/citizen_sister",
+    "citizen_hunter": "textures/gs/entity/citizen_hunter",
+    "citizen_baker": "textures/gs/entity/citizen_baker"
+   },
+   "geometry": {
+    "citizen_farmer": "geometry.gs.citizen_farmer",
+    "citizen_gardener": "geometry.gs.citizen_gardener",
+    "citizen_smith": "geometry.gs.citizen_smith",
+    "citizen_innkeep": "geometry.gs.citizen_innkeep",
+    "citizen_guard": "geometry.gs.citizen_guard",
+    "citizen_sentry": "geometry.gs.citizen_sentry",
+    "citizen_merchant": "geometry.gs.citizen_merchant",
+    "citizen_scholar": "geometry.gs.citizen_scholar",
+    "citizen_boy": "geometry.gs.citizen_boy",
+    "citizen_girl": "geometry.gs.citizen_girl",
+    "citizen_elder": "geometry.gs.citizen_elder",
+    "citizen_sister": "geometry.gs.citizen_sister",
+    "citizen_hunter": "geometry.gs.citizen_hunter",
+    "citizen_baker": "geometry.gs.citizen_baker"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "look": "animation.gs.g.look",
+    "pray": "animation.gs.g.pray",
+    "cheer": "animation.gs.g.cheer",
+    "work": "animation.gs.g.work",
+    "sit": "animation.gs.g.sit",
+    "clap": "animation.gs.g.clap",
+    "dance": "animation.gs.g.dance",
+    "talk_a": "animation.gs.g.talk_a",
+    "sleep": "animation.gs.g.sleep",
+    "move": "controller.animation.gs.citizen",
+    "hit": "animation.gs.f.swing_a",
+    "hit2": "animation.gs.f.swing_b",
+    "melee": "controller.animation.gs.soldier"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look",
+     "melee"
+    ],
+    "scale": "query.property('gs:look') == 8 || query.property('gs:look') == 9 ? 0.62 : 1.0"
+   },
+   "render_controllers": [
+    "controller.render.gs.citizen"
+   ]
+  }
+ }
+}

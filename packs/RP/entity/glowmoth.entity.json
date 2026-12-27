@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:glowmoth",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/glowmoth"
+   },
+   "geometry": {
+    "default": "geometry.gs.glowmoth"
+   },
+   "animations": {
+    "move": "animation.gs.moth.flap"
+   },
+   "scripts": {
+    "animate": [
+     "move"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#dcd4e8",
+    "overlay_color": "#8fdcff"
+   }
+  }
+ }
+}

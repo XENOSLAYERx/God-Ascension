@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:tideguard_chestplate"},"tags":["crafting_table"],"pattern":["MMM","MAM"," M "],"key":{"M":{"item":"gs:tide_pearl"},"A":{"item":"gs:celestial_chestplate"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:tideguard_chestplate","count":1}}}

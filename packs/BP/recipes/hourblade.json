@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:hourblade"},"tags":["crafting_table"],"pattern":[" MM","CSM","IC "],"key":{"M":{"item":"gs:still_second"},"C":{"item":"gs:celestial_ingot"},"S":{"item":"gs:celestial_blade"},"I":{"item":"minecraft:stick"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:hourblade","count":1}}}

@@ -1,0 +1,41 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:clock_sentinel",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/clock_sentinel"
+   },
+   "geometry": {
+    "default": "geometry.gs.clock_sentinel"
+   },
+   "animations": {
+    "idle": "animation.gs.g.idle",
+    "walk": "animation.gs.g.walk",
+    "float": "animation.gs.g.float",
+    "sit": "animation.gs.g.sit",
+    "look": "animation.gs.g.look",
+    "move": "controller.animation.gs.mover",
+    "hit": "animation.gs.p.atk1",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "look",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#1c1428",
+    "overlay_color": "#c58bff"
+   }
+  }
+ }
+}

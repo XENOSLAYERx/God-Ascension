@@ -1,0 +1,54 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.citizen": {
+   "arrays": {
+    "geometries": {
+     "Array.geo": [
+      "Geometry.citizen_farmer",
+      "Geometry.citizen_gardener",
+      "Geometry.citizen_smith",
+      "Geometry.citizen_innkeep",
+      "Geometry.citizen_guard",
+      "Geometry.citizen_sentry",
+      "Geometry.citizen_merchant",
+      "Geometry.citizen_scholar",
+      "Geometry.citizen_boy",
+      "Geometry.citizen_girl",
+      "Geometry.citizen_elder",
+      "Geometry.citizen_sister",
+      "Geometry.citizen_hunter",
+      "Geometry.citizen_baker"
+     ]
+    },
+    "textures": {
+     "Array.tex": [
+      "Texture.citizen_farmer",
+      "Texture.citizen_gardener",
+      "Texture.citizen_smith",
+      "Texture.citizen_innkeep",
+      "Texture.citizen_guard",
+      "Texture.citizen_sentry",
+      "Texture.citizen_merchant",
+      "Texture.citizen_scholar",
+      "Texture.citizen_boy",
+      "Texture.citizen_girl",
+      "Texture.citizen_elder",
+      "Texture.citizen_sister",
+      "Texture.citizen_hunter",
+      "Texture.citizen_baker"
+     ]
+    }
+   },
+   "geometry": "Array.geo[query.property('gs:look')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tex[query.property('gs:look')]"
+   ]
+  }
+ }
+}

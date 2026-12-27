@@ -1,0 +1,30 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:titan",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/titan"
+   },
+   "geometry": {
+    "default": "geometry.gs.titan"
+   },
+   "animations": {
+    "idle": "animation.gs.titan.idle",
+    "walk": "animation.gs.titan.walk",
+    "ctl": "controller.animation.gs.titan"
+   },
+   "scripts": {
+    "animate": [
+     "ctl"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ]
+  }
+ }
+}

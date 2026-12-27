@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:emberplate_boots"},"tags":["crafting_table"],"pattern":["MMM","MAM"," M "],"key":{"M":{"item":"gs:living_ember"},"A":{"item":"gs:celestial_boots"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:emberplate_boots","count":1}}}

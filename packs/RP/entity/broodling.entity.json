@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:broodling",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/broodling"
+   },
+   "geometry": {
+    "default": "geometry.gs.broodling"
+   },
+   "animations": {
+    "move": "animation.gs.spider.walk",
+    "hit": "animation.gs.spider.strike",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#1c1428",
+    "overlay_color": "#c58bff"
+   }
+  }
+ }
+}

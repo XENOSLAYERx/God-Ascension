@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:ember_lamp"},"tags":["crafting_table"],"pattern":["BGB","GEG","BGB"],"key":{"B":{"item":"minecraft:polished_blackstone_bricks"},"G":{"item":"minecraft:glowstone"},"E":{"item":"gs:essence_shard"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:ember_lamp","count":4}}}

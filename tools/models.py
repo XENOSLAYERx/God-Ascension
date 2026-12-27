@@ -84,6 +84,7 @@ def god(k, two=False):
         for i, (x, y, h, r) in enumerate(((7, 24, 13, -34), (10, 19, 11, -58), (5, 28, 15, -14))): m.pair('body', 'body', (x-1.5, y, 3), (3, h, 3), ('crystal', c[0]), (-12, 0, r), (x, y, 4.5))  # crystals break out of the back
         [m.pair('leftArm', 'rightArm', (8.2, 13+i*4, -1), (1, 3, 2), ('glow', c[0]), (0, 0, -24), (8, 13+i*4, 0)) for i in range(2)]; B('body', (-2.5, 15, -3.7), (5, 5, 1), ('glow', '#ffffff')); B('body', (-1, 11.5, -3.6), (2, 9, 1), ('glow', c[0])); m.pair('leftLeg', 'rightLeg', (1, 3, -3.2), (2, 5, 1), ('glow', c[0]))
     return m
+RISEN = {'nerevane': '#c8ffff', 'brannok': '#ffb040', 'lastsecond': '#ffe48a', 'morrigal': '#8affc0', 'gaoler': '#ff5a4a', 'broodmother': '#ff6ad0'}  # second forms of the rulers
 TURNED = {'vaelkor': '#101c4a', 'karthos': '#2a0808', 'elyssar': '#2a2a6a', 'aurelion': '#6a3a10', 'ignara': '#2a0a06', 'chronael': '#0a2228', 'zerakh': '#1a0606'}
 ARMY = {'legion': ('#7a1c1c', '#e8b43c', '#d8a27a', '#2a1410', 'spear', '#ffb08a'), 'stormguard': ('#2c4a86', '#9fe0ff', '#b8845a', '#c8d8f0', 'sword', '#8fdcff')}
 def soldier(k):
@@ -101,10 +102,17 @@ def regalia(k):
     wings(m, look[6], c); crown(m, look[5] if look[5] != 'hood' else 'halo2', c, 'gs_head')
     B = m.cube; B('gs_body', (-5, 21, -3), (10, 3, 6), ('plate', c[1] if k not in ('void', 'darkness') else '#3a2a5a', trim, 'b')); B('gs_body', (-2, 18, -4), (4, 4, 1), ('gold', trim)); B('gs_body', (-1, 19, -4.5), (2, 2, 1), ('glow', c[0])); B('gs_body', (-5, 11, -3), (10, 2, 6), ('gold', trim)); B('gs_body', (-3, 0, -3.4), (6, 12, 0), S('tabard', 6, 12, c[1], trim, c[0]), (-5, 0, 0), (0, 12, -3))
     pauldrons(m, {'robe': 'spike'}.get(TR[a['god']][2], TR[a['god']][2]), c, trim, c[1] if k not in ('void', 'darkness') else '#3a2a5a', 'gs_armL', 'gs_armR'); m.pair('gs_armL', 'gs_armR', (3.5, 12, -2.5), (5, 5, 5), ('plate', c[1] if k not in ('void', 'darkness') else '#3a2a5a', trim, 'bt')); return m
+M_DARK = lambda h: '#%02x%02x%02x' % tuple(int(int(h[i:i+2], 16)*.3) for i in (1, 3, 5))
 HELD = {**{f'weapon_{k}': (a['wshape'], a['c']) for k, a in AUTH.items()}, 'celestial_blade': ('sword', ('#fff0c0', '#ffd447', '#6a4a10')), 'silence_edge': ('greatsword', ('#a070e0', '#5a3a9a', '#0a0410')), 'novice_staff': ('staff', ('#c8e8ff', '#7ab8e8', '#2a1a10')), 'celestial_staff': ('staff', ('#ffe9a8', '#ffb84a', '#4a3010'))}
+HELD.update({k: (a[1], (a[2], a[3], M_DARK(a[3]))) for k, a in ARMS.items()}); HELD.update({f'{k}_{t}': v for k, v in list(HELD.items()) for t in (2, 3)})
+def awaken(m, w, c, t):
+    """What divine enchanting does to the shape: fins and drifting shards first, then a burning ring, a longer point and a second edge."""
+    p, s, d = c; pole = w in ('spear', 'trident', 'glaive', 'staff', 'scythe', 'axe', 'hammer'); z0 = -18 if pole else -3; tip = {'spear': -28, 'trident': -26, 'glaive': -28, 'staff': -25, 'scythe': -21, 'axe': -21, 'hammer': -21, 'sword': -22, 'dagger': -15, 'greatsword': -28, 'rapier': -24}[w]; P = lambda o, z, mt, r=None: m.cube('held', (o[0], 24+o[1], o[2]), z, mt, r, (0, 24, 0) if r else None)
+    P((-.6, -4.6, z0-1), (1.2, 2.6, 4), ('glow', p), (10, 0, 0)); P((-.6, 2, z0-1), (1.2, 2.6, 4), ('glow', p), (-10, 0, 0)); [P((x, y, z), (1, 1, 3.4), ('crystal', p)) for x, y, z in ((3, 3, z0-5), (-4, -3.6, z0-7))]
+    if t > 2: P((-.4, -.6, tip-6), (.8, 1.2, 6.4), ('glow', p)); [P((-.5, y, z0-9), (1, 1, 7), ('crystal', s)) for y in (-5.4, 4.4)]; P((-9, -9, z0-2), (18, 18, 0), S('ring', 18, 7.6, p)); [P((x, y, z), (1, 1, 4), ('crystal', s)) for x, y, z in ((4.4, -2.4, z0-10), (-5.2, 2, z0-3), (2, -5.8, z0-12))]; P((-1.4, -1.4, 4 if not pole else 11.6), (2.8, 2.8, 2.8), ('glow', p))
 def held(k):
     """3D weapon in the player's hand (bone binding, same resting pose as Mojang's sample wrench)"""
-    w, c = HELD[k]; m = Model('gs.held_'+k, vis=(4, 4, 1)); m.bone('held', (0, 24, 0), None, (35, 0, 0), 'q.item_slot_to_bone_name(context.item_slot)'); weapon(m, w, c, 'held', (0, 24, 0)); return m
+    w, c = HELD[k]; m = Model('gs.held_'+k, vis=(4, 4, 1)); m.bone('held', (0, 24, 0), None, (35, 0, 0), 'q.item_slot_to_bone_name(context.item_slot)'); weapon(m, w, c, 'held', (0, 24, 0)); k[-2:] in ('_2', '_3') and awaken(m, w, c, int(k[-1])); return m
 def follower(k):
     nm, robe, trim, _ = FOLLOWERS[k]; m = Model('gs.follower_'+k, vis=(3, 3, 1)); rig(m); B = m.cube; [(m.bones.pop(x), m.order.remove(x)) for x in ('wingL2', 'wingR2', 'wingL', 'wingR')]
     sk, hr, face, hs = {'worshipper': ('#c08a62', '#4a3020', 'calm', 'short'), 'priest': ('#e8b890', '#d8d0c0', 'closed', None), 'guardian': ('#9a6a48', '#2a1c14', 'stern', None), 'knight': ('#d8a27a', '#8a4a20', 'stern', None), 'champion': ('#7a4a30', '#1a1210', 'war', None), 'apostle': ('#b89ac8', '#e8e0f0', 'glow', 'long')}[k]; arm = k in ('guardian', 'knight', 'champion')
@@ -255,6 +263,8 @@ def all_models():
     for k in LOOKS: ms['follower_'+k] = folk(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
     for k in HELD: ms['held_'+k] = held(k)
+    import beings; new = beings.build(); ms.update(new)
+    for k, c in RISEN.items(): ms['turned_'+k] = beings.risen(k, c)
     for k in FXK:
         if k not in skyart.SKIES: ms['fx_'+k] = fx(k)
     return ms
@@ -265,7 +275,7 @@ def build():
     ms = all_models(); groups = {}
     for k, m in ms.items():
         for b in m.bones.values(): b['cubes'] = [c for c in b['cubes'] if c['m']]
-        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); k.startswith('held_') and solid(f'{RP}/textures/gs/entity/{k}'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') or k in ARMY else 'turned' if k.startswith('turned_') else 'creatures', []).append(m.geo())
+        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); k.startswith('held_') and solid(f'{RP}/textures/gs/entity/{k}'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') or k in ARMY else 'turned' if k.startswith('turned_') else 'people' if k.startswith(('citizen_', 'rival_')) else 'creatures', []).append(m.geo())
     for k in skyart.SKIES: groups['fx'].append(skyart.build(f'{RP}/textures/gs/entity/fx_{k}.png', f'gs.fx_{k}', k))
     os.makedirs(f'{RP}/models/entity', exist_ok=True)
     for g, l in groups.items(): json.dump({'format_version': '1.16.0', 'minecraft:geometry': l}, open(f'{RP}/models/entity/gs_{g}.geo.json', 'w'), separators=(',', ':'))

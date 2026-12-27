@@ -1,0 +1,85 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "gs:sky_whale",
+   "is_spawnable": true,
+   "is_summonable": true
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 4,
+    "height": 3
+   },
+   "minecraft:health": {
+    "value": 200,
+    "max": 200
+   },
+   "minecraft:movement": {
+    "value": 0.1
+   },
+   "minecraft:physics": {
+    "has_gravity": false
+   },
+   "minecraft:scale": {
+    "value": 2.6
+   },
+   "minecraft:type_family": {
+    "family": [
+     "gs_calm",
+     "mob"
+    ]
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/gs/mob_sky_whale.json"
+   },
+   "minecraft:breathable": {
+    "breathes_water": true
+   },
+   "minecraft:despawn": {
+    "despawn_from_distance": {
+     "min_distance": 56,
+     "max_distance": 110
+    }
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 8
+   },
+   "minecraft:can_fly": {},
+   "minecraft:flying_speed": {
+    "value": 0.1
+   },
+   "minecraft:movement.hover": {},
+   "minecraft:navigation.hover": {
+    "can_path_over_water": true,
+    "can_path_from_air": true,
+    "can_sink": false
+   },
+   "minecraft:behavior.random_hover": {
+    "priority": 4,
+    "xz_dist": 14,
+    "y_dist": 5,
+    "y_offset": 0,
+    "interval": 1,
+    "hover_height": [
+     18,
+     30
+    ]
+   }
+  },
+  "component_groups": {
+   "gs:gone": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "events": {
+   "gs:gone": {
+    "add": {
+     "component_groups": [
+      "gs:gone"
+     ]
+    }
+   }
+  }
+ }
+}

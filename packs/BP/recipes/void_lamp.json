@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:void_lamp"},"tags":["crafting_table"],"pattern":["BGB","GEG","BGB"],"key":{"B":{"item":"gs:void_brick"},"G":{"item":"minecraft:glowstone"},"E":{"item":"gs:essence_shard"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:void_lamp","count":4}}}

@@ -1,0 +1,50 @@
+{
+ "format_version": "1.8.0",
+ "render_controllers": {
+  "controller.render.gs.rival": {
+   "arrays": {
+    "geometries": {
+     "Array.geo": [
+      "Geometry.rival_bram",
+      "Geometry.rival_sable",
+      "Geometry.rival_kael",
+      "Geometry.rival_harrow",
+      "Geometry.rival_thistle",
+      "Geometry.rival_dorrin",
+      "Geometry.rival_wren",
+      "Geometry.rival_olvane",
+      "Geometry.rival_grukka",
+      "Geometry.rival_mask",
+      "Geometry.rival_rhosyn",
+      "Geometry.rival_tobin"
+     ]
+    },
+    "textures": {
+     "Array.tex": [
+      "Texture.rival_bram",
+      "Texture.rival_sable",
+      "Texture.rival_kael",
+      "Texture.rival_harrow",
+      "Texture.rival_thistle",
+      "Texture.rival_dorrin",
+      "Texture.rival_wren",
+      "Texture.rival_olvane",
+      "Texture.rival_grukka",
+      "Texture.rival_mask",
+      "Texture.rival_rhosyn",
+      "Texture.rival_tobin"
+     ]
+    }
+   },
+   "geometry": "Array.geo[query.property('gs:look')]",
+   "materials": [
+    {
+     "*": "Material.default"
+    }
+   ],
+   "textures": [
+    "Array.tex[query.property('gs:look')]"
+   ]
+  }
+ }
+}

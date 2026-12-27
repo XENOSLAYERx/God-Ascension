@@ -1,0 +1,313 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "gs:citizen",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "gs:look": {
+     "type": "int",
+     "range": [
+      0,
+      13
+     ],
+     "default": 0,
+     "client_sync": true
+    },
+    "gs:pose": {
+     "type": "int",
+     "range": [
+      0,
+      8
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 0.6,
+    "height": 1.9
+   },
+   "minecraft:health": {
+    "value": 30,
+    "max": 30
+   },
+   "minecraft:movement": {
+    "value": 0.24
+   },
+   "minecraft:movement.basic": {},
+   "minecraft:jump.static": {},
+   "minecraft:navigation.walk": {
+    "can_path_over_water": true,
+    "avoid_damage_blocks": true,
+    "can_open_doors": true
+   },
+   "minecraft:physics": {},
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "on_damage": {
+       "filters": {
+        "any_of": [
+         {
+          "test": "is_family",
+          "subject": "other",
+          "value": "player"
+         },
+         {
+          "test": "is_family",
+          "subject": "other",
+          "value": "gs_ally"
+         }
+        ]
+       }
+      },
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:interact": {
+    "interactions": [
+     {
+      "on_interact": {
+       "filters": {
+        "test": "is_family",
+        "subject": "other",
+        "value": "player"
+       },
+       "event": "gs:talk"
+      },
+      "interact_text": "action.interact.talk",
+      "swing": false,
+      "cooldown": 0.5
+     }
+    ]
+   },
+   "minecraft:behavior.float": {
+    "priority": 0
+   },
+   "minecraft:behavior.open_door": {
+    "priority": 5,
+    "close_door_after": true
+   },
+   "minecraft:behavior.look_at_player": {
+    "priority": 7,
+    "look_distance": 7
+   },
+   "minecraft:behavior.random_look_around": {
+    "priority": 8
+   },
+   "minecraft:type_family": {
+    "family": [
+     "gs_citizen",
+     "gs_ally",
+     "mob"
+    ]
+   },
+   "minecraft:persistent": {},
+   "minecraft:nameable": {
+    "always_show": false,
+    "allow_name_tag_renaming": false
+   },
+   "minecraft:breathable": {
+    "breathes_water": true
+   }
+  },
+  "component_groups": {
+   "gs:civil": {
+    "minecraft:behavior.panic": {
+     "priority": 1,
+     "speed_multiplier": 1.4
+    },
+    "minecraft:behavior.avoid_mob_type": {
+     "priority": 2,
+     "entity_types": [
+      {
+       "filters": {
+        "test": "is_family",
+        "subject": "other",
+        "value": "monster"
+       },
+       "max_dist": 9,
+       "walk_speed_multiplier": 1.1,
+       "sprint_speed_multiplier": 1.4
+      }
+     ]
+    },
+    "minecraft:behavior.random_stroll": {
+     "priority": 6,
+     "speed_multiplier": 0.75,
+     "xz_dist": 12,
+     "interval": 90
+    }
+   },
+   "gs:guard": {
+    "minecraft:attack": {
+     "damage": 9
+    },
+    "minecraft:follow_range": {
+     "value": 32,
+     "max": 40
+    },
+    "minecraft:behavior.hurt_by_target": {
+     "priority": 2
+    },
+    "minecraft:behavior.nearest_attackable_target": {
+     "priority": 3,
+     "must_see": false,
+     "within_radius": 24.0,
+     "entity_types": [
+      {
+       "filters": {
+        "all_of": [
+         {
+          "any_of": [
+           {
+            "test": "is_family",
+            "subject": "other",
+            "value": "monster"
+           },
+           {
+            "test": "is_family",
+            "subject": "other",
+            "value": "gs_foe"
+           }
+          ]
+         },
+         {
+          "test": "is_family",
+          "subject": "other",
+          "operator": "not",
+          "value": "gs_ally"
+         },
+         {
+          "test": "is_family",
+          "subject": "other",
+          "operator": "not",
+          "value": "creeper"
+         }
+        ]
+       },
+       "max_dist": 24
+      }
+     ]
+    },
+    "minecraft:behavior.melee_attack": {
+     "priority": 4,
+     "speed_multiplier": 1.3,
+     "track_target": true
+    },
+    "minecraft:health": {
+     "value": 70,
+     "max": 70
+    },
+    "minecraft:behavior.random_stroll": {
+     "priority": 6,
+     "speed_multiplier": 0.7,
+     "xz_dist": 16
+    }
+   },
+   "gs:walk_to": {
+    "minecraft:behavior.move_towards_home_restriction": {
+     "priority": 3,
+     "speed_multiplier": 1
+    }
+   },
+   "gs:near": {
+    "minecraft:home": {
+     "restriction_radius": 5,
+     "restriction_type": "all_movement"
+    }
+   },
+   "gs:far": {
+    "minecraft:home": {
+     "restriction_radius": 36,
+     "restriction_type": "all_movement"
+    }
+   },
+   "gs:still": {
+    "minecraft:movement": {
+     "value": 0.0
+    }
+   },
+   "gs:gone": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "events": {
+   "gs:talk": {},
+   "gs:civil": {
+    "remove": {
+     "component_groups": [
+      "gs:guard"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:civil"
+     ]
+    }
+   },
+   "gs:guard": {
+    "remove": {
+     "component_groups": [
+      "gs:civil"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:guard"
+     ]
+    }
+   },
+   "gs:near": {
+    "remove": {
+     "component_groups": [
+      "gs:far"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:near"
+     ]
+    }
+   },
+   "gs:far": {
+    "remove": {
+     "component_groups": [
+      "gs:near"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:far"
+     ]
+    }
+   },
+   "gs:still": {
+    "add": {
+     "component_groups": [
+      "gs:still"
+     ]
+    }
+   },
+   "gs:move": {
+    "remove": {
+     "component_groups": [
+      "gs:still"
+     ]
+    }
+   },
+   "gs:gone": {
+    "add": {
+     "component_groups": [
+      "gs:gone"
+     ]
+    }
+   }
+  }
+ }
+}

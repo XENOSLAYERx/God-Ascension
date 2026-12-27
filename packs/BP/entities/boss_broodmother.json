@@ -1,0 +1,242 @@
+{
+ "format_version": "1.21.90",
+ "minecraft:entity": {
+  "description": {
+   "identifier": "gs:boss_broodmother",
+   "is_spawnable": false,
+   "is_summonable": true,
+   "properties": {
+    "gs:enraged": {
+     "type": "bool",
+     "default": false,
+     "client_sync": true
+    },
+    "gs:form": {
+     "type": "int",
+     "range": [
+      0,
+      1
+     ],
+     "default": 0,
+     "client_sync": true
+    }
+   }
+  },
+  "components": {
+   "minecraft:collision_box": {
+    "width": 2.0,
+    "height": 1.33
+   },
+   "minecraft:health": {
+    "value": 480,
+    "max": 480
+   },
+   "minecraft:movement": {
+    "value": 0.3
+   },
+   "minecraft:movement.basic": {},
+   "minecraft:jump.static": {},
+   "minecraft:navigation.walk": {
+    "can_path_over_water": true,
+    "avoid_damage_blocks": true,
+    "can_open_doors": true
+   },
+   "minecraft:physics": {},
+   "minecraft:type_family": {
+    "family": [
+     "gs_boss",
+     "gs_foe",
+     "monster",
+     "mob"
+    ]
+   },
+   "minecraft:scale": {
+    "value": 1.5
+   },
+   "minecraft:knockback_resistance": {
+    "value": 1.0
+   },
+   "minecraft:fire_immune": {},
+   "minecraft:breathable": {
+    "breathes_water": true,
+    "breathes_lava": true,
+    "suffocate_time": -100,
+    "total_supply": 15
+   },
+   "minecraft:persistent": {},
+   "minecraft:pushable": {
+    "is_pushable": false,
+    "is_pushable_by_piston": false
+   },
+   "minecraft:nameable": {
+    "always_show": false,
+    "allow_name_tag_renaming": false
+   },
+   "minecraft:boss": {
+    "name": "Vessa, Mother of Webs",
+    "hud_range": 64,
+    "should_darken_sky": false
+   },
+   "minecraft:experience_reward": {
+    "on_death": "50"
+   },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fire",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fire_tick",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "lava",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "magma",
+      "deals_damage": "no"
+     }
+    ]
+   },
+   "minecraft:loot": {
+    "table": "loot_tables/gs/boss_broodmother.json"
+   }
+  },
+  "component_groups": {
+   "gs:fight": {
+    "minecraft:attack": {
+     "damage": 9
+    },
+    "minecraft:follow_range": {
+     "value": 40,
+     "max": 48
+    },
+    "minecraft:behavior.float": {
+     "priority": 0
+    },
+    "minecraft:behavior.hurt_by_target": {
+     "priority": 1
+    },
+    "minecraft:behavior.nearest_attackable_target": {
+     "priority": 2,
+     "must_see": false,
+     "reselect_targets": true,
+     "within_radius": 40.0,
+     "entity_types": [
+      {
+       "filters": {
+        "any_of": [
+         {
+          "test": "is_family",
+          "subject": "other",
+          "value": "player"
+         },
+         {
+          "test": "is_family",
+          "subject": "other",
+          "value": "gs_ally"
+         }
+        ]
+       },
+       "max_dist": 40
+      }
+     ]
+    },
+    "minecraft:behavior.melee_attack": {
+     "priority": 3,
+     "speed_multiplier": 1.15,
+     "track_target": true,
+     "reach_multiplier": 1.6
+    },
+    "minecraft:behavior.random_stroll": {
+     "priority": 6,
+     "speed_multiplier": 0.7
+    },
+    "minecraft:behavior.look_at_player": {
+     "priority": 7,
+     "look_distance": 12
+    },
+    "minecraft:behavior.random_look_around": {
+     "priority": 8
+    }
+   },
+   "gs:turned": {
+    "minecraft:scale": {
+     "value": 1.83
+    }
+   },
+   "gs:hold": {
+    "minecraft:movement": {
+     "value": 0.0
+    }
+   },
+   "gs:gone": {
+    "minecraft:instant_despawn": {}
+   }
+  },
+  "events": {
+   "minecraft:entity_spawned": {
+    "add": {
+     "component_groups": [
+      "gs:fight"
+     ]
+    }
+   },
+   "gs:hold": {
+    "remove": {
+     "component_groups": [
+      "gs:fight"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:hold"
+     ]
+    }
+   },
+   "gs:fight": {
+    "remove": {
+     "component_groups": [
+      "gs:hold"
+     ]
+    },
+    "add": {
+     "component_groups": [
+      "gs:fight"
+     ]
+    }
+   },
+   "gs:turned": {
+    "add": {
+     "component_groups": [
+      "gs:turned"
+     ]
+    },
+    "set_property": {
+     "gs:form": 1
+    }
+   },
+   "gs:gone": {
+    "add": {
+     "component_groups": [
+      "gs:gone"
+     ]
+    }
+   }
+  }
+ }
+}

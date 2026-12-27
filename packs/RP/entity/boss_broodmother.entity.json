@@ -1,0 +1,33 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:boss_broodmother",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/broodmother",
+    "turned": "textures/gs/entity/turned_broodmother"
+   },
+   "geometry": {
+    "default": "geometry.gs.broodmother",
+    "turned": "geometry.gs.turned_broodmother"
+   },
+   "animations": {
+    "move": "animation.gs.spider.walk",
+    "hit": "animation.gs.spider.strike",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.gs.boss"
+   ]
+  }
+ }
+}

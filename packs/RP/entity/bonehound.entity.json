@@ -1,0 +1,35 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:bonehound",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/bonehound"
+   },
+   "geometry": {
+    "default": "geometry.gs.bonehound"
+   },
+   "animations": {
+    "move": "animation.gs.wolf.move",
+    "hit": "animation.gs.wolf.bite",
+    "melee": "controller.animation.gs.melee"
+   },
+   "scripts": {
+    "animate": [
+     "move",
+     "melee"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#1c1428",
+    "overlay_color": "#c58bff"
+   }
+  }
+ }
+}

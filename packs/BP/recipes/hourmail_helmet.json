@@ -1,0 +1,1 @@
+{"format_version":"1.20.10","minecraft:recipe_shaped":{"description":{"identifier":"gs:hourmail_helmet"},"tags":["crafting_table"],"pattern":["MMM","MAM"," M "],"key":{"M":{"item":"gs:still_second"},"A":{"item":"gs:celestial_helmet"}},"unlock":[{"item":"gs:essence_shard"}],"result":{"item":"gs:hourmail_helmet","count":1}}}

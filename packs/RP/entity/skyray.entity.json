@@ -1,0 +1,32 @@
+{
+ "format_version": "1.10.0",
+ "minecraft:client_entity": {
+  "description": {
+   "identifier": "gs:skyray",
+   "materials": {
+    "default": "entity_emissive_alpha"
+   },
+   "textures": {
+    "default": "textures/gs/entity/skyray"
+   },
+   "geometry": {
+    "default": "geometry.gs.skyray"
+   },
+   "animations": {
+    "fly": "animation.gs.ray.fly"
+   },
+   "scripts": {
+    "animate": [
+     "fly"
+    ]
+   },
+   "render_controllers": [
+    "controller.render.default"
+   ],
+   "spawn_egg": {
+    "base_color": "#1c1428",
+    "overlay_color": "#c58bff"
+   }
+  }
+ }
+}

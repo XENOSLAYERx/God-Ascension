@@ -1008,6 +1008,199 @@
     }
    }
   },
+  "controller.animation.gs.citizen": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "walk": "query.modified_move_speed > 0.05"
+      },
+      {
+       "pray": "query.property('gs:pose') == 1"
+      },
+      {
+       "cheer": "query.property('gs:pose') == 2"
+      },
+      {
+       "work": "query.property('gs:pose') == 3"
+      },
+      {
+       "sit": "query.property('gs:pose') == 4"
+      },
+      {
+       "talk_a": "query.property('gs:pose') == 5"
+      },
+      {
+       "clap": "query.property('gs:pose') == 6"
+      },
+      {
+       "dance": "query.property('gs:pose') == 7"
+      },
+      {
+       "sleep": "query.property('gs:pose') == 8"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "idle": "query.modified_move_speed <= 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "pray": {
+     "animations": [
+      "pray"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 1 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "cheer": {
+     "animations": [
+      "cheer"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 2 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "work": {
+     "animations": [
+      "work"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 3 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "sit": {
+     "animations": [
+      "sit"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 4 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "talk_a": {
+     "animations": [
+      "talk_a"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 5 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "clap": {
+     "animations": [
+      "clap"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 6 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "dance": {
+     "animations": [
+      "dance"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 7 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "sleep": {
+     "animations": [
+      "sleep"
+     ],
+     "transitions": [
+      {
+       "idle": "query.property('gs:pose') != 8 || query.modified_move_speed > 0.05"
+      }
+     ],
+     "blend_transition": 0.25
+    }
+   }
+  },
+  "controller.animation.gs.beast": {
+   "initial_state": "stand",
+   "states": {
+    "stand": {
+     "animations": [
+      "stand"
+     ],
+     "transitions": [
+      {
+       "fly": "!query.is_on_ground"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "fly": {
+     "animations": [
+      "fly"
+     ],
+     "transitions": [
+      {
+       "stand": "query.is_on_ground"
+      }
+     ],
+     "blend_transition": 0.25
+    }
+   }
+  },
+  "controller.animation.gs.titan": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "walk": "query.property('gs:walk')"
+      }
+     ],
+     "blend_transition": 0.8
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "idle": "!query.property('gs:walk')"
+      }
+     ],
+     "blend_transition": 0.8
+    }
+   }
+  },
   "controller.animation.gs.mover": {
    "initial_state": "idle",
    "states": {
