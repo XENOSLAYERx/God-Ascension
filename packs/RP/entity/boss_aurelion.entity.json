@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_aurelion"
+    "default": "textures/gs/entity/god_aurelion",
+    "turned": "textures/gs/entity/turned_aurelion"
    },
    "geometry": {
-    "default": "geometry.gs.god_aurelion"
+    "default": "geometry.gs.god_aurelion",
+    "turned": "geometry.gs.turned_aurelion"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/colossus"
+    "default": "textures/gs/entity/colossus",
+    "turned": "textures/gs/entity/turned_warden"
    },
    "geometry": {
-    "default": "geometry.gs.colossus"
+    "default": "geometry.gs.colossus",
+    "turned": "geometry.gs.turned_warden"
    },
    "animations": {
     "idle": "animation.gs.colossus.idle",

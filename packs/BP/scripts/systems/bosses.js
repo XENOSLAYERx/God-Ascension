@@ -2,15 +2,22 @@
 import { world, system } from '@minecraft/server';
 import * as U from '../core/util.js'; const { V, add, sub, mul, norm, flat, dist, dist2, up, rnd, irnd, pick, clamp, now, go, wait, later, safe, log, alive, mid, burst, trail, wave, sigil, aura, line, circle, polar, TAU, fx, drop, fade, move, resize, snd, tele, part, flash, ringb, anim, yawOf, dirOf, right, dot, bolt, REALM, groundAt } = U;
 import { data, run, touch, has } from '../core/store.js';
-import { bossScale, cracked, eff, foes, friends, shakeNear, ts, isP, ally, heal, energy, shove } from './combat.js';
+import { dealing, bossScale, cracked, eff, foes, friends, shakeNear, ts, isP, ally, heal, energy, shove } from './combat.js';
 import { impact, heavens, pillar, blast } from '../core/vfx.js';
 import { play, inScene, STYLE } from './cinematic.js';
 import { toast, say, g, remark, bark, headline } from '../core/text.js';
 import { BOSS_STATS } from '../data/gen.js';
 import { BOSS } from '../data/bosses.js';
 import { need, addXp, essence, give } from './progress.js';
+import { TURN } from '../data/turned.js';
+import { FIN, frame } from '../data/fights.js';
+import { troupe } from '../core/choreo.js';
+import { gather, crack as split } from '../core/vfx.js';
+import { ACTOR_KIND } from '../data/gen.js';
 export const fights = new Map(); // boss entity id -> fight
-export const wins = [];
+export const wins = [], arrived = []; // arrived: (p, f) when the party stands in the arena
+/** Everything a finished or broken-off fight leaves standing. */
+const clear = f => { for (const x of f.props ?? []) drop(x); f.props = []; };
 const ARENA_Y = 100, slotPos = i => V(3000 + i * 400, ARENA_Y, 8000);
 export const inArena = p => p.dimension.id === REALM && p.location.z > 7000;
 export const fightOf = p => [...fights.values()].find(f => f.party.has(p.id));
@@ -30,9 +37,9 @@ export async function challenge(p, id, o = {}) {
     const e = dim.spawnEntity('gs:boss_' + id, c, { initialRotation: 180 }); f = { id, e, def, st, dim, c, R: o.at ? 26 : 23, party: new Map(party.filter(q => q.isValid).map(q => [q.id, q])), phase: -1, t0: now(), over: false, crack: 0, hitless: true, ar, dmg: st.dmg * .85, auth: def.auth, dead: 0, home: { ...c } };
     fights.set(e.id, f); const n = party.length; bossScale.set(e.id, () => (def.tough ?? 1) / (1 + .6 * (n - 1)) * (f.phaseGuard > now() ? .1 : 1)); cracked.set(e.id, k => crack(f, k)); if (o.name) e.nameTag = o.name;
     for (const q of f.party.values()) { if (data(q).set.music) safe(() => q.playMusic('gs.music.' + (def.music ?? 'boss'), { fade: 1, loop: true, volume: .6 })); if (def.fog) safe(() => q.fogSettings.push('gs:' + def.fog, 'gs:fight')); }
-    const won = await loop(f); return won;
+    for (const q of f.party.values()) for (const w of arrived) safe(() => w(q, f)); const won = await loop(f); return won;
   } catch (e) { log('fight ' + id, e); return false; }
-  finally { run(p).starting = false; if (f) { fights.delete(f.e.id); bossScale.delete(f.e.id); cracked.delete(f.e.id); safe(() => f.e.isValid && f.e.remove()); for (const m of f.adds ?? []) safe(() => m.isValid && m.remove()); }
+  finally { run(p).starting = false; if (f) { fights.delete(f.e.id); bossScale.delete(f.e.id); cracked.delete(f.e.id); f.over = true; clear(f); safe(() => f.e.isValid && f.e.remove()); for (const m of f.adds ?? []) safe(() => m.isValid && m.remove()); }
     for (const q of (f ? [...f.party.values()] : party)) if (q.isValid) { safe(() => q.stopMusic()); safe(() => q.fogSettings.remove('gs:fight')); if (ar && inArena(q) && alive(q)) sendBack(q); } if (ar) later(40, () => freeArena(ar)); }
 }
 export const living = f => [...f.party.values()].filter(q => q.isValid && alive(q) && q.dimension.id === f.dim.id && dist(q.location, f.home) < 90);
@@ -43,7 +50,7 @@ async function loop(f) {
   while (true) {
     await wait(4); const L = living(f); if (!alive(e) || f.killed) { if (f.killed) { await finish(f, L); return true; } return false; }
     if (!L.length) { if (++empty > 25) { return false; } continue; } empty = 0; if (now() - f.t0 > 20 * 900) return false;
-    const h = hpct(e), nx = def.phases[f.phase + 1]; if (nx && h <= nx.at) { await transition(f); continue; }
+    const h = hpct(e), nx = def.phases[f.phase + 1]; if (nx && h <= nx.at) { await (TURN[f.id]?.at === f.phase + 1 ? turn : transition)(f); continue; } if (f.wantBrink && !nx) { await brink(f); continue; }
     if (f.staggered > now() || f.busy) continue; if (now() > (f.next ?? 0)) { f.busy = true; await act(f, L); f.busy = false; const ph = def.phases[f.phase]; f.next = now() + rnd(...(ph.gap ?? [26, 44])) * (f.enraged ? .6 : 1); if (!f.enraged && now() - f.t0 > (def.enrage ?? 240) * 20) enrage(f); }
   }
 }
@@ -86,11 +93,43 @@ export function kitFor(f) {
   }; return K;
 }
 /** One hit can end a phase, never skip one. Death is intercepted: at one hit point the boss kneels, speaks, and only then ends. */
-export function bossHurtBefore(ev, h) { const f = fights.get(ev.hurtEntity.id); if (!f) { if (ev.hurtEntity.typeId.startsWith('gs:boss_')) ev.cancel = true; return; } if (f.killed) { ev.cancel = true; return; } const nx = f.def.phases[f.phase + 1]; if (nx) { const floor = Math.max(1, nx.at * ev.hurtEntity.getComponent('minecraft:health').effectiveMax - 1); if (h - ev.damage < floor) ev.damage = Math.max(0, h - floor); } else if (ev.damage >= h) { ev.cancel = true; f.killed = true; f.interrupt = true; } }
+export function bossHurtBefore(ev, h) { const f = fights.get(ev.hurtEntity.id); if (!f) { if (ev.hurtEntity.typeId.startsWith('gs:boss_')) ev.cancel = true; return; } if (f.killed) { ev.cancel = true; return; } const nx = f.def.phases[f.phase + 1]; if (nx) { const floor = Math.max(1, nx.at * ev.hurtEntity.getComponent('minecraft:health').effectiveMax - 1); if (h - ev.damage < floor) ev.damage = Math.max(0, h - floor); } else { const max = ev.hurtEntity.getComponent('minecraft:health').effectiveMax, by = ev.damageSource.damagingEntity, p = isP(by) ? by : isP(dealing) ? dealing : null; if (f.brink > now()) { ev.cancel = true; if (p && now() > f.brinkT + 10) { f.by = p; f.killed = true; f.interrupt = true; } return; } if (h - ev.damage <= max * .07) { ev.damage = Math.max(0, h - max * .07); f.wantBrink = true; f.interrupt = true; } } }
+/** Halfway: the boss stops holding back. Another body, another arena, other attacks. */
+async function turn(f) {
+  const { e, dim, def } = f, T = TURN[f.id], big = def.body; ts(e, 1).guard = now() + 400; f.staggered = 0; f.interrupt = true; hold(f, true); const c0 = { ...e.location }, q = big === 'dragon' ? up(f.c, 1) : c0; if (big === 'dragon') for (let i = 1; i <= 8; i++) { safe(() => e.teleport(U.mix(c0, q, i / 8))); await wait(1); }
+  const L = living(f), n = L[0] ? yawOf(sub(L[0].location, q)) : 180; safe(() => e.setRotation({ x: 0, y: n })); const cams = Promise.all(L.map(p => play(p, 'boss_turn', { id: f.id, c: q, line: T.say, name: T.name }))); ban(f, big === 'colossus' ? 'colossus.stagger' : big === 'dragon' ? 'dragon.stagger' : 'f.turn'); snd(dim, 'ult_charge', q); gather(dim, f.auth, () => up(q, f.st.h * .5), 34, 7);
+  for (let i = 0; i < 6; i++) { split(dim, f.auth, up(polar(q, i * 2.2, 1.5 + i * .6), .06), 1.6 + i * .3); burst(dim, f.auth, up(q, rnd(.4, f.st.h)), 1, .5); shake(f, .1 + i * .06, .3); await wait(6); } if (!alive(e)) return; safe(() => e.triggerEvent('gs:turned')); f.turned = true; f.dmg *= 1.08;
+  snd(dim, 'ult_impact', q); snd(dim, big ? 'boss_roar' : 'boss_enrage', q); impact(dim, f.auth, q, 9, 3, { noscar: true }); heavens(dim, f.auth, q, 110, 60); shake(f, 1, .9); ban(f, big === 'colossus' ? 'colossus.roar' : big === 'dragon' ? 'dragon.roar' : 'f.release'); for (const p of L) if (dist(p.location, q) < 8) shove(p, sub(p.location, q), 1.6, .4); safe(() => ruin(f, T)); for (let i = 0; i < 3; i++) { wave(dim, f.auth, q, 16 + i * 8); await wait(8); }
+  await cams; if (!alive(e)) return; nextPhase(f); f.next = now() + 50; const ph = def.phases[f.phase]; ts(e, 1).guard = 0; f.interrupt = false; if (ph.enter) await safeMove(f, ph.enter); await wait(10); if (alive(e)) hold(f, false);
+}
+/** The arena goes with it: cracks of light run through the floor, the outer rim falls away, and stones hang in the air. Outside an arena no block is touched. */
+async function ruin(f, T) {
+  const { dim, c } = f, R = f.ar ? 21 : 13; f.props ??= []; for (let i = 0, n = 5 + U.Q * 2; i < n; i++) { const z = polar(c, i / n * TAU + .3, R + 4), k = i % 2 ? 'ruin' : 'pillar', e = fx(dim, k, up(f.ar ? z : groundAt(dim, up(z, 6), 14), -7), { size: k === 'ruin' ? 1.2 : 1.8, auth: f.auth, yaw: i * 50, life: 20 * 900, keep: true, grow: 20 }); if (e) f.props.push(e); }
+  go(async () => { const P = f.props.map(e => ({ ...e.location })); for (let i = 1; i <= 14; i++) { f.props.forEach((e, j) => e.isValid && move(e, up(P[j], 7 * i / 14))); await wait(2); } for (let t = 0; !f.over && f.props.length; t++) { await wait(6); if (t % 6 === 0) { const q = polar(c, rnd(TAU), rnd(4, R - 3)); part(dim, f.auth + '_mote', up(q, .3), { n: 6, radius: 1.6 }); } } });
+  if (!f.ar) return; f.R = 19; const y = Math.floor(c.y) - 1, X = Math.floor(c.x), Z = Math.floor(c.z), rim = []; if (T.glow) for (let i = 0; i < 9; i++) { let a = i / 9 * TAU + rnd(.3); for (let r = 2; r < 20; r += .8) { a += rnd(-.1, .1); const x = Math.round(X + Math.sin(a) * r), z = Math.round(Z + Math.cos(a) * r); safe(() => { const b = dim.getBlock({ x, y, z }); if (b?.isSolid) b.setType(T.glow); }); } await wait(1); }
+  for (let x = -24; x <= 24; x++) for (let z = -24; z <= 24; z++) { const r = Math.hypot(x, z); if (r > 20.4 && r < 24.4) rim.push([r + rnd(3), x, z]); } rim.sort((a, b) => b[0] - a[0]); for (let i = 0; i < rim.length && !f.over; i++) { const [, x, z] = rim[i]; safe(() => dim.runCommand(`fill ${X + x} ${y - 9} ${Z + z} ${X + x} ${y} ${Z + z} air`)); if (i % 16 === 0) { burst(dim, 'earth', V(X + x, y + 1, Z + z)); if (i % 48 === 0) { snd(dim, 'hit_earth', V(X + x, y, Z + z), .8, .6); const s = fx(dim, 'boulder', V(X + x, y, Z + z), { size: 1.4, life: 30 }); go(async () => { for (let j = 1; j <= 14; j++) { move(s, V(X + x, y - j * j * .12, Z + z), j * 20); await wait(1); } drop(s); }); } await wait(1); } }
+}
+/** At the very edge of defeat it goes down on its knees. Whoever strikes now ends it, in the way of their own Authority. */
+async function brink(f) {
+  const { e, dim, def } = f, big = def.body; f.wantBrink = false; f.interrupt = true; hold(f, true); f.staggered = now() + 170; f.brinkT = now(); f.brink = now() + 160; f.crack = 0; snd(dim, 'boss_stagger', e.location); snd(dim, 'cine_heart', e.location, 1); flash(dim, mid(e), 8, [1, .3, .25]); const q0 = { ...e.location }; if (big === 'dragon') { const q = up(f.c, .4); for (let i = 1; i <= 10; i++) { safe(() => e.teleport(U.mix(q0, q, i / 10))); await wait(1); } shake(f, .7, .5); wave(dim, f.auth, q, 16); } ban(f, big === 'colossus' ? 'colossus.stagger' : big === 'dragon' ? 'dragon.stagger' : 'f.broken');
+  for (const p of living(f)) safe(() => headline(p, '§c§lFINISH IT', '§fStrike now', { fadeInDuration: 0, stayDuration: 50, fadeOutDuration: 10 })); for (let i = 0; f.brink > now() && !f.killed && alive(e); i++) { if (i % 5 === 0) { U.ringb(dim, mid(e), 3.4, [1, .3, .25]); snd(dim, 'cine_heart', e.location, .8, 1 + i * .01); } if (i % 15 === 10) ban(f, big === 'colossus' ? 'colossus.stagger' : big === 'dragon' ? 'dragon.stagger' : 'f.broken'); for (const p of living(f)) run(p).msg = { t: now() + 6, m: '§c§lStrike to finish it' }; await wait(4); }
+  if (f.killed || !alive(e)) return; f.brink = 0; f.staggered = 0; f.interrupt = false; const h = e.getComponent('minecraft:health'); h.setCurrentValue(Math.min(h.effectiveMax, h.effectiveMax * .16)); talk(f, '...You hesitated.'); impact(dim, f.auth, e.location, 6, 2, { noscar: true }); ban(f, big === 'colossus' ? 'colossus.roar' : big === 'dragon' ? 'dragon.roar' : 'g.enrage'); snd(dim, 'boss_enrage', e.location); for (const p of living(f)) if (dist(p.location, e.location) < 7) shove(p, sub(p.location, e.location), 1.4, .3); await wait(16); if (alive(e)) hold(f, false);
+}
+const BODY = { hit: ['f.hit', 'colossus.stagger', 'dragon.stagger'], lift: ['f.lifted', 'colossus.stagger', 'dragon.stagger'], tumble: ['f.air_hit', 'colossus.stagger', 'dragon.stagger'], stun: ['f.broken', 'colossus.stagger', 'dragon.stagger'], kneel: ['f.broken', 'colossus.stagger', 'dragon.stagger'], puppet: ['f.lifted', 'colossus.stagger', 'dragon.stagger'], down: ['f.slain', 'colossus.stagger', 'dragon.stagger'] };
+/** Performs the signature strike of an Authority on a victim that is standing still. o.who: who strikes, o.hit: called when it lands, o.fixed: the victim may not be moved. */
+export async function perform(a, e, from, o = {}) {
+  const dim = e.dimension, q = { ...e.location }, P = frame(q, from), s = troupe(dim, q), F = FIN[a], id = e.typeId.replace('gs:boss_', ''), st = BOSS_STATS[id], bi = { colossus: 1, dragon: 2 }[BOSS[id]?.body] ?? 0, kind = ACTOR_KIND['turned_' + id] !== undefined ? 'turned_' + id : 'hollow', wide = bi ? 1.4 : 1;
+  const x = { a, dim, H: st?.h ?? 2, kind, size: st?.scale ?? 1.1, body: { move: z => { if (!o.fixed) safe(() => e.isValid && e.teleport(z)); }, anim: n => { if (e.isValid && (!o.fixed || n === 'hit')) anim(e, BODY[n][bi]); } }, who: { anim: n => o.who && (!isP(o.who) || data(o.who).set.body) && anim(o.who, n) }, hit: (r, tier, z = P(0, 0, 0)) => { impact(dim, a, z, r * wide, tier, { noscar: true }); snd(dim, 'ult_impact', z); snd(dim, 'hit_' + a, z); s.shake(1.1, .9); safe(() => o.hit?.(z)); } };
+  try { await F.run(s, P, x); } catch (er) { if (er !== s.STOP) log('strike ' + a, er); } finally { s.close(); if (e.isValid && !o.fixed) safe(() => e.teleport(q)); }
+}
+async function finisher(f, L) {
+  const { e, dim } = f, p = f.by?.isValid ? f.by : L[0]; if (!p || !e.isValid) return; const a = data(p).auth ?? 'soul', q = groundAt(dim, up(e.location, 1), 6), big = f.st.h > 4 ? 1.35 : 1; safe(() => e.teleport(q)); let d = flat(sub(p.location, q)); if (!(Math.hypot(d.x, d.z) > .1)) d = V(0, 0, -1); const z = groundAt(dim, up(add(q, d, 5 * big), 2), 5); if (Math.abs(z.y - q.y) < 2.5) safe(() => p.teleport(z, { rotation: { x: 0, y: yawOf(mul(d, -1)) } })); safe(() => e.setRotation({ x: 0, y: yawOf(d) })); for (const s of L) run(s).iframe = now() + 160; await wait(2);
+  const cams = L.map(s => play(s, 'finisher', { a, id: f.id, c: q, from: add(q, d, 5) })); await perform(a, e, add(q, d, 5), { who: p }); await Promise.all(cams); if (p.isValid) data(p).stats.finishers = (data(p).stats.finishers ?? 0) + 1;
+}
 export function bossDied(e) { const f = fights.get(e.id); if (f && !f.killed) f.killed = true; }
 async function finish(f, L) {
   const { e, dim, id, def } = f; f.over = true; for (const m of f.adds ?? []) safe(() => { burst(dim, 'void', mid(m)); m.remove(); }); const pos = e.isValid ? { ...e.location } : f.c; if (e.isValid) { hold(f, true); ts(e, 1).guard = now() + 400; }
-  L = [...f.party.values()].filter(q => q.isValid); await Promise.all(L.map(q => play(q, def.outro ?? 'boss_outro', { id, c: pos, e }))); if (e.isValid) { ban(f, def.body === 'colossus' ? 'colossus.death' : def.body === 'dragon' ? 'dragon.death' : 'g.death'); snd(dim, 'boss_death', pos); for (let i = 0; i < 9; i++) { burst(dim, f.auth, up(pos, 1 + i * .25), 2, 1.2); if (i % 3 === 0) wave(dim, f.auth, pos, 10 + i * 2); await wait(6); } flash(dim, up(pos, 1.5), 14, [1, .95, .85]); safe(() => e.remove()); }
+  L = [...f.party.values()].filter(q => q.isValid); await finisher(f, L).catch(x => log('finisher', x)); await Promise.all(L.map(q => play(q, def.outro ?? 'boss_outro', { id, c: pos, e }))); if (e.isValid) { ban(f, def.body === 'colossus' ? 'colossus.death' : def.body === 'dragon' ? 'dragon.death' : 'g.death'); snd(dim, 'boss_death', pos); for (let i = 0; i < 9; i++) { burst(dim, f.auth, up(pos, 1 + i * .25), 2, 1.2); if (i % 3 === 0) wave(dim, f.auth, pos, 10 + i * 2); await wait(6); } flash(dim, up(pos, 1.5), 14, [1, .95, .85]); safe(() => e.remove()); }
   for (const q of L) { if (!q.isValid) continue; const d = data(q), first = !d.boss[id]; d.boss[id] = (d.boss[id] ?? 0) + 1; touch(q); toast(q, 'boss', def.win ?? 'Defeated', `§f${f.st.name}`); addXp(q, Math.max(def.xp ?? 300, need(d.level) * 2.5) * (first ? 1 : .35)); essence(q, (def.essence ?? 20) * (first ? 1 : .4)); loot(q, id, first); for (const w of wins) safe(() => w(q, id, f)); }
   if (f.ar) await wait(70);
 }

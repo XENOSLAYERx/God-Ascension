@@ -10,6 +10,15 @@
      "type": "bool",
      "default": false,
      "client_sync": true
+    },
+    "gs:form": {
+     "type": "int",
+     "range": [
+      0,
+      1
+     ],
+     "default": 0,
+     "client_sync": true
     }
    }
   },
@@ -118,6 +127,11 @@
   },
   "component_groups": {
    "gs:fight": {},
+   "gs:turned": {
+    "minecraft:scale": {
+     "value": 1.4
+    }
+   },
    "gs:hold": {
     "minecraft:movement": {
      "value": 0.0
@@ -157,6 +171,16 @@
      "component_groups": [
       "gs:fight"
      ]
+    }
+   },
+   "gs:turned": {
+    "add": {
+     "component_groups": [
+      "gs:turned"
+     ]
+    },
+    "set_property": {
+     "gs:form": 1
     }
    },
    "gs:gone": {

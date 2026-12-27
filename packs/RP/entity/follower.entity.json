@@ -43,12 +43,18 @@
     "arms": "animation.gs.g.arms",
     "clap": "animation.gs.g.clap",
     "dance": "animation.gs.g.dance",
+    "guard": "animation.gs.f.guard",
+    "run": "animation.gs.f.run",
+    "hit": "animation.gs.f.swing_a",
+    "hit2": "animation.gs.f.swing_b",
+    "melee": "controller.animation.gs.soldier",
     "move": "controller.animation.gs.follower"
    },
    "scripts": {
     "animate": [
      "move",
-     "look"
+     "look",
+     "melee"
     ],
     "scale": "query.property('gs:role') == 8 ? 0.62 : 1.0"
    },

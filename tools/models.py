@@ -66,8 +66,10 @@ def body(m, torso, robe, trim, skin_, c, auth, hem=True):
         B('skirt', (-3, 0, -3.6), (6, 12, 0), S('tabard', 6, 12, c[1], trim, c[0]), (-4, 0, 0), (0, 12, -3)); m.pair('skirt', 'skirt', (2, 5, -3), (4, 7, 6), ('plate', robe, trim), (0, 0, -7), (3, 12, 0))
         for L, s in (('leftArm', 1), ('rightArm', -1)): B(L, (f(s, 4, 4), 12, -2), (4, 12, 4), ('skin', skin_)); B(L, (f(s, 3.5, 5), 11.5, -2.5), (5, 7, 5), ('plate', robe, trim, 'bt'))
         for L, x in (('leftLeg', 0), ('rightLeg', -4)): B(L, (x, 0, -2), (4, 12, 4), ('plate', robe)); B(L, (x-.5, 0, -2.5), (5, 7, 5), ('plate', robe, trim, 't'))
-def god(k):
-    g = GODS[k]; sk, hr, robe, trim, eye, cr, wg, torso = g['look']; c = AUTH[g['auth']]['c']; m = Model('gs.god_'+k, vis=(7, 5, 1.8)); rig(m); B = m.cube; face, hs, pa, cp = TR[k]
+def god(k, two=False):
+    """two: what a god turns into halfway through a fight. The same person, with the lid off."""
+    g = GODS[k]; sk, hr, robe, trim, eye, cr, wg, torso = g['look']; c = AUTH[g['auth']]['c']; m = Model('gs.'+('turned_' if two else 'god_')+k, vis=(9, 7, 2.2) if two else (7, 5, 1.8)); rig(m); B = m.cube; face, hs, pa, cp = TR[k]
+    if two: robe, trim, eye, cp, pa = TURNED[k], c[0], '#ffffff', 1, {'robe': 'spike', 'leaf': 'rock'}.get(pa, pa); hr = c[0] if hs else hr
     B('head', (-4, 24, -4), (8, 8, 8), ('wrap', ('skin', sk) if k in ('mourne', 'nihara') else ('hair', hr) if hs else ('skin', sk), ('face', face, sk, hr, eye, trim)))
     if hs: B('head', (-5, 24, -5), (10, 9, 10), ('bangs', hr, hs))
     if hs == 'long': B('head', (-4, 14, 4.2), (8, 12, 1), ('cloth', hr, None))
@@ -76,7 +78,21 @@ def god(k):
     if k in ('mourne', 'nihara'): h = robe; B('head', (-5, 23, -4.4), (10, 11, 10), ('bangs', h, 'long')); B('head', (-3, 27, 5), (6, 6, 3), ('cloth', h, None)); B('body', (-5, 21, -3), (10, 4, 7), ('cloth', h, trim, 1))
     body(m, torso, robe, trim, sk, c, g['auth']); pauldrons(m, pa, c, trim, robe if pa != 'rock' else '#8a7458')
     if cp: B('cape', (-6, 1, 3.4), (12, 22, 0), S('cape', 12, 22, c[1] if k != 'aurelion' else '#c83a3a', trim, g['auth'], c[0], k in ('nyxara', 'nihara', 'zerakh', 'karthos')), (7, 0, 0), (0, 23, 3.4))
-    wings(m, wg, c); crown(m, cr if cr != 'hood' else 'halo2', c); weapon(m, AUTH[g['auth']]['wshape'], c); return m
+    wings(m, wg, c); crown(m, cr if cr != 'hood' else 'halo2', c); weapon(m, AUTH[g['auth']]['wshape'], c)
+    if two:
+        n = 38; [B('cape', (-n//2, 27-n//2, 9.4+i*.3), (n, n, 0), S('ring', n, 17-i*3.5, c[i])) for i in range(2)]  # a second, larger wheel behind the wings
+        for i, (x, y, h, r) in enumerate(((7, 24, 13, -34), (10, 19, 11, -58), (5, 28, 15, -14))): m.pair('body', 'body', (x-1.5, y, 3), (3, h, 3), ('crystal', c[0]), (-12, 0, r), (x, y, 4.5))  # crystals break out of the back
+        [m.pair('leftArm', 'rightArm', (8.2, 13+i*4, -1), (1, 3, 2), ('glow', c[0]), (0, 0, -24), (8, 13+i*4, 0)) for i in range(2)]; B('body', (-2.5, 15, -3.7), (5, 5, 1), ('glow', '#ffffff')); B('body', (-1, 11.5, -3.6), (2, 9, 1), ('glow', c[0])); m.pair('leftLeg', 'rightLeg', (1, 3, -3.2), (2, 5, 1), ('glow', c[0]))
+    return m
+TURNED = {'vaelkor': '#101c4a', 'karthos': '#2a0808', 'elyssar': '#2a2a6a', 'aurelion': '#6a3a10', 'ignara': '#2a0a06', 'chronael': '#0a2228', 'zerakh': '#1a0606'}
+ARMY = {'legion': ('#7a1c1c', '#e8b43c', '#d8a27a', '#2a1410', 'spear', '#ffb08a'), 'stormguard': ('#2c4a86', '#9fe0ff', '#b8845a', '#c8d8f0', 'sword', '#8fdcff')}
+def soldier(k):
+    """The rank and file of heaven: one host under the Red Banner, one under the storm."""
+    robe, trim, sk, hr, w, gl = ARMY[k]; m = Model('gs.'+k, vis=(3, 3, 1)); rig(m); B = m.cube; [(m.bones.pop(x), m.order.remove(x)) for x in ('wingL2', 'wingR2', 'wingL', 'wingR')]
+    B('head', (-4, 24, -4), (8, 8, 8), ('wrap', ('hair', hr), ('face', 'stern', sk, hr, gl, trim))); B('head', (-5, 24, -5), (10, 9, 10), ('bangs', robe, 'short')); B('head', (-5, 30, -5), (10, 3, 10), ('plate', robe, trim, 'b')); body(m, 'armor', robe, trim, sk, (gl, trim, '#201410'), 'war' if k == 'legion' else 'thunder'); pauldrons(m, 'big' if k == 'legion' else 'spike', (gl, trim, '#201410'), trim, robe); weapon(m, w, (gl, trim, '#302820'))
+    if k == 'legion': B('head', (-1, 32, -5), (2, 5, 11), ('hair', '#e04a30')); B('leftArm', (8.5, 7, -5), (1, 16, 11), ('plate', robe, trim, 'bt')); B('leftArm', (9.3, 13, -1.5), (1, 4, 4), ('glow', gl))
+    else: m.pair('head', 'head', (4.5, 29, -1), (1, 9, 4), ('plate', '#dfe8f4', trim), (18, 0, -14), (5, 29, 0)); B('cape', (-6, 3, 3.4), (12, 20, 0), S('cape', 12, 20, '#1c3a7a', trim, 'thunder', '#dff4ff', True), (7, 0, 0), (0, 23, 3.4)); B('leftArm', (8.5, 11, -3), (1, 9, 7), ('plate', '#dfe8f4', trim, 'bt'))
+    return m
 def regalia(k):
     """Worn divine form: bones bind to the player's skeleton, so it follows every player animation."""
     a = AUTH[k]; c = a['c']; look = GODS[a['god']]['look']; trim = look[3]; m = Model('gs.regalia_'+k, vis=(7, 5, 1.8))
@@ -114,8 +130,8 @@ def folk(k):
     if k == 'singer': B('head', (-5, 31, -5), (10, 1, 10), ('gold', trim)); B('cape', (-6, 1, 3.4), (12, 22, 0), S('cape', 12, 22, '#a83a5a', trim, 'light', '#ffe9a8', True), (7, 0, 0), (0, 23, 3.4))
     if prop in ('cane', 'lantern', 'banner'): weapon(m, 'staff', {'cane': ('#8a6a3a', '#6a4a2a', '#4a3018'), 'lantern': ('#ffd98a', '#c89040', '#5a4020'), 'banner': ('#fff0b8', trim, '#5a2a3a')}[prop])
     return m
-def hollow(kind):
-    m = Model('gs.'+kind, vis=(4, 4, 1.4)); rig(m); B = m.cube; v, p = '#241a38', '#b06aff'; bn = '#cfc4dc'
+def hollow(kind, two=False):
+    m = Model('gs.'+('turned_herald' if two else kind), vis=(6, 6, 1.6) if two else (4, 4, 1.4)); rig(m); B = m.cube; v, p = '#241a38', '#b06aff'; bn = '#cfc4dc'
     if kind == 'choirling':
         for x, y, z, r in ((-4, 24, -5, 0), (-10, 20, -2, 32), (2, 20, -2, -32)): B('head', (x, y, z), (8, 8, 8) if not r else (7, 7, 7), ('wrap', ('skin', '#b8c8f0'), ('face', 'closed' if r else 'glow', '#b8c8f0', '#e8f0ff', '#5a7aff')), (0, r, 0)) if not r else B('head', (x, y, z), (8, 8, 8), ('wrap', ('skin', '#98a8e0'), ('face', 'closed', '#98a8e0', '#c8d4ff', '#5a7aff')), (0, r, 0))
         B('body', (-3, 12, -2), (6, 11, 4), ('cloth', '#4a5ab0', '#a8f0ff', 1)); B('skirt', (-4, 4, -3), (8, 9, 6), ('void', '#4a5ab0', '#a8f0ff', .5, False)); [B('skirt', (x, 0, -1), (2, 5, 2), ('glow', '#a8f0ff', 60)) for x in (-3, 1)]; wings(m, 'spirit', ('#a8e8ff', '#7a8cff', '#1c2160')); B('halo', (-13, 17, 5.4), (26, 26, 0), S('halo', 'broken', '#a8f0ff', '#7a8cff', '#1c2160')); return m
@@ -127,21 +143,23 @@ def hollow(kind):
     B('head', (-4, 24, -4), (8, 8, 8), ('wrap', ('void', '#34284e', p, 0), ('face', 'hollow', '#4a3c66', '#100818', p)))
     if kn:
         met = '#4c4668'; tr = '#9a6ae0'; B('head', (-5, 24, -5), (10, 9, 10), ('bangs', met, 'short')); B('head', (-5, 30, -5), (10, 3, 10), ('plate', met, tr, 'b')); [B('head', (3 if f else -15, 28, -1), (12, 14, 0), S('horn_f', '#6a5c88', '#d8c8ff', 'ram', f), None) for f in (True, False)]; body(m, 'armor', met, tr, '#34284e', (p, '#5a3a9a', '#100818'), 'void'); pauldrons(m, 'spike', (p, '#5a3a9a', '#100818'), tr, met); B('cape', (-6, 1, 3.4), (12, 22, 0), S('cape', 12, 22, '#2e1c4e', tr, 'void', p, True), (7, 0, 0), (0, 23, 3.4)); weapon(m, 'greatsword', ('#a87af0', '#5a3a9a', '#0a0410'))
+        if two: wings(m, 'tatter', ('#d0a0ff', '#8a5ae0', '#1a0a30')); crown(m, 'hollow', ('#d0a0ff', '#8a5ae0', '#1a0a30')); B('body', (-2.5, 14, -3.7), (5, 7, 1), ('glow', '#d0a0ff')); [m.pair('body', 'body', (x, y, 3), (3, h, 3), ('crystal', '#a87af0'), (-10, 0, r), (x+1, y, 4)) for x, y, h, r in ((5, 25, 12, -30), (8, 20, 9, -56))]
     else:
         B('body', (-4, 12, -2), (8, 12, 4), ('wrap', ('void', v, p, 0), ('ribs', bn, p))); [B('body', (-1, 13+i*4, 2), (2, 2, 3), ('bone', bn), (-25, 0, 0)) for i in range(3)]
         for L, x in (('leftArm', 4), ('rightArm', -8)): B(L, (x, 7, -2), (4, 17, 4), ('void', v, p, .3)); [B(L, (x+q, 3, -2), (1, 5, 1), ('bone', bn)) for q in (0, 3)]; B(L, (x+1, 3, 1), (1, 5, 1), ('bone', bn))
         for L, x in (('leftLeg', 0), ('rightLeg', -4)): B(L, (x, 0, -2), (4, 12, 4), ('void', v, p, .25))
     return m
-def colossus():
-    m = Model('gs.colossus', 256, 256, vis=(9, 8, 3)); s, g, ms = '#8d8779', '#ffb454', '#6f9a48'; m.bone('root'); m.bone('waist', (0, 26, 0), 'root'); m.bone('body', (0, 28, 0), 'waist'); m.bone('head', (0, 54, -8), 'body'); m.bone('leftArm', (17, 52, 0), 'body'); m.bone('rightArm', (-17, 52, 0), 'body'); m.bone('leftLeg', (7, 26, 0), 'root'); m.bone('rightLeg', (-7, 26, 0), 'root'); B = m.cube
+def colossus(two=False):
+    m = Model('gs.turned_warden' if two else 'gs.colossus', 256, 256, vis=(11, 10, 3) if two else (9, 8, 3)); s, g, ms = ('#4a3f38', '#ff5a1c', None) if two else ('#8d8779', '#ffb454', '#6f9a48'); m.bone('root'); m.bone('waist', (0, 26, 0), 'root'); m.bone('body', (0, 28, 0), 'waist'); m.bone('head', (0, 54, -8), 'body'); m.bone('leftArm', (17, 52, 0), 'body'); m.bone('rightArm', (-17, 52, 0), 'body'); m.bone('leftLeg', (7, 26, 0), 'root'); m.bone('rightLeg', (-7, 26, 0), 'root'); B = m.cube
     B('waist', (-8, 24, -5), (16, 9, 10), ('stone', '#6f6a60', g)); B('waist', (-10, 22, -6), (20, 4, 12), ('gold', '#c89a48')); B('body', (-15, 33, -9), (30, 22, 18), ('wrap', ('stone', s, None, ms), ('core', g, 6))); B('body', (-13, 53, -7), (26, 7, 17), ('stone', '#7d776a', None, ms)); B('body', (-7, 38, -10), (14, 14, 1), ('wrap', ('gold', '#c89a48'), ('core', g, 5)))
     B('head', (-6, 50, -18), (12, 11, 11), ('wrap', ('stone', '#9a9484'), ('face', 'rockface', '#9a9484', '#4a463c', g))); B('head', (-7, 58, -19), (14, 4, 13), ('stone', '#7d776a', None, ms)); [m.pair('head', 'head', (6, 52, -16), (2, 6, 6), ('gold', '#c89a48')) for _ in (0,)]
-    [B('body', (x, 57, z), (w, h, w), ('crystal', '#ffc06a'), (r2, 0, r)) for x, z, w, h, r, r2 in ((6, 2, 5, 15, 16, -8), (-12, 3, 5, 12, -20, -10), (-2, 6, 4, 18, -3, -14), (13, 5, 3, 8, 30, -10))]; B('body', (-6, 56, 4), (3, 9, 3), BK, (0, 0, 8)); B('body', (-10, 63, 0), (10, 7, 10), ('leaves', '#5f9a44'))
+    [B('body', (x, 57, z), (w, h, w), ('crystal', '#ffc06a'), (r2, 0, r)) for x, z, w, h, r, r2 in ((6, 2, 5, 15, 16, -8), (-12, 3, 5, 12, -20, -10), (-2, 6, 4, 18, -3, -14), (13, 5, 3, 8, 30, -10))]; B('body', (-6, 56, 4), (3, 9, 3), BK, (0, 0, 8)); None if two else B('body', (-10, 63, 0), (10, 7, 10), ('leaves', '#5f9a44'))
+    if two: [B('body', (x, 54, z), (w, h, w), ('crystal', '#ff7a2a'), (r2, 0, r)) for x, z, w, h, r, r2 in ((10, -2, 6, 24, 34, -6), (-17, -1, 6, 22, -36, -6), (0, 8, 6, 26, 6, -30), (-9, 8, 5, 20, -12, -34))]; [m.pair('leftArm', 'rightArm', (24, y, -3), (6, 4, 4), ('crystal', '#ff7a2a'), (0, 0, -20), (24, y, 0)) for y in (16, 24, 40)]; B('body', (-4, 41, -11.2), (8, 8, 1), ('glow', '#ffe0a0'))
     for L, x in (('leftArm', 16), ('rightArm', -28)): B(L, (x+1, 32, -5), (10, 20, 10), ('stone', '#7d776a')); B(L, (x-2, 48, -8), (16, 10, 16), ('stone', s, None, ms)); B(L, (x-1, 12, -7), (14, 20, 14), ('rune', s, g)); B(L, (x-2, 29, -8), (16, 3, 16), ('gold', '#c89a48')); B(L, (x+1, 6, -6), (10, 7, 12), ('stone', '#6f6a60')); [B(L, (x+1+i*4, 3, -7), (3, 6, 5), ('stone', '#7d776a')) for i in range(3)]
     for L, x in (('leftLeg', 2), ('rightLeg', -13)): B(L, (x+1, 9, -5), (9, 17, 10), ('stone', '#7d776a')); B(L, (x-1, 0, -8), (13, 10, 15), ('stone', s, g, ms)); B(L, (x, 13, -7), (11, 6, 3), ('gold', '#c89a48'))
     return m
-def dragon():
-    m = Model('gs.dragon', 256, 256, vis=(14, 8, 3)); v, p, u = '#33244e', '#c07aff', '#6a4c94'; B = m.cube; m.bone('root'); m.bone('body', (0, 30, 0), 'root'); m.bone('neck1', (0, 36, -14), 'body'); m.bone('neck2', (0, 42, -24), 'neck1'); m.bone('head', (0, 47, -33), 'neck2'); m.bone('jaw', (0, 45, -36), 'head'); m.bone('tail1', (0, 32, 14), 'body'); m.bone('tail2', (0, 30, 28), 'tail1'); m.bone('tail3', (0, 28, 41), 'tail2')
+def dragon(two=False):
+    m = Model('gs.turned_umbraxis' if two else 'gs.dragon', 256, 256, vis=(16, 10, 3) if two else (14, 8, 3)); v, p, u = ('#150a1e', '#ff5ad0', '#4a1440') if two else ('#33244e', '#c07aff', '#6a4c94'); B = m.cube; m.bone('root'); m.bone('body', (0, 30, 0), 'root'); m.bone('neck1', (0, 36, -14), 'body'); m.bone('neck2', (0, 42, -24), 'neck1'); m.bone('head', (0, 47, -33), 'neck2'); m.bone('jaw', (0, 45, -36), 'head'); m.bone('tail1', (0, 32, 14), 'body'); m.bone('tail2', (0, 30, 28), 'tail1'); m.bone('tail3', (0, 28, 41), 'tail2')
     for s, n in ((1, 'L'), (-1, 'R')): m.bone('wing'+n, (8*s, 40, -6), 'body'); m.bone('tip'+n, (36*s, 40, -6), 'wing'+n); m.bone('legF'+n, (7*s, 26, -8), 'body'); m.bone('legB'+n, (7*s, 26, 9), 'body')
     B('body', (-9, 25, -14), (18, 17, 15), ('scales', v, p)); B('body', (-7, 26, 1), (14, 14, 13), ('scales', v, p)); B('body', (-6, 23, -15), (12, 4, 28), ('plate', u)); [B('body', (-1, 40, z), (2, h, 4), ('crystal', p), (-24, 0, 0)) for z, h in ((-12, 6), (-6, 8), (0, 7), (6, 6), (11, 5))]
     B('neck1', (-5, 32, -26), (10, 11, 13), ('scales', v, p)); B('neck1', (-3, 31, -26), (6, 2, 12), ('plate', u)); B('neck2', (-4, 39, -35), (8, 9, 12), ('scales', v, p)); B('neck2', (-1, 47, -33), (2, 5, 4), ('crystal', p), (-24, 0, 0)); B('neck1', (-1, 42, -22), (2, 5, 4), ('crystal', p), (-24, 0, 0))
@@ -154,8 +172,9 @@ def dragon():
         B('wing'+n, (8 if f else -36, 40, -5), (28, 0, 28), ('memb', v, p, not f, 28, 28)); B('tip'+n, (36 if f else -66, 40, -5), (30, 0, 28), ('memb', v, p, not f, 30, 28))
     for a, z in (('legF', -12), ('legB', 5)): m.pair(a+'L', a+'R', (5, 14, z), (6, 13, 8), ('scales', v)); m.pair(a+'L', a+'R', (6, 3, z+2), (4, 12, 5), ('scales', v)); m.pair(a+'L', a+'R', (5, 0, z-2), (6, 3, 8), ('scales', u)); [m.pair(a+'L', a+'R', (5+i*2, 0, z-4), (1, 2, 3), ('bone', '#d8cce8')) for i in range(3)]
     return m
-def silence():
-    m = Model('gs.silence', 256, 256, vis=(10, 9, 3)); rig(m); v, p = '#17101f', '#b89aff'; ml = '#f2ecf6'; B = m.cube
+def silence(two=False):
+    m = Model('gs.turned_silence' if two else 'gs.silence', 256, 256, vis=(12, 11, 3) if two else (10, 9, 3)); rig(m); v, p = ('#050208', '#ff7ac0') if two else ('#17101f', '#b89aff'); ml = '#1c1226' if two else '#f2ecf6'; B = m.cube
+    if two: B('head', (-4, 26, -5.6), (8, 2, 1), ('glow', '#ffd0ee')); B('halo', (-24, 6, 9), (48, 48, 0), S('ring', 48, 21, '#ff7ac0')); B('body', (-2, 14, -3), (4, 6, 1), ('glow', '#ffd0ee'))
     B('head', (-4, 24, -4), (8, 9, 8), ('void', v, p, 0)); B('head', (-4, 24, -5), (8, 9, 1), ('wrap', ('skin', ml), ('face', 'mask', ml, v, p))); B('head', (-5, 23, -4.4), (10, 12, 10), ('bangs', v, 'long')); [m.cube('halo', (-18, 12, 6+i), (36, 36, 0), S('ring', 36, 15.5-i*3, '#e8dcff' if i == 0 else '#8a5ae0')) for i in range(2)]
     B('body', (-4, 12, -2), (8, 12, 4), ('wrap', ('void', v, p, 0), ('ribs', ml, p))); B('body', (-6, 20, -3), (12, 5, 6), ('cloth', '#2a1c3e', '#8a6ad0', 1)); B('skirt', (-5, 5, -3), (10, 8, 6), ('void', v, p, 0)); B('skirt', (-7, -3, -5), (14, 9, 10), ('void', v, p, .4)); B('skirt', (-10, -10, 0), (20, 14, 0), S('cape', 20, 14, '#2a1c3e', '#8a6ad0', None, p, True)); B('skirt', (-10, -10, 0), (20, 14, 0), S('cape', 20, 14, '#2a1c3e', '#8a6ad0', None, p, True), (0, 90, 0), (0, 0, 0))
     for L, x in (('leftArm', 5), ('rightArm', -8)): B(L, (x, 14, -1), (3, 10, 3), ('void', v, p, 0)); B(L, (x, 3, -1), (3, 12, 3), ('void', v, p, .5)); [B(L, (x+q, -3, z), (1, 7, 1), ('bone', ml)) for q, z in ((0, -1), (2, -1), (1, 1))]
@@ -172,7 +191,7 @@ def golem():
     for L, x in (('leftArm', 8), ('rightArm', -14)): B(L, (x, 18, -3), (6, 9, 6), ('marble', w)); B(L, (x-1, 5, -4), (8, 11, 8), ('marble', w, g)); B(L, (x-1, 23, -4), (8, 6, 8), ('gold', g))
     for L, x in (('leftLeg', 1), ('rightLeg', -7)): B(L, (x, 0, -3), (6, 11, 7), ('marble', w, g))
     m.bones['leftArm']['pivot'] = (8, 25, 0); m.bones['rightArm']['pivot'] = (-8, 25, 0); return m
-FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock', 'plaza']+skyart.SKIES
+FXK = ['spear', 'orb', 'meteor', 'sword', 'banner', 'tree', 'door', 'leviathan', 'clock', 'crystal', 'hole', 'boulder', 'portal', 'aegis', 'star', 'bolt', 'island', 'temple', 'spire', 'dome', 'storm', 'gatearch', 'hand', 'shardrock', 'plaza', 'field', 'ruin', 'pillar', 'slab']+skyart.SKIES
 def fx(k):
     m = Model('gs.fx_'+k, 128, 128, vis=(12, 12, 4)); m.bone('root'); m.bone('spin', (0, 8, 0), 'root'); m.bone('spin2', (0, 8, 0), 'root'); B = m.cube; W, L = '#f0f4ff', '#c4d0e8'; b = 'spin'; MB, G = ('marble', '#eee8da'), ('gold', '#e8b43c'); MT = ('marble', '#eee8da', '#e8b43c'); GR = ('stone', '#9a8f7c', None, '#7fb852')
     if k == 'spear': B(b, (-.5, 7.5, -14), (1, 1, 30), ('glow', L)); B(b, (-1.5, 6.5, -20), (3, 3, 7), ('crystal', W)); B(b, (-.5, 7.5, -25), (1, 1, 5), ('glow', W)); B(b, (-4, 7.5, -15), (8, 1, 2), ('crystal', L)); B(b, (-.5, 4, -15), (1, 8, 2), ('crystal', L)); B(b, (-1, 7, 14), (2, 2, 3), ('crystal', L))
@@ -216,10 +235,22 @@ def fx(k):
             B('root', (x-5, -4, z-5), (10, 5, 10), MT); B('root', (x-3, 1, z-3), (6, h, 6), MB); B('root', (x-4, 3, z-4), (8, 2, 8), G)
             if h > 28: B('root', (x-5, h+1, z-5), (10, 3, 10), MT); B('root', (x-4, h+4, z-4), (8, 2, 8), G); B(b, (x-2, h+7, z-2), (4, 5, 4), ('glow', '#8fe8ff'))
         B('root', (-27, 47, 45), (54, 5, 10), MT); B('root', (-20, 52, 46), (40, 3, 8), G); B('root', (-4, 47, 43), (8, 8, 2), ('glow', '#ffe9a8'))
+    elif k == 'field':  # a plain in heaven that has been fought over. Top at y = 0; size 5 makes it 40 blocks long and 24 deep.
+        ST = lambda c: ('stone', c); m.vis = (24, 12, 0)
+        B('root', (-64, -5, -30), (128, 5, 60), ('tiles', '#8a7a6a', '#5a4a40')); B('root', (-54, -5.4, -38), (108, 5, 76), ('tiles', '#75675a', '#4a3c34')); B('root', (-58, -12, -34), (116, 8, 68), ST('#6a5c50')); B('root', (-44, -20, -26), (88, 9, 52), ST('#5e5248')); B('root', (-26, -30, -16), (52, 11, 32), ST('#50463e'))
+        [B('root', (x, .06, z), (w, .1, 1.2), ('glow', '#ff7a2a'), (0, r, 0), (x, 0, z)) for x, z, w, r in ((-40, -8, 18, 24), (-22, 10, 14, -30), (4, -14, 20, 12), (26, 8, 16, -18), (38, -12, 12, 40), (-8, 18, 16, 6))]
+        for x, z, h, r in ((-46, 26, 26, 4), (-28, 32, 14, -10), (-6, 33, 34, 0), (16, 32, 10, 16), (34, 30, 30, -3), (50, 24, 18, 9), (-58, 8, 20, -6), (59, 6, 24, 5)): B('root', (x-4, -1, z-4), (8, 4, 8), MT); B('root', (x-2.5, 3, z-2.5), (5, h, 5), MB, (0, 0, r), (x, 3, z))
+        [B('root', (x, -.5, z), (s_, s_*.6, s_), ST('#9a8f7c'), (r, r*2, r), (x, 0, z)) for x, z, s_, r in ((-34, -20, 5, 14), (-14, 26, 6, 30), (10, 24, 4, 50), (24, -22, 5, 22), (44, -16, 6, 70), (-52, -14, 7, 8))]
+    elif k == 'ruin': B('root', (-9, 0, -4), (18, 5, 8), ('stone', '#8a806e')); B('root', (-9, 5, -4), (7, 14, 7), ('stone', '#9a8f7c')); B('root', (3, 5, -3), (5, 7, 6), ('stone', '#8a806e')); B('root', (-10, 18, -5), (9, 3, 9), MT); B('root', (0, 0, -9), (6, 5, 5), MB, (0, 30, 10), (0, 0, -9)); B('root', (-14, 0, 2), (5, 3, 6), MB, (0, -20, 0), (-14, 0, 2))
+    elif k == 'pillar': B('root', (-6, 0, -6), (12, 4, 12), ('stone', L)); B('root', (-4, 4, -4), (8, 40, 8), ('rune', '#8a8a9a', W)); B('root', (-6, 44, -6), (12, 4, 12), ('stone', L)); B('spin2', (-2, 50, -2), (4, 6, 4), ('crystal', W))
+    elif k == 'slab': B('root', (-16, -6, -16), (32, 6, 32), ('tiles', '#c8c0e0', '#e8b43c')); B('root', (-12, -12, -12), (24, 7, 24), ('stone', '#9a8f7c')); B('root', (-6, -18, -6), (12, 7, 12), ('stone', '#7a7060'))
     return m
 def all_models():
     ms = {'god_'+k: god(k) for k in GODS}; ms['silence'] = silence(); ms['colossus'] = colossus(); ms['dragon'] = dragon(); ms['thornwolf'] = wolf(); ms['golem'] = golem()
     for k in ('hollow', 'hollow_knight', 'shade', 'choirling'): ms[k] = hollow(k)
+    for k in TURNED: ms['turned_'+k] = god(k, True)
+    ms['turned_herald'] = hollow('hollow_knight', True); ms['turned_warden'] = colossus(True); ms['turned_umbraxis'] = dragon(True); ms['turned_silence'] = silence(True)
+    for k in ARMY: ms[k] = soldier(k)
     for k in FOLLOWERS: ms['follower_'+k] = follower(k)
     for k in LOOKS: ms['follower_'+k] = folk(k)
     for k in AUTH: ms['regalia_'+k] = regalia(k)
@@ -231,7 +262,7 @@ def build():
     ms = all_models(); groups = {}
     for k, m in ms.items():
         for b in m.bones.values(): b['cubes'] = [c for c in b['cubes'] if c['m']]
-        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') else 'creatures', []).append(m.geo())
+        m.declash(); m.pack(); m.paint(f'{RP}/textures/gs/entity/{k}.png'); groups.setdefault('gods' if k.startswith('god_') else 'regalia' if k.startswith('regalia_') else 'held' if k.startswith('held_') else 'fx' if k.startswith('fx_') else 'followers' if k.startswith('follower_') or k in ARMY else 'turned' if k.startswith('turned_') else 'creatures', []).append(m.geo())
     for k in skyart.SKIES: groups['fx'].append(skyart.build(f'{RP}/textures/gs/entity/fx_{k}.png', f'gs.fx_{k}', k))
     os.makedirs(f'{RP}/models/entity', exist_ok=True)
     for g, l in groups.items(): json.dump({'format_version': '1.16.0', 'minecraft:geometry': l}, open(f'{RP}/models/entity/gs_{g}.geo.json', 'w'), separators=(',', ':'))

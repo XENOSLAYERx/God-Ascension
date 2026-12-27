@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/silence"
+    "default": "textures/gs/entity/silence",
+    "turned": "textures/gs/entity/turned_silence"
    },
    "geometry": {
-    "default": "geometry.gs.silence"
+    "default": "geometry.gs.silence",
+    "turned": "geometry.gs.turned_silence"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

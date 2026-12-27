@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/hollow_knight"
+    "default": "textures/gs/entity/hollow_knight",
+    "turned": "textures/gs/entity/turned_herald"
    },
    "geometry": {
-    "default": "geometry.gs.hollow_knight"
+    "default": "geometry.gs.hollow_knight",
+    "turned": "geometry.gs.turned_herald"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

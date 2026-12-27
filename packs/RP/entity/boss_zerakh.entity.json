@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_zerakh"
+    "default": "textures/gs/entity/god_zerakh",
+    "turned": "textures/gs/entity/turned_zerakh"
    },
    "geometry": {
-    "default": "geometry.gs.god_zerakh"
+    "default": "geometry.gs.god_zerakh",
+    "turned": "geometry.gs.turned_zerakh"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/dragon"
+    "default": "textures/gs/entity/dragon",
+    "turned": "textures/gs/entity/turned_umbraxis"
    },
    "geometry": {
-    "default": "geometry.gs.dragon"
+    "default": "geometry.gs.dragon",
+    "turned": "geometry.gs.turned_umbraxis"
    },
    "animations": {
     "fly": "animation.gs.dragon.fly"

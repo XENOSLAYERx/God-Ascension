@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_elyssar"
+    "default": "textures/gs/entity/god_elyssar",
+    "turned": "textures/gs/entity/turned_elyssar"
    },
    "geometry": {
-    "default": "geometry.gs.god_elyssar"
+    "default": "geometry.gs.god_elyssar",
+    "turned": "geometry.gs.turned_elyssar"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

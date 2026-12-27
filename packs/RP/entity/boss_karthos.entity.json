@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_karthos"
+    "default": "textures/gs/entity/god_karthos",
+    "turned": "textures/gs/entity/turned_karthos"
    },
    "geometry": {
-    "default": "geometry.gs.god_karthos"
+    "default": "geometry.gs.god_karthos",
+    "turned": "geometry.gs.turned_karthos"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

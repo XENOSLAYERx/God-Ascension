@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_vaelkor"
+    "default": "textures/gs/entity/god_vaelkor",
+    "turned": "textures/gs/entity/turned_vaelkor"
    },
    "geometry": {
-    "default": "geometry.gs.god_vaelkor"
+    "default": "geometry.gs.god_vaelkor",
+    "turned": "geometry.gs.turned_vaelkor"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

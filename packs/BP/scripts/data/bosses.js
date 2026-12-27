@@ -1,4 +1,5 @@
 // Eleven bosses. Each has its own arena, tempo, telegraphs and phases; moves use the kit in systems/bosses.js.
+import { TURN } from './turned.js';
 import { V, add, sub, mul, norm, flat, dist, dist2, up, rnd, irnd, pick, wait, later, polar, TAU, fx, drop, fade, move, resize, part, burst, trail, wave, sigil, bolt, flash, line, circle, ringb, yawOf, right, mix, mid, tele, actor, anim, go, alive, dirOf, now } from '../core/util.js';
 const all = (...a) => Promise.all(a);
 const slash = (n = 3) => async k => { for (let i = 0; i < n; i++) { const t = k.t(); if (!t) return; k.face(t); k.anim('p.atk' + (i % 4 + 1)); await k.cone(k.dirTo(t), 4.6, .8, i ? 9 : 14, .8, { kb: i === n - 1 ? 1.6 : .2 }); await k.wait(4); } };
@@ -66,3 +67,7 @@ const breath = async k => { await orbit(k); const t = k.any(); if (!t) return; k
 const dive = async k => { const t = k.any(); if (!t) return; const a = { ...t.location }, d = flat(sub(a, k.at)); k.anim('dragon.roar'); tele(k.dim, k.ground(a), 4.6, 1.3); await k.wait(10); await flyTo(k, up(k.ground(a), .5), 16, 0); k.anim('dragon.bite'); k.snd('boss_slam'); k.shake(.5, .4); wave(k.dim, 'darkness', k.at, 14); for (const q of k.sweep(k.at, 4.8)) k.hurt(q, 1.6, { kb: 2 }); await wait(6); k.anim('dragon.tail'); await k.donut(k.at, 3, 8, 20, 1); await k.wait(44); await flyTo(k, up(add(k.at, d, 8), 9), 18, 3); };
 const stars = async k => { await flyTo(k, up(k.c, 11), 18, 2); k.anim('dragon.roar'); k.snd('boss_roar', 1, .7); for (let i = 0; i < 10; i++) { const t = k.any(); k.circle(i % 3 ? k.spot(0) : t.location, 2.8, 24, 1); await k.wait(5); } await k.wait(16); };
 BOSS.umbraxis.phases[0].moves = [breath, dive, stars]; BOSS.umbraxis.phases[1].moves = [breath, dive, dive, stars, async k => { await flyTo(k, up(k.c, 10), 16, 2); k.anim('dragon.roar'); await k.donut(k.c, 5, 22, 34, 1.4); await dive(k); }];
+const strafe = async k => { k.say('RUN.'); for (let r = 0; r < 3; r++) { const q = rnd(TAU), u = V(Math.sin(q), 0, Math.cos(q)), a = add(up(k.c, 6), u, -17), b = add(up(k.c, 6), u, 17); await flyTo(k, a, 10, 1, b); k.anim('dragon.breath'); k.line(add(k.c, u, -17), u, 34, 2.4, 20, 1.2, { eff: [['wither', 40, 0]] }); await k.wait(10); await flyTo(k, b, 14, 0); } };
+const coil = async k => { k.anim('dragon.roar'); for (let i = 1; i <= 7; i++) { await flyTo(k, polar(k.c, i * .9, 13 - i, 3.4), 7, 0); k.donut(k.c, Math.max(2.5, 15 - i * 2), 17 - i, 16, .9); trail(k.dim, 'darkness', k.at); } await k.wait(10); await flyTo(k, up(k.c, 9), 10, 1); await k.circle(k.c, 8, 24, 1.6, { kb: 2.6 }); };
+TURN.umbraxis.moves = [strafe, coil];
+for (const id in TURN) for (let i = TURN[id].at; i < BOSS[id].phases.length; i++) BOSS[id].phases[i].moves.push(...TURN[id].moves);

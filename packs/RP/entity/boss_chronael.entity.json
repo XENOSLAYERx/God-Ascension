@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_chronael"
+    "default": "textures/gs/entity/god_chronael",
+    "turned": "textures/gs/entity/turned_chronael"
    },
    "geometry": {
-    "default": "geometry.gs.god_chronael"
+    "default": "geometry.gs.god_chronael",
+    "turned": "geometry.gs.turned_chronael"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

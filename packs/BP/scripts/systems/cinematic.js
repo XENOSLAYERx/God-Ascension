@@ -1,7 +1,7 @@
 // Central cinematic engine. Every scene runs inside a session that owns the player's camera, input, HUD, fog and music
 // and gives all of them back no matter how the scene ends: finished, skipped, timed out, errored, or disconnected.
 import { world, system, InputPermissionCategory as IP, HudElement } from '@minecraft/server';
-import { V, add, sub, mix, up, wait, now, go, log, actor, fx, drop, anim, part, move, snd, psnd, later, polar, flat, right, safe } from '../core/util.js';
+import { V, add, sub, mix, up, wait, now, go, log, actor, fx, drop, anim, part, move, snd, psnd, later, polar, flat, right, safe, clamp } from '../core/util.js';
 import { data, run, touch, flush } from '../core/store.js';
 import { g, wrapText, headline, drawn, face, tell } from '../core/text.js';
 import { GODS, AUTH } from '../data/content.js';
@@ -20,13 +20,25 @@ for (const k in GODS) STYLE[k] = [LIT[AUTH[GODS[k].auth].code] ?? AUTH[GODS[k].a
 export const portrait = who => g('p_' + who) || (who === 'system' ? g('eye') : who === 'silence' ? g('a_void') : '');
 
 class Session {
-  constructor(p, id, o) { this.p = p; this.id = id; this.o = o; this.dim = p.dimension; this.at = { ...p.location }; this.yaw = p.getRotation().y; this.things = []; this.tags = 0; this.skipping = false; this.over = false; this.accel = data(p).set.speed; this.t0 = now(); this.short = data(p).set.cine === 'short'; this.vars = {}; }
+  constructor(p, id, o) { this.p = p; this.id = id; this.o = o; this.dim = p.dimension; this.at = { ...p.location }; this.yaw = p.getRotation().y; this.things = []; this.tags = 0; this.skipping = false; this.over = false; this.t0 = now(); this.short = data(p).set.cine === 'short'; this.clock0 = 0; this.tick0 = now(); this.pace = data(p).set.speed; this.rate = 1; this.vars = {}; }
   check() { if (this.over || !this.p.isValid) throw END; if (this.skipping) throw SKIP; }
+  // time: a scene has its own clock. Fast-forward, the short mode and slow motion all change how fast it runs, so everything on stage stays together.
+  get speed() { return this.pace * this.rate / (this.short ? .6 : 1); }
+  get clock() { return this.clock0 + (now() - this.tick0) * this.speed; }
+  get accel() { return this.pace; }
+  set accel(v) { this.clock0 = this.clock; this.tick0 = now(); this.pace = v; }
+  /** Slow motion: .3 is a third of the speed. slow(1) ends it. */
+  slow(k = 1) { this.clock0 = this.clock; this.tick0 = now(); this.rate = k; }
   /** Every pause in a scene goes through here, so skip and fast-forward work everywhere. */
-  async wait(t) { t = Math.max(1, Math.round(t / this.accel * (this.short ? .6 : 1))); while (t > 0) { this.check(); const n = Math.min(3, t); await system.waitTicks(n); t -= n; } this.check(); }
+  async wait(t) { const end = this.clock + t; do { this.check(); await system.waitTicks(clamp(Math.round((end - this.clock) / this.speed), 1, 3)); } while (end - this.clock > .5 * this.speed); this.check(); }
+  /** Calls f(k) with k running from 0 to 1 over t ticks of the scene's clock. */
+  async tween(t, f, every = 1) { const a = this.clock; for (;;) { this.check(); const k = Math.min(1, (this.clock - a) / t); f(k); if (k >= 1) return; await system.waitTicks(every); } }
+  /** Something that happens while the scene goes on. It ends with the scene. */
+  par(f) { const q = (async () => { try { return await f(); } catch (e) { if (e !== SKIP && e !== END) log('scene ' + this.id, e); } })(); return q; }
+  at_(t, f) { return this.par(async () => { await this.wait(t); f(); }); }
   // camera ---------------------------------------------------------------
   cam(pos, look, t = 0, ease = 'InOutSine') {
-    this.check(); const from = this.eye() ?? pos, T = t / this.accel * (this.short ? .6 : 1); this.path = { a: T ? from : pos, b: pos, t0: now(), T, lin: ease === 'Linear' }; this.follow(pos); const o = { location: pos }; if (look) o.facingLocation = look; if (t) o.easeOptions = { easeTime: Math.max(.05, t / 20 / this.accel * (this.short ? .6 : 1)), easeType: ease }; this.last = { pos, look }; safe(() => this.p.camera.setCamera('minecraft:free', o));
+    this.check(); const from = this.eye() ?? pos, T = t / this.speed; this.path = { a: T ? from : pos, b: pos, t0: now(), T, lin: ease === 'Linear' }; this.follow(pos); const o = { location: pos }; if (look) o.facingLocation = look; if (t) o.easeOptions = { easeTime: Math.max(.05, T / 20), easeType: ease }; this.last = { pos, look }; safe(() => this.p.camera.setCamera('minecraft:free', o));
   }
   /** Where the camera is at this moment, also in the middle of a move. */
   eye() { const P = this.path; if (!P) return; let k = P.T ? Math.min(1, (now() - P.t0) / P.T) : 1; if (!P.lin) k = k * k * (3 - 2 * k); return mix(P.a, P.b, k); }
@@ -45,6 +57,8 @@ class Session {
   }
   /** Awaited, it holds the scene; not awaited, the camera keeps moving while dialogue goes on. */
   shot(pos, look, t, ease) { this.cam(pos, look, t, ease); const q = this.wait(t); q.catch(() => { }); return q; }
+  /** A camera that follows: eye(k) and look(k) give a point for every moment. */
+  async chase(eye, look, t) { this.cam(eye(0), look(0)); await this.wait(1); const n = Math.max(2, Math.round(t / 4)); for (let i = 1; i <= n; i++) { this.cam(eye(i / n), look(i / n), t / n, 'Linear'); await this.wait(t / n); } }
   async cut(pos, look, hold = 20) { this.cam(pos, look); await this.wait(hold); }
   /** Orbits c at radius r from angle a0 to a1 (degrees). */
   async orbit(c, r, h, a0, a1, t, look = 1.4) { const n = Math.max(2, Math.round(t / 12)); for (let i = 0; i <= n; i++) { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180, e = polar(c, a, r, h); this.cam(e, up(c, look), i ? t / n : 0, 'Linear'); await this.wait(i ? t / n : 1); } }
@@ -64,7 +78,7 @@ async title(t, sub = '', hold = 50) { this.check(); headline(this.p, t, sub, { s
   /** A choice inside a scene. Skipping never skips a decision: the form is shown again afterwards. */
   async choice(who, text, opts) { const [c, n] = STYLE[who] ?? ['§f', who]; this.asking = true; try { return await ask(this.p, `${portrait(who)} ${c}${n}`, `§f${text}`, opts); } finally { this.asking = false; if (!this.p.isValid) this.over = true; } }
   // things ---------------------------------------------------------------
-  actor(kind, pos, o) { const a = actor(this.dim, kind, pos, o); this.things.push(a); return a; }
+  actor(kind, pos, o) { const a = actor(this.dim, kind, pos, { life: 6000, keep: true, ...o }); this.things.push(a); return a; }
   fx(kind, pos, o) { const a = fx(this.dim, kind, pos, { life: 4800, ...o }); if (a) this.things.push(a); return a; }
   anim(name, e = this.p, o) { if (e === this.p && !data(this.p).set.body) return; anim(e, name, o); }
   sound(id, v = 1, pi = 1) { psnd(this.p, id, v, pi); }

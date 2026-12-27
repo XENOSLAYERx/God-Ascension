@@ -7,10 +7,12 @@
     "default": "entity_emissive_alpha"
    },
    "textures": {
-    "default": "textures/gs/entity/god_ignara"
+    "default": "textures/gs/entity/god_ignara",
+    "turned": "textures/gs/entity/turned_ignara"
    },
    "geometry": {
-    "default": "geometry.gs.god_ignara"
+    "default": "geometry.gs.god_ignara",
+    "turned": "geometry.gs.turned_ignara"
    },
    "animations": {
     "idle": "animation.gs.g.idle",

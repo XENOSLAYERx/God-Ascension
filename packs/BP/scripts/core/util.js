@@ -115,7 +115,7 @@ export function actor(dim, kind, pos, o = {}) {
   e.setProperty('gs:kind', ACTOR_KIND[kind] ?? 0); e.setProperty('gs:size', o.size ?? 1); e.setProperty('gs:shadow', !!o.shadow); e.setProperty('gs:pose', o.pose ?? 0);
   if (o.ghost) { const c = o.ghost === 'void' ? [.62, .36, 1] : RGB[o.ghost][0]; e.setProperty('gs:ghost', true); e.setProperty('gs:r', c[0]); e.setProperty('gs:g', c[1]); e.setProperty('gs:b', c[2]); }
   if (o.yaw !== undefined) e.setRotation({ x: 0, y: o.yaw });
-  live.set(e.id, { e, die: now() + (o.life ?? 2400) }); return e;
+  live.set(e.id, { e, die: now() + (o.life ?? 2400), keep: o.keep }); return e;
 }
 export function drop(e) { if (!e) return; live.delete(e.id); try { if (e.isValid) e.remove(); } catch { } }
 export const fade = (e, t = 8) => { if (!e) return; try { e.setProperty('gs:grow', 10); e.setProperty('gs:size', 0); } catch { } later(t, () => drop(e)); };

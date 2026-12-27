@@ -30,6 +30,10 @@
       "Geometry.hand",
       "Geometry.shardrock",
       "Geometry.plaza",
+      "Geometry.field",
+      "Geometry.ruin",
+      "Geometry.pillar",
+      "Geometry.slab",
       "Geometry.heaven",
       "Geometry.dawnsky"
      ]
@@ -61,6 +65,10 @@
       "Texture.hand",
       "Texture.shardrock",
       "Texture.plaza",
+      "Texture.field",
+      "Texture.ruin",
+      "Texture.pillar",
+      "Texture.slab",
       "Texture.heaven",
       "Texture.dawnsky"
      ]

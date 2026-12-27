@@ -1,6 +1,761 @@
 {
  "format_version": "1.10.0",
  "animation_controllers": {
+  "controller.animation.gs.actor": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "animations": [
+      "idle"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "float": {
+     "animations": [
+      "float"
+     ],
+     "transitions": [
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "sit": {
+     "animations": [
+      "sit"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "run": {
+     "animations": [
+      "run"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "charge": {
+     "animations": [
+      "charge"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "dash": {
+     "animations": [
+      "dash"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "tumble": {
+     "animations": [
+      "tumble"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "lock": {
+     "animations": [
+      "lock"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "cross": {
+     "animations": [
+      "cross"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "down": {
+     "animations": [
+      "down"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "kneel": {
+     "animations": [
+      "kneel"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "walk": {
+     "animations": [
+      "walk"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "pray": {
+     "animations": [
+      "pray"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "still": "query.property('gs:pose') == 14"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    },
+    "still": {
+     "animations": [
+      "still"
+     ],
+     "transitions": [
+      {
+       "float": "query.property('gs:pose') == 1"
+      },
+      {
+       "sit": "query.property('gs:pose') == 2"
+      },
+      {
+       "guard": "query.property('gs:pose') == 3"
+      },
+      {
+       "run": "query.property('gs:pose') == 4"
+      },
+      {
+       "charge": "query.property('gs:pose') == 5"
+      },
+      {
+       "dash": "query.property('gs:pose') == 6"
+      },
+      {
+       "tumble": "query.property('gs:pose') == 7"
+      },
+      {
+       "lock": "query.property('gs:pose') == 8"
+      },
+      {
+       "cross": "query.property('gs:pose') == 9"
+      },
+      {
+       "down": "query.property('gs:pose') == 10"
+      },
+      {
+       "kneel": "query.property('gs:pose') == 11"
+      },
+      {
+       "pray": "query.property('gs:pose') == 13"
+      },
+      {
+       "walk": "query.property('gs:pose') == 12 || query.property('gs:pose') == 0 && query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') == 0 && query.modified_move_speed <= 0.08"
+      }
+     ],
+     "blend_transition": 0.2
+    }
+   }
+  },
   "controller.animation.gs.god": {
    "initial_state": "idle",
    "states": {
@@ -59,14 +814,83 @@
     }
    }
   },
+  "controller.animation.gs.soldier": {
+   "initial_state": "idle",
+   "states": {
+    "idle": {
+     "transitions": [
+      {
+       "hit": "variable.attack_time > 0 && math.random(0, 1) > 0.5"
+      },
+      {
+       "hit2": "variable.attack_time > 0"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "hit": {
+     "animations": [
+      "hit"
+     ],
+     "transitions": [
+      {
+       "idle": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.1
+    },
+    "hit2": {
+     "animations": [
+      "hit2"
+     ],
+     "transitions": [
+      {
+       "idle": "query.all_animations_finished"
+      }
+     ],
+     "blend_transition": 0.1
+    }
+   }
+  },
   "controller.animation.gs.follower": {
    "initial_state": "idle",
    "states": {
+    "guard": {
+     "animations": [
+      "guard"
+     ],
+     "transitions": [
+      {
+       "run": "query.modified_move_speed > 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') != 8"
+      }
+     ],
+     "blend_transition": 0.25
+    },
+    "run": {
+     "animations": [
+      "run"
+     ],
+     "transitions": [
+      {
+       "guard": "query.modified_move_speed <= 0.08"
+      },
+      {
+       "idle": "query.property('gs:pose') != 8"
+      }
+     ],
+     "blend_transition": 0.25
+    },
     "idle": {
      "animations": [
       "idle"
      ],
      "transitions": [
+      {
+       "guard": "query.property('gs:pose') == 8"
+      },
       {
        "walk": "query.modified_move_speed > 0.08"
       },

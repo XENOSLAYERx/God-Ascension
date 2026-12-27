@@ -32,6 +32,10 @@
     "hand": "textures/gs/entity/fx_hand",
     "shardrock": "textures/gs/entity/fx_shardrock",
     "plaza": "textures/gs/entity/fx_plaza",
+    "field": "textures/gs/entity/fx_field",
+    "ruin": "textures/gs/entity/fx_ruin",
+    "pillar": "textures/gs/entity/fx_pillar",
+    "slab": "textures/gs/entity/fx_slab",
     "heaven": "textures/gs/entity/fx_heaven",
     "dawnsky": "textures/gs/entity/fx_dawnsky"
    },
@@ -61,6 +65,10 @@
     "hand": "geometry.gs.fx_hand",
     "shardrock": "geometry.gs.fx_shardrock",
     "plaza": "geometry.gs.fx_plaza",
+    "field": "geometry.gs.fx_field",
+    "ruin": "geometry.gs.fx_ruin",
+    "pillar": "geometry.gs.fx_pillar",
+    "slab": "geometry.gs.fx_slab",
     "heaven": "geometry.gs.fx_heaven",
     "dawnsky": "geometry.gs.fx_dawnsky"
    },
@@ -78,7 +86,7 @@
       "roll": "query.property('gs:kind') == 0 || query.property('gs:kind') == 8 || query.property('gs:kind') == 12"
      },
      {
-      "spin": "query.property('gs:kind') == 1 || query.property('gs:kind') == 10 || query.property('gs:kind') == 14 || query.property('gs:kind') == 18 || query.property('gs:kind') == 23"
+      "spin": "query.property('gs:kind') == 1 || query.property('gs:kind') == 10 || query.property('gs:kind') == 14 || query.property('gs:kind') == 18 || query.property('gs:kind') == 23 || query.property('gs:kind') == 27"
      },
      {
       "tumble": "query.property('gs:kind') == 2 || query.property('gs:kind') == 11"
