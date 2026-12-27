@@ -29,7 +29,7 @@ export const REALM = 'gs:divine_realm', BEYOND = 'gs:beyond';
 
 const quiet = /invalid|unloaded|removed|not loaded|LocationInUnloaded|OutOfWorld|LocationOutOfWorld/i;
 export function log(tag, e) { const m = `${e?.name ?? ''} ${e?.message ?? e}`; if (!quiet.test(m)) console.warn(`[GS] ${tag}: ${m} ${e?.stack ?? ''}`); }
-export const safe = (f, d) => { try { return f(); } catch (e) { log('safe', e + ' ' + String(f).slice(0, 140)); return d; } };
+export const safe = (f, d) => { try { return f(); } catch (e) { log('safe', e); return d; } };
 /** Runs an async effect; entities vanishing halfway is normal and must never surface. */
 export const go = f => { (async () => { try { await f(); } catch (e) { log('effect', e); } })(); };
 export const later = (n, f) => system.runTimeout(() => safe(f), Math.max(1, Math.round(n)));

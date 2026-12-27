@@ -91,6 +91,48 @@ From rank 4: a plaza and gate in the sky, and eight islands you raise around it 
 ## The world
 Eight kinds of ancient place generate naturally: altars, shrines, fallen villages, ruined cities, temples, gateways, fortresses and a dungeon. They hold treasure, twenty inscriptions, ambushes, and a travel network of gateways. Seventeen errands, sixteen first trials and eight hidden objectives.
 
+## Outside of the story (version 3)
+Everything here is on one page of the System: **Adventures**. None of it is needed for the story.
+
+### Villages
+Whole villages generate in new chunks: *vale* villages in plains, forests, taiga, savanna and meadows, *dune* villages in deserts. Every house, path and yard is lit, so that nothing spawns inside. The people have names, trades and opinions, sleep at night, gossip about what you did, and panic when monsters come.
+* **Renown.** Stranger, Known, Friend, Hero, Patron. The better they know you, the better the shops.
+* **The notice board** has four pieces of work a day, out of nine kinds: bandits, hounds in the fields, supplies, a lost child, ten monsters, the toll troll, a night siege, the harvest race, and a duel.
+
+### Mortals who think that they can beat you
+Twelve challengers, from Bram Ironjaw to Tobin the Baker, wait in village rings or come up the road. Each has a style of fighting, a mouth, and a memory: what you answer, how often you won, and whether you walked away. Beat the same one three times and they may join you.
+
+### Dungeons
+| Place | From rank | Ruler | First clear |
+|---|---|---|---|
+| The Webbed Crypt | 1 | The Broodmother | Thunderstone Egg |
+| The Gaol Below | 3 | The Gaoler | Ember Egg |
+| The Listening Abyss | 5 | Either of them, much worse | Dragon Egg |
+
+Rooms come in a new order each time: waves, a nest, holding the light, one large enemy, a jumping pit, a floor that objects, a memory game, the vault, and the ruler. The party shares three lives. Four curses (Swarm, Glass Heart, Hurry, Blindfold) make it harder and the chests better.
+
+### Four other worlds
+| World | From rank | Owner | Their weapon |
+|---|---|---|---|
+| The Sky Ocean | 3 | Nerevane, the Drowned Crown | Undertow |
+| The Burning Forge | 4 | Brannok, the Anvil King | Anvilbreaker |
+| The Frozen Moment | 5 | The Last Second | Hourblade |
+| The Land of the Dead | 6 | Morrigal, the Shepherd | Last Harvest |
+
+Five floating islands and the owner's. Touch the lamp of an island, do what it asks, and the next bridge grows out of the air. Four lamps open the way to the owner. The world is rebuilt after you win. Falling and dying put you back on an island.
+
+### Divine beasts
+A Storm Wolf, a Phoenix and a Young Dragon. They hatch from eggs, grow through three stages by fighting beside you and eating Honeyed Treats, and have a name you can change. Grown ones can be ridden: the wolf runs, the other two fly. They fight from under you, and come back after a while when they fall.
+
+### World titans
+Blow the **Horn of the Mountain** (5 Titan Bone, 1 Goat Horn, 1 God Core) on open ground from rank 4. A hill stands up, about 35 blocks tall. Break the crystals in its ankles, and it kneels: now it is a mountain of real blocks. The wind beside its hands carries you up; put out three hearts before it shakes you off. Afterwards the ground is put back exactly as it was, also if the world was closed in the middle. Sometimes a titan only walks past. You can leave it alone.
+
+### Weapons, armour and the Soul Altar
+* **Ten forged weapons** (Undertow, Anvilbreaker, Hourblade, Last Harvest, Titancleaver, Moonfang, Sunpiercer, Kingless Axe, Winterspine, Starcaller), each with a gift of its own and a skill on *Use*.
+* **Five new suits**: Tideguard, Emberplate, Hourmail, Gravewarden, Titanbone. The full suit has a gift.
+* **The Soul Altar** offers three enchantments a day that exist nowhere else, and can *wake* a forged weapon twice: it glows and changes shape.
+* About twenty new monsters and animals.
+
 ## World events
 From chapter 2, now and then while you are only walking somewhere (never during a fight or a cinematic; switch them off under **Settings → People → World events**):
 * **Falling star.** It lands near you. Something guards what it brought.

@@ -11,6 +11,46 @@
     "value": 120,
     "max": 120
    },
+   "minecraft:damage_sensor": {
+    "triggers": [
+     {
+      "cause": "suffocation",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fall",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "contact",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "drowning",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "falling_block",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "lava",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fire",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "fire_tick",
+      "deals_damage": "no"
+     },
+     {
+      "cause": "magma",
+      "deals_damage": "no"
+     }
+    ]
+   },
    "minecraft:physics": {
     "has_gravity": false,
     "has_collision": false
