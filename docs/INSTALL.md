@@ -41,8 +41,32 @@ Realms: activate the packs on the world, then upload it. Dedicated server: unzip
 * Everything is purple and black, or enemies are invisible: the resource pack is not active.
 * The phone is slow: **Divine System → Settings → Effects: Light** (or Minimal). It also helps to turn off camera shake, damage numbers, or set cinematics to Short.
 
+## The Test Kit: try and spawn everything
+**How to get it:** type `/gs:test`, or take the *Test Kit* from the Creative inventory, or open **Divine System → Settings → Test Kit**. It works for operators, the owner of the world, and anyone in Creative mode.
+
+**Use** opens it. **Sneak + Use** does the last thing again, or stops what is running. It also works in the middle of a fight, a dungeon or another world.
+
+| Page | What it does |
+|---|---|
+| Me | Unlock everything at once, or set rank, level, points, Essence, followers and gods one by one. *Give me back my progress* undoes it all |
+| Items | Every item in the add-on, by drawer; whole armour sets; all twelve soul enchantments; the next shape of a weapon |
+| Spawn | Every mob (1, 3 or 10, and standing still if you like), every divine beast at any age, a titan, the challengers, the gods, all villagers and followers |
+| Boss fights | Every boss and challenger, also as an *easy fight*. During a fight: next part, to its knees, win now, leave |
+| Powers | All 96 abilities, all transformations and evolutions, training targets, Wrath and Overdrive |
+| Places | Dungeons (whole, or one kind of room, with curses), the four worlds (light every lamp, go to an island, fight the master), your realm with every building, and all 90 buildings and both villages placed in front of you |
+| Cutscenes | Each one, or a whole group in a row |
+| Events and praise | Falling star, gods fighting, siege, travellers, titan, pilgrims, prayers, cheering |
+| Story | Jump to any step of any chapter, or finish the current step |
+| Models and animations | Shows every model with its name, a few at a time, and every move. **If one is invisible on your device, its name tells us which** |
+| Effects and sounds | All effects by Authority, all music and sounds |
+| Switches | Nothing can hurt me, endless energy, no waiting, one blow is enough, time and weather |
+| Check everything | Tries every creature, model, item, building, power, treasure and cutscene in half a minute and lists what is missing |
+| Stop and clean up | Sends away what you spawned, takes back buildings, ends fights and brings you home |
+
+**Your own progress is safe:** before the kit changes anything about your character it puts the real one away. *Me → Give me back my progress* returns it, even days later. Two things stay: items you were given, and what was built in your realm. A village cannot be taken back; the last six other buildings can. Use a separate world if you want to be sure that nothing is left over.
+
 ## For creators and reviewers
-With cheats on, jump anywhere with `/scriptevent gs:dev <what> <value>`:
+With cheats on, you can also jump anywhere with `/scriptevent gs:dev <what> <value>`:
 
 `rank 7` · `level 40` · `authority void` · `evolve 1` · `chapter 5` · `essence 500` · `points 20` · `followers 5` · `items` · `believers 50` · `pilgrims 7` · `prayer rain` · `praise ult` · `wrath` · `boss vaelkor` · `scene rank_10` · `reset`
 

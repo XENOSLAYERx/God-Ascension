@@ -1,5 +1,5 @@
-pack.name=§b§lGod System:§r §eDivine Ascension §73.0.0
-gs.pictures=3.0.0
+pack.name=§b§lGod System:§r §eDivine Ascension §73.1.0
+gs.pictures=3.1.0
 pack.description=An animated, cinematic RPG journey from mortal to creator.
 item.gs:weapon_thunder=Stormpiercer
 item.gs:weapon_fire=Emberbrand
@@ -145,6 +145,7 @@ item.gs:egg_drake=Dragon Egg of the Old Line
 item.gs:beast_flute=Beast Flute
 item.gs:beast_treat=Honeyed Treat
 item.gs:titan_horn=Horn of the Mountain
+item.gs:test_kit=Test Kit
 item.gs:system_interface=Divine System
 item.gs:divine_focus=Divine Focus
 item.gs:dormant_artifact=Dormant Artifact

@@ -21,7 +21,7 @@ const live = new Map(), cur = p => { const d = data(p); return d.beast ? d.beast
 export const beastOf = ent, riding = p => { const e = ent(p); return e && safe(() => p.getComponent('minecraft:riding')?.entityRidingOn?.id) === e.id ? e : null; };
 const cry = (e, k, v = .7, s = 0) => safe(() => e.dimension.playSound(KIND[k].cry[0], e.location, { volume: v, pitch: KIND[k].cry[1] * (s ? 1 : 1.5) * rnd(.93, 1.07) }));
 const barred = p => inScene(p) || p.getGameMode() === 'Spectator' || fightOf(p)?.id === 'rival' || (run(p).cd.beast ?? 0) > now();
-function call(p, at) {
+export function call(p, at) {
   const b = cur(p), k = data(p).beast; if (!b || ent(p)) return ent(p); try {
     const q = at ?? groundAt(p.dimension, up(polar(p.location, rnd(TAU), 2.6), 1.5), 6), e = p.dimension.spawnEntity('gs:beast_' + k, q, { initialRotation: p.getRotation().y }); live.set(p.id, e); safe(() => e.getComponent('minecraft:tameable')?.tame(p)); e.triggerEvent(['gs:young', 'gs:half', 'gs:grown'][b.stage]); later(2, () => { if (!e.isValid) return; const h = e.getComponent('minecraft:health'); h?.setCurrentValue(h.effectiveMax); }); e.nameTag = b.name; const lv = Math.floor(data(p).level / 10); if (b.stage) { eff(e, 'strength', 20000000, Math.min(6, lv)); eff(e, 'resistance', 20000000, Math.min(2, Math.floor(data(p).rank / 4))); }
     burst(p.dimension, KIND[k].auth, up(q, .6), 3, .6); halo(p.dimension, KIND[k].auth, up(q, .3), 1.6); cry(e, k, .7, b.stage); return e;

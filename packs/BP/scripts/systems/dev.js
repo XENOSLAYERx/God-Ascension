@@ -14,8 +14,8 @@ import { recruit } from './realm.js';
 import { unmark } from './sites.js';
 import { believe, pilgrims, prayer, PRAY, celebrate, KINDS } from './worship.js'; import { wrath } from './combat.js';
 const num = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.floor(+v || lo)));
-const fresh = p => { const d = data(p); d.intro = 1; d.awake = true; touch(p); vitals(p); nametag(p); kit(p); return d; };
-const DEV = {
+export const fresh = p => { const d = data(p); d.intro = 1; d.awake = true; touch(p); vitals(p); nametag(p); kit(p); return d; };
+export const DEV = {
   rank: (p, v) => { const d = fresh(p); d.rank = num(v, 1, 10); d.level = Math.max(d.level, [1, 3, 8, 15, 23, 32, 42, 52, 62, 70][d.rank - 1]); touch(p); fresh(p); return `rank ${d.rank}, level ${d.level}`; },
   level: (p, v) => { const d = fresh(p); d.level = num(v, 1, 80); d.xp = 0; fresh(p); return `level ${d.level}`; }, essence: (p, v) => { fresh(p).essence += num(v, 1, 99999); return 'essence added'; }, points: (p, v) => { fresh(p).pts += num(v, 1, 200); return 'points added'; },
   authority: (p, v) => { if (!AUTH[v]) return 'one of: ' + Object.keys(AUTH).join(', '); fresh(p); grant(p, v); data(p).auth = v; touch(p); return v; }, evolve: (p, v) => { const d = fresh(p); if (!d.auth) return 'choose an authority first'; Object.assign(d.auths[d.auth], { trial: 3, evo: num(v, 1, 2) - 1 }); touch(p); return 'evolved'; },

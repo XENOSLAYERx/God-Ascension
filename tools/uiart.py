@@ -92,7 +92,7 @@ def titles():
     for c, t in re.findall(r"'§(.)§l((?:[^'\\]|\\.)+)'", s): T[t.replace("\\'", "'")] = c
     for t in re.findall(r"^\s+\d+: \{ name: (?:'((?:[^'\\]|\\.)*)'|\"([^\"]*)\")", q, re.M): T[(t[0] or t[1]).replace("\\'", "'")] = 'f'
     for t in re.findall(r"^  \w+: \{ a: \d, name: '([^']+)'", open(f'{SCR}/systems/realm.js').read(), re.M): T[t] = 'b'
-    for t, c in (('FINISH IT', '6'), ('Adventures', '6'), ('The Way Down', 'd'), ('Rifts', 'b'), ('Divine Beasts', 'a'), ('Titans', '6'), ('TITANFALL', '6'), ('CLEARED', '6'), ('NOT YET', 'c'), ('Hatchling', 'f'), ('OVERDRIVE', '6'), ('STAGGERED', 'e'), ('3', 'b'), ('2', 'b'), ('1', 'b')): T[t] = c
+    for t, c in (('FINISH IT', '6'), ('Adventures', '6'), ('Test Kit', '6'), ('Me', 'f'), ('Items', 'f'), ('Spawn', 'f'), ('Boss fights', 'f'), ('This fight', 'f'), ('Powers', 'f'), ('Dungeons', 'f'), ('Other worlds', 'f'), ('Buildings', 'f'), ('Cutscenes', 'f'), ('Events', 'f'), ('Story', 'f'), ('Models', 'f'), ('Effects and sounds', 'f'), ('Switches', 'f'), ('Everything checked', 'f'), ('The Way Down', 'd'), ('Rifts', 'b'), ('Divine Beasts', 'a'), ('Titans', '6'), ('TITANFALL', '6'), ('CLEARED', '6'), ('NOT YET', 'c'), ('Hatchling', 'f'), ('OVERDRIVE', '6'), ('STAGGERED', 'e'), ('3', 'b'), ('2', 'b'), ('1', 'b')): T[t] = c
     for t in ('Sixteen authorities', 'For everyone who was the fourteenth'): T[t] = '7'
     for k, a in AUTH.items():
         c = a['code'][1]; T[a['name'].upper()] = c; T[a['form'][0]] = c

@@ -1,6 +1,6 @@
 """Single source of truth for content shared by the asset generators and the scripts.
 `export_js()` writes packs/BP/scripts/data/content.js."""
-VERSION = (3, 0, 0)
+VERSION = (3, 1, 0)
 import json, os
 ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..'))
 BP, RP = f'{ROOT}/packs/BP', f'{ROOT}/packs/RP'
@@ -231,6 +231,7 @@ RELICS = {
  'beast_flute': ('Beast Flute', 'flute', '#a8f0c0', 'Use: call your beast, or send it home. Sneak + Use: care for it.', 1),
  'beast_treat': ('Honeyed Treat', 'treat', '#ffc060', 'Beasts grow when they are fed by hand.', 64),
  'titan_horn': ('Horn of the Mountain', 'horn', '#d8c090', 'Use: wakes a titan. Be sure.', 1),
+ 'test_kit': ('Test Kit', 'testkit', '#ffb84a', 'Use: try and spawn everything. Sneak + Use: the last thing again. Operators and Creative only.', 1),
  'system_interface': ('Divine System', 'interface', '#7fe3ff', 'Use: open the Divine System.', 1),
  'divine_focus': ('Divine Focus', 'focus', '#ffe9a8', 'Use: cast. Sneak + Use: next ability. Attack: divine strikes.', 1),
  'dormant_artifact': ('Dormant Artifact', 'artifact', '#8a8fa8', 'It is warm. It should not be warm.', 1),

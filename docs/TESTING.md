@@ -5,7 +5,15 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_client.py` compares every file only a device reads with Mojang's own. `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-Version 3.0.0: **182 suites run (3,291 checks), including two tests across a real server restart.** One check failed: the Storm Wolf threw its rider off in deep water and then ignored attacks. That was fixed (it now swims with you on its back), and all beast suites were run again and passed, the wolf five times. Three more suites with two players together, in a dungeon, one of the four worlds and a titan fight, also passed (27 checks). The rest of the full run was not repeated after that one fix, which only touches the beasts. No script errors were logged, apart from one that a test causes on purpose.
+Version 3.1.0: **230 suites run (5,081 checks), including two tests across a real server restart.** 45 of them tap through the new Test Kit: every page, every boss from start to end, all 96 abilities, all four worlds, every cutscene it offers, and giving back the real progress. Three suites reported a problem:
+
+* The Burning Forge: a player who was falling off the island when the boss died kept falling during the finishing cutscene, too far away for a device to draw it. Players are now put back on the arena first.
+* Four rows in the Test Kit's menus were longer than their place on a phone. They were shortened.
+* One old boss test could not print its own message. The test was corrected; the boss was fine.
+
+Those three, four more boss fights, the other three worlds and three other suites that use the changed code were run again and passed. The rest of the full run was not repeated after these fixes. Apart from the error that a test causes on purpose, the log only holds warnings from a menu test that asked for every weapon in the same moment it travelled to another world.
+
+The rule for who may use the kit was checked with stand-ins, because players in these tests are always operators.
 
 **Two suites were not run on this version:** `story 10-10:0` and `story 10.2-10:1`, which play the last chapter to its end with a bot for two of the three endings. The third ending (`story 10.2-10:2`) and the cinematics of all three endings were run and passed. In an earlier version `story 10.2-10:1` had failed because an effect in the cinematic for the last rank was 205 blocks away. That is now explained: it is debris from an impact, left for a moment in the place the camera has already gone from, so nobody can see it. The test now measures the distance to the camera too, and reports such leftovers separately.
 
@@ -13,6 +21,7 @@ Version 3.0.0: **182 suites run (3,291 checks), including two tests across a rea
 
 | Checklist item | How it was tested | Result |
 |---|---|---|
+| Test Kit | Every page opened and tapped by a simulated player; everything it spawns, starts and gives is checked afterwards, and so is what is left after cleaning up | Pass |
 | Packs load | Server log is read for errors at every start | No content errors |
 | New player | Join, opening offer, first items | Pass |
 | Abilities | All 96, in both evolutions, cast at real enemies; damage measured | Pass |

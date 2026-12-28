@@ -125,7 +125,7 @@ export function onDeathNear(e, pos, dim) { for (const p of dim.getPlayers({ loca
 export function onHurtBefore(ev, h) {
   const e = ev.hurtEntity, src = ev.damageSource, by = src.damagingEntity, t = now();
   if (isP(e)) {
-    const r = run(e), d = data(e), q = f => system.run(() => safe(f)); if (r.scene) { ev.cancel = true; return; } if (src.cause === 'void' || src.cause === 'selfDestruct') return;
+    const r = run(e), d = data(e), q = f => system.run(() => safe(f)); if (r.scene || r.test?.god) { ev.cancel = true; return; } if (src.cause === 'void' || src.cause === 'selfDestruct') return;
     if (r.iframe > t || r.safeT > t) { ev.cancel = true; return; }
     if (d.auth === 'space') { if (src.cause === 'fall') { ev.cancel = true; return; } if (by && Math.random() < .12) { ev.cancel = true; q(() => { burst(e.dimension, 'space', up(e.location, 1)); snd(e.dimension, 'cast_space', e.location, .4, 1.5); }); return; } }
     if (src.cause === 'fall' && (r.nofall > t || d.rank >= 5)) { ev.cancel = true; return; }
@@ -146,6 +146,7 @@ export function onHurtBefore(ev, h) {
   if (m?.guard > t) { ev.cancel = true; if (p) system.run(() => { if (!e.isValid) return; ringb(e.dimension, mid(e), 3, [.8, .8, 1]); snd(e.dimension, 'block', e.location, .5, .7); }); return; }
   if (p && !dealing) { if (run(p).scene) { ev.cancel = true; return; } melee(p, e, ev, h); }
   if (p && isBoss(e)) ev.damage *= bossScale.get(e.id)?.(p) ?? 1; else if (isBoss(e) && !p) ev.damage *= .5;
+  if (p && run(p).test?.kill) ev.damage = isBoss(e) ? Math.max(ev.damage * 20, 60) : Math.max(ev.damage, h + 1);
   if (isP(by) === false && by && family(by, 'gs_ally') && !isBoss(e)) ev.damage *= 1.5;
 }
 function wardBreak(p) { const r = run(p); r.ward = 0; if (authOf(p) === 'light' && evo(p, 1)) { wave(p.dimension, 'light', p.location, 9); for (const f of friends(p, p.location, 8)) heal(f, 6, p); } psnd(p, 'cine_shatter', .3, 1.6); }

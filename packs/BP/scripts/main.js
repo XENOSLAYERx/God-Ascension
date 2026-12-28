@@ -34,12 +34,13 @@ import { eventTick } from './systems/events.js';
 import { charge, council, hornKit } from './systems/army.js';
 import { strayFollower, enter, leave, inRealm, realmTick, realmSafety, lifeTick, chat, followerOf, followerDied, marchTick, regroup, incTick, dismissAll, depopulate, miracle, blv } from './systems/realm.js';
 import { menu } from './systems/ui.js';
+import { testMenu, again, allowed, hooks } from './systems/tester.js';
 import { TABLETS } from './data/quests.js';
 
 system.beforeEvents.startup.subscribe(ev => {
   ev.dimensionRegistry.registerCustomDimension(REALM); ev.dimensionRegistry.registerCustomDimension(BEYOND); ev.blockComponentRegistry.registerCustomComponent('gs:touch', { onPlayerInteract: onTouch }); ev.blockComponentRegistry.registerCustomComponent('gs:heart', { onTick: onHeart });
   const C = (name, description, f) => ev.customCommandRegistry.registerCommand({ name: 'gs:' + name, description, permissionLevel: CommandPermissionLevel.Any, cheatsRequired: false }, o => { const p = o.sourceEntity; if (!isP(p)) return { status: CustomCommandStatus.Failure, message: 'Only a player can do that.' }; system.run(() => go(() => f(p))); return { status: CustomCommandStatus.Success }; });
-  C('skip', 'Skip the current cinematic', p => { if (!skip(p)) p.sendMessage('§7Nothing is playing.'); }); C('menu', 'Open the Divine System', p => menu(p)); C('text', 'Switch between painted and plain text', p => { const S = data(p).set; S.text = S.text === 'plain' ? 'drawn' : 'plain'; touch(p); p.sendMessage(`§7Text and menus are now §f${S.text === 'plain' ? 'plain' : 'painted'}§7. Type §f/gs:text§7 to switch back.`); }); C('look', 'Show one model of each kind, to see whether your device draws them', p => look(p)); C('fix', 'Restore camera, controls and items if something looks stuck', p => fix(p, true));
+  C('skip', 'Skip the current cinematic', p => { if (!skip(p)) p.sendMessage('§7Nothing is playing.'); }); C('menu', 'Open the Divine System', p => menu(p)); C('text', 'Switch between painted and plain text', p => { const S = data(p).set; S.text = S.text === 'plain' ? 'drawn' : 'plain'; touch(p); p.sendMessage(`§7Text and menus are now §f${S.text === 'plain' ? 'plain' : 'painted'}§7. Type §f/gs:text§7 to switch back.`); }); C('look', 'Show one model of each kind, to see whether your device draws them', p => look(p)); C('test', 'Test Kit: try and spawn everything', p => { if (allowed(p) && !count(p, 'test_kit')) give(p, 'test_kit', 1, { keep: true }); return testMenu(p); }); C('fix', 'Restore camera, controls and items if something looks stuck', p => fix(p, true));
 });
 /** Field of view and sky colours that an effect may have been in the middle of changing. */
 const view = p => { safe(() => p.camera.setFov()); safe(() => p.fogSettings.remove('gs:heavens')); };
@@ -56,6 +57,7 @@ function look(p) {
 }
 /** Puts a player back into a clean state. Safe to call at any time. */
 function fix(p, told) { abort(p.id); stopActivity(p); restore(p); land(p); const r = run(p); r.menu = false; r.busyStep = false; r.guest = null; r.realmBusy = false; r.building = false; r.toastBusy = false; r.entered = null; if (r.form) revert(p, true); strip(p); safe(() => p.stopMusic()); safe(() => p.fogSettings.remove('gs:fight')); view(p); kit(p); vitals(p); if (told) tell(p, '§aEverything has been put back where it belongs.'); }
+hooks.fix = fix;
 const ready = new Set();
 async function join(p) {
   const d = data(p); restore(p); strip(p); view(p); quality(); safe(() => p.fogSettings.remove('gs:fight')); safe(() => p.stopMusic()); run(p).safeT = now() + 60; vitals(p); nametag(p); unmark(p); await wait(30); if (!p.isValid) return;
@@ -76,6 +78,7 @@ world.afterEvents.playerSwingStart.subscribe(({ player: p, swingSource }) => { i
 formed.push(p => emit(p, 'transform'));
 const USE = { ...beastItems, ...titanItems,
   'gs:system_interface': p => p.isSneaking ? transform(p) : menu(p), 'gs:realm_key': p => inRealm(p) ? leave(p) : enter(p), 'gs:war_horn': p => p.isSneaking ? charge(p) : council(p),
+  'gs:test_kit': p => p.isSneaking ? again(p) : testMenu(p),
   'gs:dormant_artifact': async p => { const d = data(p); if (d.story.ch === 1 && d.story.step === 0) { part(p.dimension, 'runes', up(p.location, .2), { color: [.4, .85, 1] }); say(p, '...h... ...st...', true); run(p).toastBusy = false; emit(p, 'artifact'); } else tell(p, '§7It is only a shell now. The rest of it is in you.'); },
   'gs:divine_nectar': p => { if (!take(p, 'divine_nectar', 1)) return; energy(p, 60); heal(p, 8); part(p.dimension, 'heal', up(p.location, 1)); safe(() => p.playSound('random.drink')); }, 'gs:essence_shard': p => { const n = p.isSneaking ? count(p, 'essence_shard') : 1; if (take(p, 'essence_shard', n)) { essence(p, n); safe(() => p.playSound('random.orb', { pitch: 1.4 })); run(p).msg = { t: now() + 30, m: `${g('star')} §b+${n} Essence §8(${Math.floor(data(p).essence)})` }; } },
   'gs:lantern_mourne': p => tell(p, '§2It is warm on the side that faces you. §7Carry it: once every ten minutes, it refuses your death.'),

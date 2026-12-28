@@ -386,6 +386,9 @@
   "gs_titan_horn": {
    "textures": "textures/gs/items/titan_horn"
   },
+  "gs_test_kit": {
+   "textures": "textures/gs/items/test_kit"
+  },
   "gs_system_interface": {
    "textures": "textures/gs/items/system_interface"
   },

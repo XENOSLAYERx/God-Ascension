@@ -148,6 +148,9 @@ Conversations use a framed panel with a portrait of the speaker (rendered from t
 
 The menus of the System have their own design: a framed page with engraved headings, large buttons with an icon and a line that explains them, your portrait with rank and bars on the first page, and the god's portrait beside their words in conversations. Settings are switches: one tap changes and saves.
 
+## The Test Kit (version 3.1)
+One item, or `/gs:test`, that gives, spawns, plays, casts and checks everything on this page, for operators, the owner of the world and Creative mode. Your real progress is put away first and can be taken back. See [INSTALL.md](INSTALL.md#the-test-kit-try-and-spawn-everything).
+
 ## Closest alternatives, where Bedrock does not allow the original idea
 * **Custom menus.** Add-ons cannot open free-form screens. The menus are the game's own touch forms, redrawn by the resource pack. Scrolling, touch and controllers work as in any other form of the game.
 * **First-person animation.** Full-body animations show in third person, in cinematics and to other players; in first person you see the hand, the weapon and the effects.

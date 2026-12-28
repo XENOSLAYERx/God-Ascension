@@ -27,6 +27,7 @@ export function flush(p) { const d = cache.get(p.id); if (!d) return; try { cons
 export function flushAll() { if (!dirty.size) return; for (const p of world.getAllPlayers()) if (dirty.has(p.id)) flush(p); }
 export function forget(id) { cache.delete(id); rs.delete(id); dirty.delete(id); }
 export function reset(p) { cache.set(p.id, fresh()); flush(p); rs.delete(p.id); return data(p); }
+export function load(p, json) { cache.set(p.id, migrate(JSON.parse(json))); flush(p); return data(p); }
 /** Runtime state: never saved, always safe to lose. */
 export function run(p) {
   let r = rs.get(p.id);
