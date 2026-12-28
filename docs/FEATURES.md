@@ -122,7 +122,7 @@ Rooms come in a new order each time: waves, a nest, holding the light, one large
 Five floating islands and the owner's. Touch the lamp of an island, do what it asks, and the next bridge grows out of the air. Four lamps open the way to the owner. The world is rebuilt after you win. Falling and dying put you back on an island.
 
 ### Divine beasts
-A Storm Wolf, a Phoenix and a Young Dragon. They hatch from eggs, grow through three stages by fighting beside you and eating Honeyed Treats, and have a name you can change. Grown ones can be ridden: the wolf runs, the other two fly. They fight from under you, and come back after a while when they fall.
+A Storm Wolf, a Phoenix and a Young Dragon. They hatch from eggs, grow through three stages by fighting beside you and eating Honeyed Treats, and have a name you can change. Grown ones can be ridden: the wolf runs and swims, the other two fly. They fight from under you, and come back after a while when they fall.
 
 ### World titans
 Blow the **Horn of the Mountain** (5 Titan Bone, 1 Goat Horn, 1 God Core) on open ground from rank 4. A hill stands up, about 35 blocks tall. Break the crystals in its ankles, and it kneels: now it is a mountain of real blocks. The wind beside its hands carries you up; put out three hearts before it shakes you off. Afterwards the ground is put back exactly as it was, also if the world was closed in the middle. Sometimes a titan only walks past. You can leave it alone.

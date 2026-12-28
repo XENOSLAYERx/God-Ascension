@@ -5,7 +5,7 @@ The add-on was tested on real **Bedrock Dedicated Server 1.26.71** processes wit
 `tests/run_all.sh` runs everything (it needs the server in `/opt/gd/bds`, or `BDS_HOME`). `tests/check_client.py` compares every file only a device reads with Mojang's own. `tests/check_refs.py` checks that every animation, particle, sound, icon and model that is referred to exists.
 
 ## Results of the final build
-Version 2.2.1: **127 suites run, all passed (2,310 checks)**, plus the two-part server restart test (8 checks). No script errors were logged, apart from one that a test causes on purpose.
+Version 3.0.0: **182 suites run (3,291 checks), including two tests across a real server restart.** One check failed: the Storm Wolf threw its rider off in deep water and then ignored attacks. That was fixed (it now swims with you on its back), and all beast suites were run again and passed, the wolf five times. Three more suites with two players together, in a dungeon, one of the four worlds and a titan fight, also passed (27 checks). The rest of the full run was not repeated after that one fix, which only touches the beasts. No script errors were logged, apart from one that a test causes on purpose.
 
 **Two suites were not run on this version:** `story 10-10:0` and `story 10.2-10:1`, which play the last chapter to its end with a bot for two of the three endings. The third ending (`story 10.2-10:2`) and the cinematics of all three endings were run and passed. In an earlier version `story 10.2-10:1` had failed because an effect in the cinematic for the last rank was 205 blocks away. That is now explained: it is debris from an impact, left for a moment in the place the camera has already gone from, so nobody can see it. The test now measures the distance to the camera too, and reports such leftovers separately.
 
@@ -35,7 +35,14 @@ Version 2.2.1: **127 suites run, all passed (2,310 checks)**, plus the two-part 
 | Death, leaving, reload | Dying in a boss fight, leaving during a cinematic, a damaged save, a full server restart | Pass |
 | Cinematic staging | The player's body follows the camera into the sky and comes back to the same spot; every character and object stays close enough to be drawn (the game draws nothing beyond 70 blocks) | Pass |
 | Painted text | Every speaker, title and icon the scripts can name has its picture; layout rules evaluated for every kind of message | Pass (outside the game) |
-| Multiplayer | Two players: shared boss, separate saves, realm visits, player damage off by default | Pass |
+| Villages | Generated in a new world, lit, no joints left over; people by day and night, shops, renown, all nine kinds of work on the board | Pass |
+| Challengers | All twelve met, fought and beaten; losing, refusing, laughing, and one who joins after three wins | Pass |
+| Dungeons | Three full descents with their rulers; every kind of room alone; losing all lives; leaving | Pass. In the full descents some rooms were solved by the test directly |
+| The four worlds | Entering, every bridge measured for holes, every island woken, all four owners beaten, falling, dying, going home | Pass |
+| Divine beasts | All three: hatching, growing, following, riding, flying, fighting from the saddle, falling and coming back | Pass |
+| World titans | The whole fight; the titan getting up again; the walk past; the horn; 100+ filled chests under a kneeling titan (all intact, nothing doubled); the server stopped in the middle of it | Pass |
+| Weapons, suits, Soul Altar | Every gift and skill, every suit, binding and waking | Pass |
+| Multiplayer | Two players: a dungeon, one of the four worlds and a titan fight together; shared boss, separate saves, realm visits, player damage off by default | Pass |
 | World generation | All 8 structures located in a new world and compared with the ground around them | Pass |
 | Speed | Four transformed players casting ultimates at the final boss | 20 ticks per second |
 
@@ -44,6 +51,7 @@ Please read this part. No Minecraft **client** was available here. One screensho
 
 * **The painted text and menus.** Dialogue boxes, titles, notices, bars and menus are drawn by the resource pack's `ui/hud_screen.json` and `ui/server_form.json`. They use only documented features, were compared with Mojang's own files for 1.26.70, and were drawn by a small stand-in program that follows their rules, with the real text of the real menus. They have not been run in Minecraft. If you see codes such as `gs_d05_` or no text at all, use `/gs:text` to switch to plain text.
 
+* **Everything new in version 3** (villages, challengers, dungeons, worlds, beasts, titans, weapon skills, the Soul Altar) has only been run on servers. Nobody has seen it on a screen yet. The parts most worth a look: climbing a titan, flying a beast with touch controls, and the frame rate in a village.
 * **How it looks and feels on a phone.** Models, animations and structures were previewed in a separate renderer, not in Minecraft. Frame rate on a phone was not measured, and the new effects are heavier than the old ones; Settings → Effects has two lighter levels.
 * **Sound.** Levels were measured. Nobody has listened to the mix, including the new crowd voices.
 * **Difficulty.** The bots are strong, and some are protected so that a test can finish. They show that everything can be completed, not that it is well balanced for a person.

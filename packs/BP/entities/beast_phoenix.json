@@ -137,7 +137,9 @@
    },
    "minecraft:physics": {},
    "minecraft:behavior.float": {
-    "priority": 0
+    "priority": 0,
+    "sink_with_passengers": false,
+    "time_under_water_to_dismount_passengers": 600.0
    },
    "minecraft:behavior.random_stroll": {
     "priority": 7
