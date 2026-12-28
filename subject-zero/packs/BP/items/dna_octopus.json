@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:dna_octopus","menu_category":{"category":"items"}},"components":{"minecraft:icon":"sz_dna_octopus","minecraft:display_name":{"value":"item.sz:dna_octopus"},"minecraft:max_stack_size":16,"minecraft:rarity":"uncommon"}}}

@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:ammo_net","menu_category":{"category":"items"}},"components":{"minecraft:icon":"sz_ammo_net","minecraft:display_name":{"value":"item.sz:ammo_net"},"minecraft:max_stack_size":64}}}

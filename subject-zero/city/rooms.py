@@ -8,9 +8,11 @@ def fc(ax,side,d):
     m=(d=='d')==(side==0); return ((0 if m else 1) if ax==0 else (2 if m else 3))
 T={}; W_={}
 class Rm:
-    def __init__(s,w): s.w=w; s.v=np.zeros((4,A,D,H),np.int32)-1
+    def __init__(s,w,a=A,d=D): s.w=w; s.D=d; s.v=np.zeros((4,a,d,H),np.int32)-1
     def p(s,a,b,n,d='d',h=0):
         if a<0: a+=s.w
+        if b<0: b+=s.D
+        if not(0<=a<s.v.shape[1] and 0<=b<s.v.shape[2]): return s
         for ax in(0,1):
             for side in(0,1):
                 if n is None: k=0
@@ -62,3 +64,73 @@ def make():
     r=new('lobby2',9); r.p(0,3,'reception','r').p(0,4,'reception','r').p(0,5,'reception','r').p(0,4,'till','l',1).p(8,6,'sofa_r','l').p(8,7,'sofa_r','l').p(0,8,'plant').p(8,9,'plant').p(5,4,'turnstile','d').p(6,4,'turnstile','d').p(8,4,'mapsign','l',1)
     r=new('nave',9); [r.p(a,b,'pew','w') for a in(0,1,2,6,7,8) for b in(3,5,7,9,11,13)]; r.col(4,1,15,'rug').col(3,1,15,'rug').col(5,1,15,'rug')
 make(); NAMES=list(T); NI={n:i for i,n in enumerate(NAMES)}; STACK=np.stack([T[n].v for n in NAMES]); WIDTH=np.array([W_[n] for n in NAMES])   # [type, way, a, b, h]
+
+# big shops, laid out for the space there is ----------------------------------------------------------------------------------
+_big={}
+def big(kind,W,DP,var=0):
+    """W wide, DP deep; the door is in the middle of b 0. Everything stands along ways you can walk."""
+    k=(kind,W,DP,var%3)
+    if k in _big: return _big[k]
+    r=Rm(W,W,DP); m=W//2; L,Z=W-1,DP-1; door=(m-1,m); p,row,col=r.p,r.row,r.col; way=lambda a: a in door; ok=lambda a,b:0<=a<W and 0<=b<DP
+    def aisles(sh,b0,b1,step=3,skip=()):   # shelves with their ends to the door
+        i=0
+        for a in range(2,W-2,step):
+            if way(a) or a in skip: continue
+            for b in range(b0,b1+1): p(a,b,sh[(i+(b-b0)//4)%len(sh)],'l'); 
+            i+=1
+    def sides(L_,R_,b0,b1,h=0): 
+        for b in range(b0,b1+1): L_ and p(0,b,L_[(b-b0)%len(L_)],'r',h); R_ and p(L,b,R_[(b-b0)%len(R_)],'l',h)
+    def tables(b0,b1,t='table_set',c='chair',a0=0,a1=None):
+        for b in range(b0+1,b1,3):
+            for a in range(a0+1,(a1 or L),4):
+                if way(a) or way(a+1) or a+1>L: continue
+                p(a,b,t); p(a-1,b,c,'r'); p(a+1,b,c,'l')
+    def counter(b,a0,a1,tops,mt='counter'): 
+        for a in range(a0,a1+1): p(a,b,mt,'d')
+        for a,n in tops.items(): ok(a0+a,b) and a0+a<=a1 and p(a0+a,b,n,'d',1)
+    def backline(L_,h=0): [p(a,Z,L_[a%len(L_)],'d',h) for a in range(W)]
+    def hang(n='chandelier',bs=None): [p(a,b,n,'d',3) for b in (bs or range(3,DP-1,5)) for a in(W//4,W-1-W//4)]
+    if kind in('GROCERY','DELI'):
+        aisles(['shelf_a','shelf_b','shelf_c'],3,DP-4); sides(None,['coldcase'],3,DP-3); sides(['coldcase' if kind=='GROCERY' else 'shelf_c'],None,4,DP-3); [p(a,0,'fruitbin','d') for a in range(1,L) if not way(a)]; [p(a,1,'fruitbin','w') for a in range(1,m-2)]; counter(Z-1,1,L-2,{1:'till',3:'cakecase',5:'coffeem',7:'cakecase',9:'till'}); [p(a,Z-1,'cakecase','d') for a in range(2,L-2,3)]; backline(['oven','kitchen','shelf_c','fridge','kitchen']); row(m+2,L-1,2,'counter','d'); p(m+3,2,'till','d',1); p(L-1,2,'till','d',1)
+    elif kind=='PHARMA': aisles(['shelf_b','shelf_b','shelf_c'],2,DP-5); sides(['shelf_a'],['shelf_b'],2,DP-4); counter(Z-2,0,L,{2:'till',W//2:'till',L-2:'till'}); backline(['shelf_c','shelf_b']); backline(['shelf_c'],1); [p(a,Z-4,'chair','w') for a in range(1,4)]; p(0,0,'plant').p(L,0,'coldcase','l').p(L,1,'coldcase','l')
+    elif kind=='BOOKS':
+        aisles(['bookcase'],4,DP-3,4); sides(['bookcase'],['bookcase'],1,DP-1); sides(['bookcase'],['bookcase'],3,DP-1,1); backline(['bookcase']); backline(['bookcase'],1); p(m-3,1,'table').p(m-3,1,'shelf_d','d',1) if m>4 else None; p(m+2,1,'register','w').p(m+2,1,'till','w',1).p(m+3,1,'counter','w'); p(1,2,'armchair','r').p(1,3,'floor_lamp').p(1,Z-1,'armchair','r').p(2,Z-1,'rug').p(L-1,Z-1,'armchair','l').p(L-2,Z-1,'table_round'); hang('chandelier',[DP//2])
+    elif kind=='TOYS':
+        aisles(['shelf_f'],3,DP-4); sides(['shelf_f'],['shelf_f'],1,DP-2); backline(['shelf_f']); backline(['shelf_f'],1); counter(1,m+2,L-1,{0:'till',2:'till'},'register'); p(m-3,1,'table').p(m-3,1,'plant','d',1).p(1,1,'rug').p(2,1,'rug').p(1,2,'rug').p(2,2,'armchair','w'); [p(a,0,'boxes') for a in(1,2,L-1)]
+    elif kind=='MUSIC':
+        aisles(['shelf_d'],5,DP-4,4); sides(['guitar'],['guitar'],1,DP-3); sides(['guitar'],None,2,DP-4,1); p(m-3,2,'piano','d').p(m-4,2,'piano','d').p(m-3,3,'chair','d').p(m+3,2,'piano','l').p(m+3,3,'rug'); counter(Z-1,1,L-1,{2:'till',W-5:'till'}); backline(['shelf_d','guitar']); [p(a,0,'boxes') for a in(1,L-1)]
+    elif kind=='PIZZA':
+        tables(1,DP-6,'table_set','chair'); counter(Z-3,0,L-2,{1:'till',L-4:'till'}); [p(a,Z-3,'glasscase','d') for a in range(2,L-4)]; [p(a,Z-4,'stool') for a in range(1,L-2,2)]; [p(a,Z,'oven' if a%4<2 else 'kitchen','d') for a in range(L)]; [p(a,Z,'board','d',1) for a in range(1,L,2)]; sides(None,['coldcase'],DP-6,DP-4); sides(['art1','art2'],None,1,DP-6,1); [p(a,0,'plant') for a in(0,L)]; p(m-1,Z-2,'boxes'); hang('clight',range(2,DP-4,4))
+    elif kind=='CAFE':
+        tables(0,DP-6,'table_round','chair'); counter(Z-3,0,L-3,{0:'till',2:'coffeem',4:'coffeem',L-4:'till'}); [p(a,Z-3,'cakecase','d') for a in(1,3,5,6) if a<L-3]; backline(['kitchen','sink','shelf_c','oven','fridge']); [p(a,Z,'board','d',1) for a in range(0,W,2)]; [p(L,b,'bookcase','l') for b in range(1,DP-6)]; [p(L-1,b,'armchair','l') for b in range(1,DP-7,3)]; [p(L-2,b,'rug') for b in range(1,DP-7,3)]; [p(0,b,'art1' if b%4 else 'art2','r',1) for b in range(1,DP-6,2)]; p(0,Z-4,'plant').p(L,Z-4,'plant').p(0,0,'plant'); hang()
+    elif kind=='DINER':
+        for b in range(1,DP-6,3): p(0,b,'booth','w').p(0,b+1,'table_set').p(0,b+2,'booth','d').p(1,b,'booth','w').p(1,b+1,'table_set').p(1,b+2,'booth','d'); p(L,b,'booth','w').p(L,b+1,'table_set').p(L,b+2,'booth','d'); p(L-1,b,'booth','w').p(L-1,b+1,'table_set').p(L-1,b+2,'booth','d')
+        [p(a,b,'table_set') for b in range(3,DP-7,4) for a in(4,L-4) if not way(a)]; [p(a-1,b,'chair','r').p(a+1,b,'chair','l') for b in range(3,DP-7,4) for a in(4,L-4) if not way(a)]; counter(Z-3,1,L-1,{1:'till',3:'cakecase' if 0 else 'coffeem',W-6:'till'}); [p(a,Z-4,'stool') for a in range(1,L,2)]; backline(['stove','kitchen','fridge','sink','stove','kitchen','shelf_c']); [p(a,Z,'board','d',1) for a in range(1,W,3)]; sides(['art2','art1'],['art1','art2'],1,DP-6,1); hang('clight',range(2,DP-4,4))
+    elif kind=='BAR':
+        [p(2,b,'counter','r') for b in range(2,DP-3)]; [p(0,b,'barback','r').p(0,b,'barback','r',1) for b in range(2,DP-3)]; [p(3,b,'stool') for b in range(2,DP-3,2)]; p(2,4,'till','l',1).p(2,8,'till','l',1); [p(L,b,'booth','w').p(L,b+1,'table_round').p(L,b+2,'booth','d') for b in range(1,DP-4,3)]; [p(L-1,b,'booth','w').p(L-1,b+1,'table_round').p(L-1,b+2,'booth','d') for b in range(1,DP-4,3)]; tables(1,DP-5,'table_round','stool',5,L-3); p(m,Z,'piano','d').p(m,Z-1,'stool').p(m+2,Z,'guitar','d').p(m-2,Z,'barrel').p(1,Z,'barrel').p(L,Z,'cabinet','d'); [p(a,Z,'art1','d',1) for a in(m-1,L-2)]; hang()
+    elif kind=='CLOTHES':
+        [p(a,b,'rackc') for b in range(3,DP-4,2) for a in range(2,W-2) if a%4 in(2,3) and not way(a)]; [p(a,0,'mannequin','d') for a in range(1,W-1,2) if not way(a)]; sides(['shelf_e'],['wardrobe'],2,DP-4); sides(['mirror'],['mirror'],4,DP-5,1) if 0 else None; [p(a,Z,'wardrobe','d') if a%3 else p(a,Z,'mirror','d') for a in range(W)]; counter(Z-2,m-3,m+2,{1:'till',4:'till'}); p(1,Z-1,'sofa','d').p(2,Z-1,'sofa','d').p(L-1,Z-1,'plant'); hang()
+    elif kind=='GYM':
+        [p(a,1,'tread','d') for a in range(1,W-1) if not way(a)]; [p(a,b,'bench_p','d') for b in range(4,DP-3,3) for a in range(2,W-2,2) if not way(a)]; sides(['mirror'],['mirror'],2,DP-3); sides(['mirror'],['mirror'],2,DP-3,1); backline(['cabinet']); [p(a,Z-1,'barrel') for a in(2,4,L-3)]; p(L-1,Z-1,'cooler','l').p(1,Z-1,'bench','w')
+    elif kind=='LAUNDRY':
+        sides(['washerm'],['washerm'],1,DP-2); sides(['washerm'],['washerm'],1,DP-2,1); [p(a,b,'washerm','l' if a%4==3 else 'r') for b in range(3,DP-4) for a in range(3,W-3) if a%4 in(3,0) and not way(a)]; backline(['shelf_b','cabinet']); [p(a,Z-1,'chair','d') for a in range(3,W-3)]; [p(a,1,'table') for a in range(2,W-2) if not way(a)]
+    elif kind=='NAILS':
+        [p(1,b,'desk','r').p(2,b,'ochair','l').p(L-1,b,'armchair','r').p(L,b,'mirror','l').p(L,b,'mirror','l',1) for b in range(2,DP-3,2)]; sides(['shelf_b'],None,2,DP-3); sides(['mirror'],None,3,DP-3,1); [p(a,b,'armchair','d') for b in range(4,DP-4,3) for a in(m-3,m+2) if ok(a,b)]; counter(Z-1,m-2,m+2,{1:'till',3:'plant'},'reception'); backline(['shelf_b','plant']); p(L,0,'sofa_r','l').p(L,1,'sofa_r','l').p(0,0,'plant'); hang()
+    elif kind=='BANK':
+        counter(Z-3,0,L,{2:'till',m:'till',L-2:'till'},'reception'); [p(a,Z-2,'ochair','d') for a in(2,m,L-2)]; [p(a,Z,'vaultd' if a in(m-1,m) else 'cabinet','d') for a in range(W)]; [p(a,Z,'vaultd','d',1) for a in(m-1,m)]; [p(a,b,'rail') for b in range(DP//2-1,DP-5,2) for a in range(3,W-3) if not way(a)]; [p(0,b,'atm','r') for b in range(1,5)]; [p(L-1,b,'desk','l').p(L-2,b,'chair','r').p(L,b,'ochair','l') for b in range(2,DP-6,3)]; p(m-3,1,'plant').p(m+2,1,'plant').p(0,6,'sofa','r').p(0,7,'sofa','r').p(1,6,'rug').p(1,7,'rug'); [p(0,b,'art1','r',1) for b in(6,8)]; hang()
+    elif kind=='HOTEL':
+        counter(Z-2,m-4 if m>4 else 0,m+3 if m>4 else L,{2:'till',5:'till'},'reception'); backline(['mailb'],1); backline(['cabinet','bookcase'])
+        for b in range(2,DP-5,5):
+            for a,s in((1,1),(L-1,-1)): p(a,b,'sofa' if s>0 else 'sofa_r','w').p(a+s,b,'sofa' if s>0 else 'sofa_r','w').p(a,b+2,'armchair','d').p(a+s,b+2,'armchair','d').p(a,b+1,'rug').p(a+s,b+1,'table_round').p(a-s,b+1,'plant')
+        p(L-1,Z-2,'piano','d').p(L-2,Z-3,'chair','w').p(1,Z-2,'boxes').p(0,Z-3,'boxes'); [p(a,b,'rug') for b in range(0,DP-4) for a in door]; hang()
+    elif kind=='PAWN':
+        aisles(['shelf_e','shelf_f','shelf_d'],3,DP-6,4); sides(['guitar','tvset'],['shelf_f','cabinet'],1,DP-5); counter(Z-2,0,L,{2:'till',L-2:'till'},'glasscase'); backline(['shelf_e','art1','shelf_f','wardrobe']); [p(a,Z,'art2','d',1) for a in range(1,W,3)]; p(m-3,1,'piano','d').p(m+2,1,'mannequin','d').p(1,0,'armchair','d').p(L-1,0,'floor_lamp')
+    elif kind=='GUNS':
+        counter(Z-2,0,L,{2:'till',L-3:'till'},'glasscase'); backline(['gunwall']); backline(['gunwall'],1); [p(0,b,'gunwall','r').p(0,b,'gunwall','r',1) for b in range(2,DP-3)]; [p(L,b,'shelf_e' if b%3 else 'cabinet','l') for b in range(1,DP-3)]; [p(a,b,'glasscase','l') for b in range(3,DP-5) for a in(3,W-4) if not way(a)]; [p(a,b,'crates') for a,b in((m-3,1),(m+3,1),(m+3,2))]; p(1,0,'mannequin','d').p(L-1,0,'mannequin','d')
+    elif kind in('lobby','lobby2'):
+        r1=min(3,m-2); [p(0,b,'reception','r') for b in range(3,7)]; p(0,4,'till','l',1); [p(a,b,'rug') for b in range(0,DP) for a in(m-1,m,m+1)]
+        for b in range(1,DP-3,4): p(L,b,'sofa' if kind=='lobby' else 'sofa_r','l').p(L,b+1,'sofa' if kind=='lobby' else 'sofa_r','l').p(L-1,b,'table_round').p(L,b+2,'plant').p(L,b,'art1' if b%8<4 else 'art2','l',1)
+        [p(0,b,'mailb','r',1) for b in range(8,DP-2)]; [p(1,b,'bench','w') for b in range(9,DP-2,3)]; p(0,1,'plant').p(0,2,'art2','r',1); kind=='lobby2' and [p(a,DP//2,'turnstile','d') for a in range(2,W-2) if a not in(m-1,m,m+1)]; hang()
+    for a in door:   # nothing in the doorway
+        for b in(0,1,2): r.v[:,a,b,0:3]=np.where(np.isin(r.v[:,a,b,0:3],[ID['sz:rug']]),r.v[:,a,b,0:3],0)
+    _big[k]=r.v; return r.v

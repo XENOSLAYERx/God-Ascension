@@ -12,6 +12,7 @@ def hx(*a):
     for q in a: v=(v*1000003)^(int(q)&0xffffffff); v&=0xffffffffffff; v^=v>>13
     return v
 def rnd(*a): return (hx(*a)*2654435761%(1<<32))/(1<<32)
+np.seterr(over='ignore')
 def hv(a,b,c,s): # the same for arrays
     v=(np.asarray(a).astype(np.int64)*73856093)^(np.asarray(b).astype(np.int64)*19349663)^(np.asarray(c).astype(np.int64)*83492791)^((int(s)%1000003)*2654435761); v=(v^(v>>13))*1274126177; return ((v^(v>>16))&0x7fffffff)
 def rgb(c):
@@ -122,7 +123,7 @@ def raise_house(A,d,idx,x0,z0,n,own,ht,G,deco):
     cuts=sorted({0,S}|{v['lo'] for v,_ in M if not v['thin']}|{v['hi'] for v,_ in M if not v['thin']}); uu=d['use']; prev=None
     fl=a_('sz:fl_'+{'apt':pick(seed,20,['oak','oak','lino','carpet']),'office':pick(seed,20,['office','carpet','office','conc']),'hotel':'carpetr','school':'lino','ward':'tile','loft':pick(seed,20,['conc','oak']),'church':'marble','store':'conc'}[uu]); inn=a_('sz:in_'+pick(seed,21,['white','cream','white','blue','green'] if uu!='ward' else ['white','tiles'])); 
     kinds={'apt':['apt1','apt2','apt3'],'office':['off1','off1','off2','off3'],'hotel':['hotel'],'school':['hall'],'ward':['ward'],'loft':['loft1','loft2','loft1'],'church':['nave'],'store':['store']}[uu]; Wd=rooms.W_[kinds[0]]
-    core=d['core']; fr=d['front']; busy=d['E'][fr]>0; shops=S>=1 and uu not in('church','school','ward') and (d['h']>24 or rnd(seed,31)<.62) and k!='town'
+    core=d['core']; fr=d['front']; busy=d['E'][fr]>0; shops=has_shops(d)
     if uu=='church': return church(T,M,d,st,wall,P,wx,wz,deco,ax0,az0,g_)
     for ci in range(len(cuts)-1):
         s0,s1=cuts[ci],cuts[ci+1]; m=np.zeros((W,Hh),bool)
@@ -200,45 +201,64 @@ def stairs(T,core,bx,bz,ax0,az0,y,H,slim,m,P,s,S):
     for p in(2,3): put(p,3,y+1,lf); put(p,3,y+2,lf); [put(p,3,y+h,wl) for h in range(3,H)]; [put(p,4,y+h,wl) for h in range(1,H)]
     put(4,3,y+1,wl); put(4,3,y+2,wl); put(4,2,y+2,bt)
     for p in(1,4): [put(p,3,y+h,wl) for h in range(1,H)]
+def has_shops(d): return d['use'] not in('church','school','ward') and (d['h']>24 or rnd(d['seed'],31)<.62) and d['st']['k']!='town'
+def front_plan(d):
+    """how the street side is divided: width of a unit, where the first begins, its middle, which one is the lobby, how deep they are, how many"""
+    nx,nz=d['b'][2:]; fx=d['front']<2; core=d['core']; FL=(nx if fx else nz)-3; un=max(8,FL//max(1,round(FL/17))); off=1; mid=un//2; lob=-99
+    if core: ca=((core[1]+(3 if core[0]==0 else 2)) if fx else (core[2]+(2 if core[0]==0 else 3))); off=(ca-mid)%un; lob=(ca-off)//un
+    depth=nz if fx else nx; DS=min(17,max(5,depth-4)) if depth<24 or not core else 15; return un,off,mid,lob,DS,(FL+un-off)//un
+def shop_list(L):
+    """kind, where one stands inside the door, which way the counter is, how deep"""
+    out=[]
+    for d in L:
+        if not has_shops(d) or max(d['E'])<=0: continue
+        un,off,mid,lob,DS,n=front_plan(d); fr=d['front']; fx=fr<2; bx,bz,nx,nz=d['b']; seed=d['seed']; q=np.zeros((nx,nz),bool)
+        for v in d['vs']:
+            if v['lo']==0 and not v['thin']: q|=mask(v['g'],bx,bz,nx,nz)
+        for i in range(0,n+1):
+            a=off+i*un+mid
+            if i==lob or a<2 or a>=(nx if fx else nz)-2: continue
+            ln=q[a] if fx else q[:,a]; w=np.where(ln)[0]
+            if len(w)<DS+2: continue
+            b0=w[0] if fr in(0,2) else w[-1]; s=1 if fr in(0,2) else -1; k=int(hv(i,seed%977,3,seed)%len(SIGNS)); x,z=(bx+a,bz+b0+s*2) if fx else (bx+b0+s*2,bz+a); x2,z2=(bx+a,bz+b0+s*(DS-1)) if fx else (bx+b0+s*(DS-1),bz+a); out.append([k,int(x),int(z),int(x2),int(z2)])
+    return out
 def ground(T,d,m,ins,edge,ed,corner,face,u,wx,wz,P,fl,inn,wall,basew,shops,PL,Q,other,deco,ax0,az0,H_,g_,S):
     """the floor at street level: shops along the front, a way in to the stairs, windows and doors everywhere"""
     Y=64; seed=d['seed']; bx,bz,nx,nz=d['b']; fr=d['front']; cl=lambda q:q[P:-P,P:-P]; W,Hh=m.shape; O=np.zeros((W,Hh,GH),np.int32); fx=fr<2; a=(wx-bx) if fx else (wz-bz); core=Q['core']; H=GH
     full=mask_front(d,m,wx,wz,fr); b=full   # how far behind the front each spot lies
-    un=10; off=0
-    if core: ca=(core[1]+3 if (core[0]==0)==fx or True else 0) if fx else (core[2]+3); off=(ca-5)%un; lob=(ca-off)//un
-    else: lob=-99
-    l=(a-off+un*50)%un; i=(a-off+un*50)//un-50; tm=a_('sz:fl_marble'); depth=(nz if fx else nx); DS=min(12,max(5,depth-3 if not core else 12)); cz=(core[2] if fx else core[1]) if core else 0; kn=(hv(i,seed%977,3,seed)%len(SIGNS)); sh=shops&(i!=lob); O[ins,0]=np.where(i==lob,tm,np.where(shops,np.array([a_('sz:fl_'+q) for q in('check','tile','marble','carpetr','tile','oak','oak','check','conc','oak','tile','tile','oak','carpetr','carpet','conc','oak','tile')])[kn],fl))[ins]
+    un,off,mid_,lob,DS,_=front_plan(d)
+    l=(a-off+un*50)%un; i=(a-off+un*50)//un-50; tm=a_('sz:fl_marble'); cz=(core[2] if fx else core[1]) if core else 0; kn=(hv(i,seed%977,3,seed)%len(SIGNS)); sh=shops&(i!=lob); O[ins,0]=np.where(i==lob,tm,np.where(shops,np.array([a_('sz:fl_'+q) for q in('check','tile','marble','carpetr','tile','oak','oak','check','conc','oak','tile','tile','oak','carpetr','carpet','conc','oak','tile')])[kn],fl))[ins]
     way=(0 if fx else 1)*2+(0 if fr in(0,2) else 1); way_in=np.full(m.shape,False)
     if S==1 or shops or core: 
-        rm=ins&(l>0)&(b>=1)&(b<=DS); X,Z=np.where(rm&(sh|(i==lob))); t=np.where(i[X,Z]==lob,rooms.NI['lobby' if d['use'] in('apt','hotel') else 'lobby2'],np.array([rooms.NI[q] for q in SIGNS])[kn[X,Z]])
-        # shops are drawn seen from outside: left stays left
-        la=l[X,Z]-1; la=np.where(fr in(1,2),la,8-la) if False else la; V=rooms.STACK[t,way,np.minimum(la,rooms.A-1),np.minimum(b[X,Z]-1,rooms.D-1)]
-        for y in range(4): q=V[:,y]; ok=q>=0; O[X[ok],Z[ok],y+1]=q[ok]
+        rm=ins&(l>0)&(b>=1)&(b<=DS)&(sh|(i==lob)); wn=un-1; iv=np.unique(i[rm])
+        for q in iv:   # every shop is laid out for its own size
+            X,Z=np.where(rm&(i==q)); kd=('lobby' if d['use'] in('apt','hotel') else 'lobby2') if q==lob else SIGNS[int(hv(int(q),seed%977,3,seed)%len(SIGNS))]; V=rooms.big(kd,wn,DS,int(q)+seed)[way,np.minimum(l[X,Z]-1,wn-1),np.minimum(b[X,Z]-1,DS-1)]
+            for y in range(4): k=V[:,y]; ok=k>=0; O[X[ok],Z[ok],y+1]=k[ok]
         wl=ins&((l==0)|((b==DS+1)&(i!=lob)))&(b<=DS+1)
         for y in(1,2,3,4): O[wl,y]=np.where(shops,np.array([a_('sz:in_'+q) for q in('white','cream','redw','wood','blue','tiles')])[(kn+seed)%6],inn)[wl]
-        O[ins&(b==1)&(i!=lob),4]=inn; bd=ins&(b==DS+1)&(l==5)&(i!=lob); O[bd,1]=O[bd,2]=0; back=ins&(b>DS+1); O[back,1:4]=PL[back][:,1:4]; q=back&np.isin(PL[:,:,2],(inn,)); O[q,4]=inn; O[back&(PL[:,:,3]==a_('sz:clight')),3]=0; O[back&(PL[:,:,3]==a_('sz:clight')),4]=a_('sz:clight')
-        c=ins&(l==5)&((b==3)|(b==8)|(b%8==3)); O[c&(O[:,:,4]==0),4]=a_('sz:clight')
+        O[ins&(b==1)&(i!=lob),4]=inn; bd=ins&(b==DS+1)&(l==mid_+3)&(i!=lob); O[bd,1]=O[bd,2]=0; back=ins&(b>DS+1); O[back,1:4]=PL[back][:,1:4]; q=back&np.isin(PL[:,:,2],(inn,)); O[q,4]=inn; O[back&(PL[:,:,3]==a_('sz:clight')),3]=0; O[back&(PL[:,:,3]==a_('sz:clight')),4]=a_('sz:clight')
+        c=ins&(l%5==2)&(b%5==3); O[c&(O[:,:,4]<=0),4]=a_('sz:clight'); c=ins&(l%5==4)&(b%5==0); O[c&(O[:,:,4]<=0),4]=LB
     else:
         O[ins,1:4]=PL[ins][:,1:4]; O[ins&(PL[:,:,2]==inn),4]=inn; k=ins&(PL[:,:,3]==a_('sz:clight')); O[k,3]=0; O[k,4]=a_('sz:clight')
     q=cl(ins); T[q,Y:Y+GH]=O[P:-P,P:-P][q]
     if core:   # the lobby leads right up to the stairs
-        ax_,cx,cz_=core; x0_,z0_=bx+cx,bz+cz_; r=((wx>=x0_-2)&(wx<=x0_+(7 if ax_==0 else 4))&(wz>=z0_-(2 if ax_ else 1))&(wz<=z0_+(4 if ax_==0 else 7)))&ins; k=ins&(i==lob)&(l>=4)&(l<=6)&(b<=((z0_-bz if fr==0 else bz+nz-z0_ if fr==1 else x0_-bx if fr==2 else bx+nx-x0_)+3)); q=cl(r|k); T[q,Y+1:Y+4]=0; T[cl(ins&r),Y]=tm; c=cl(k&(b%6==3)&(l==5)); T[c,Y+4]=a_('sz:clight'); stairs(T,core,bx,bz,ax0,az0,Y,GH,d.get('slim'),m,P,0,S)
+        ax_,cx,cz_=core; x0_,z0_=bx+cx,bz+cz_; r=((wx>=x0_-2)&(wx<=x0_+(7 if ax_==0 else 4))&(wz>=z0_-(2 if ax_ else 1))&(wz<=z0_+(4 if ax_==0 else 7)))&ins; k=ins&(i==lob)&(l>=mid_-1)&(l<=mid_+1)&(b<=((z0_-bz if fr==0 else bz+nz-z0_ if fr==1 else x0_-bx if fr==2 else bx+nx-x0_)+3)); q=cl(r|k); T[q,Y+1:Y+4]=0; T[cl(ins&r),Y]=tm; c=cl(k&(b%6==3)&(l==mid_)); T[c,Y+4]=a_('sz:clight'); stairs(T,core,bx,bz,ax0,az0,Y,GH,d.get('slim'),m,P,0,S)
     # the wall to the street
-    ex,ez=np.where(cl(edge)); X,Z=ex+P,ez+P; f=face[X,Z]; co=corner[X,Z]; n=len(ex); V=np.full((n,GH),basew); V[:,4]=a_('sz:trim_d') if shops else basew; nxx=X+np.array([0,0,-1,1])[f]; nzz=Z+np.array([-1,1,0,0])[f]; blind=other[nxx,nzz]; street=~blind&(g_[nxx,nzz]!=0); isf=(f==fr)|(f==(fr^1))&False; al=np.where(f==fr,l[X,Z],(u[X,Z]+3)%10); ui=np.where(f==fr,i[X,Z],(u[X,Z]+3)//10+f*7); kk=np.where(f==fr,kn[X,Z],hv(ui,f,3,seed)%len(SIGNS)); lobby=(f==fr)&(ui==lob); rev=(f==0)|(f==3)
+    ex,ez=np.where(cl(edge)); X,Z=ex+P,ez+P; f=face[X,Z]; co=corner[X,Z]; n=len(ex); V=np.full((n,GH),basew); V[:,4]=a_('sz:trim_d') if shops else basew; nxx=X+np.array([0,0,-1,1])[f]; nzz=Z+np.array([-1,1,0,0])[f]; blind=other[nxx,nzz]; street=~blind&(g_[nxx,nzz]!=0); isf=(f==fr)|(f==(fr^1))&False; al=np.where(f==fr,l[X,Z],(u[X,Z]+3)%un); ui=np.where(f==fr,i[X,Z],(u[X,Z]+3)//un+f*7); kk=np.where(f==fr,kn[X,Z],hv(ui,f,3,seed)%len(SIGNS)); lobby=(f==fr)&(ui==lob); rev=(f==0)|(f==3)
     side=(f!=fr); wins=street&~co&(al!=0); 
     if shops:
-        sp=wins&~lobby&(~side|(np.array(d['E'])[f]>0)); V[sp,1]=fac('wn_shopb')[f[sp]]; V[sp,2]=V[sp,3]=fac('wn_shop')[f[sp]]; pos=np.where(rev,10-al,al); sg=np.array([[a_(f'sz:sign_{q}_{j}') for j in range(3)] for q in range(len(SIGNS))]); c=sp&~side&(pos>=4)&(pos<=6); V[c,4]=sg[kk[c],pos[c]-4]
-        dr=sp&~side&((al==7)|(al==8)); V[dr,1:3]=0; V[dr,3]=fac('wn_shop')[f[dr]]
-        aw=np.array([fac('awn_'+q) for q in AWN]); q=sp&(hv(ui,f,8,seed)%3>0)&~co; deco.append((ex[q]+ax0,ez[q]+az0,3,f[q],aw[hv(ui,f,9,seed)[q]%6,f[q]],1)); q=sp&~side&(al==9)&(hv(ui,f,12,seed)%5<2); deco.append((ex[q]+ax0,ez[q]+az0,5,f[q],np.array([fac({0:'blade_bar',1:'blade_open',2:'blade_cafe'}[j]) for j in range(3)])[hv(ui,1,4,seed)[q]%3,(f[q]+2)%4 if False else f[q]],1))
+        sp=wins&~lobby&(~side|(np.array(d['E'])[f]>0)); V[sp,1]=fac('wn_shopb')[f[sp]]; V[sp,2]=V[sp,3]=fac('wn_shop')[f[sp]]; pos=np.where(rev,un-al,al)-(mid_-1); sg=np.array([[a_(f'sz:sign_{q}_{j}') for j in range(3)] for q in range(len(SIGNS))]); c=sp&~side&(pos>=0)&(pos<=2); V[c,4]=sg[kk[c],pos[c]]
+        dr=sp&~side&((al==(un-1)//2)|(al==(un-1)//2+1)); V[dr,1:3]=0; V[dr,3]=fac('wn_shop')[f[dr]]
+        aw=np.array([fac('awn_'+q) for q in AWN]); q=sp&(hv(ui,f,8,seed)%3>0)&~co; deco.append((ex[q]+ax0,ez[q]+az0,3,f[q],aw[hv(ui,f,9,seed)[q]%6,f[q]],1)); q=sp&~side&(al==un-1)&(hv(ui,f,12,seed)%5<2); deco.append((ex[q]+ax0,ez[q]+az0,5,f[q],np.array([fac({0:'blade_bar',1:'blade_open',2:'blade_cafe'}[j]) for j in range(3)])[hv(ui,1,4,seed)[q]%3,(f[q]+2)%4 if False else f[q]],1))
     else:
         q=wins&(al%3==1); V[q,2]=fac('wn_sash_d_b')[f[q]]; V[q,3]=fac('wn_sash_d_a')[f[q]]
-    mid=(f==fr)&(ui==lob)&(al>=4)&(al<=6) if core else (f==fr)&((u[X,Z]%14)==5)&~shops
+    mid=(f==fr)&(ui==lob)&(al>=mid_-1)&(al<=mid_+1) if core else (f==fr)&((u[X,Z]%14)==5)&~shops
     if core or not shops:
-        q=mid&street&~co; V[q,1:4]=0; V[q,4]=a_('sz:trim'); q2=(f==fr)&(ui==lob)&((al==3)|(al==7)) if core else q&False; V[q2,1:4]=a_('sz:trim')
+        q=mid&street&~co; V[q,1:4]=0; V[q,4]=a_('sz:trim'); q2=(f==fr)&(ui==lob)&((al==mid_-2)|(al==mid_+2)) if core else q&False; V[q2,1:4]=a_('sz:trim')
         if core and d['st']['k'] in('prewar','deco','office','condo','glass'):
-            for o in(1,2): deco.append((ex[q]+ax0,ez[q]+az0,3,f[q],np.where((al[q]==5)|(o==1),fac('canopy')[f[q]],fac('canopy_p')[f[q]]),o))
+            for o in(1,2): deco.append((ex[q]+ax0,ez[q]+az0,3,f[q],np.where((al[q]==mid_)|(o==1),fac('canopy')[f[q]],fac('canopy_p')[f[q]]),o))
         elif core: deco.append((ex[q]+ax0,ez[q]+az0,1,f[q],np.full(q.sum(),a_('sz:treepit')),1)) if False else None
-        q=(f==fr)&(ui==lob)&((al==2)|(al==8))&street; deco.append((ex[q]+ax0,ez[q]+az0,1,f[q],np.full(q.sum(),a_('sz:planter')),1))
+        q=(f==fr)&(ui==lob)&((al==mid_-3)|(al==mid_+3))&street; deco.append((ex[q]+ax0,ez[q]+az0,1,f[q],np.full(q.sum(),a_('sz:planter')),1))
     if d['st']['k'] in('town','tenement') and not shops: q=wins&~lobby&(f==fr); deco.append((ex[q]+ax0,ez[q]+az0,1,f[q],fac('iron_fence')[f[q]],1))
     V[:,0]=basew; T[ex,ez,Y:Y+GH]=V
 def mask_front(d,m,wx,wz,fr):

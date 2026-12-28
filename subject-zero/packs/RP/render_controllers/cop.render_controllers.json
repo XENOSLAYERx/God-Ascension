@@ -1,0 +1,1 @@
+{"format_version":"1.8.0","render_controllers":{"controller.render.sz.cop":{"arrays":{"geometries":{"Array.geo":["Geometry.cop","Geometry.cop2"]},"textures":{"Array.tex":["Texture.cop","Texture.cop2"]}},"geometry":"Array.geo[query.property('sz:look')]","materials":[{"*":"Material.default"}],"textures":["Array.tex[query.property('sz:look')]"]}}}

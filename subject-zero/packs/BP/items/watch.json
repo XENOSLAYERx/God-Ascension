@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:watch","menu_category":{"category":"items"}},"components":{"minecraft:icon":"sz_watch","minecraft:display_name":{"value":"item.sz:watch"},"minecraft:max_stack_size":16}}}

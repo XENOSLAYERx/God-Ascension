@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:vest_item","menu_category":{"category":"items"}},"components":{"minecraft:icon":"sz_vest_item","minecraft:display_name":{"value":"item.sz:vest_item"},"minecraft:max_stack_size":16}}}

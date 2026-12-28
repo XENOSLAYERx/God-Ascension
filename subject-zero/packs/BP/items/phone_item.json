@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:phone_item","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"sz_phone_item","minecraft:display_name":{"value":"item.sz:phone_item"},"minecraft:max_stack_size":1}}}

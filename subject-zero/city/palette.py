@@ -14,7 +14,7 @@ def sz(n,**st):
     return add('sz:'+n,**st)
 add('air')
 for n in ('stone','bedrock','dirt','sand','grass_block','sea_lantern','iron_block','glass'): add(n)
-W=add('water',liquid_depth=0); LB=add('light_block_15'); LC=add('light_block_10')
+W=add('water',liquid_depth=0); BONE=add('bone_block',deprecated=0,pillar_axis='y'); LB=add('light_block_15'); LC=add('light_block_10')
 for w in ('oak','spruce','birch'): add(w+'_log',pillar_axis='y')
 for w in ('oak','birch','azalea','spruce'): add(w+'_leaves',persistent_bit=1,update_bit=0)
 for f in (2,3,4,5): add('ladder',facing_direction=f)
@@ -34,7 +34,7 @@ for a in range(6):
     for x in range(8):
         for y in range(5): sz(f'ad{a}',**{'sz:x':x,'sz:y':y})
 for n in range(3): sz(f'led{n}')
-MD.mo('clight',[(2,14.6,5,12,1.4,6,'light')],0,glow=14,soft=True); MD.mo('clight_o',[(2,14.6,5,12,1.4,6,'white')],0,soft=True); MD.mo('bars',[(x,0,7,2,16,2,'iron') for x in(1,5,9,13)]+[(0,2,7.2,16,1.4,1.6,'iron'),(0,13,7.2,16,1.4,1.6,'iron')]); MD.mo('chandelier',[(7.5,8,7.5,1,8,1,'gold'),(2,6,2,12,2,12,'gold'),(3,8,3,2,3,2,'light'),(11,8,3,2,3,2,'light'),(3,8,11,2,3,2,'light'),(11,8,11,2,3,2,'light')],0,glow=15,soft=True)
+MD.mo('clight',[(2,14.6,5,12,1.4,6,'light')],0,glow=14,soft=True); MD.mo('clight_o',[(2,14.6,5,12,1.4,6,'white')],0,soft=True); MD.mo('bars',[(x,0,7.5,1.2,16,1.2,'iron') for x in(1.4,5.4,9.4,13.4)]+[(0,2,7.2,16,1.4,1.6,'iron'),(0,13,7.2,16,1.4,1.6,'iron')]); MD.mo('chandelier',[(7.5,8,7.5,1,8,1,'gold'),(2,6,2,12,2,12,'gold'),(3,8,3,2,3,2,'light'),(11,8,3,2,3,2,'light'),(3,8,11,2,3,2,'light'),(11,8,11,2,3,2,'light')],0,glow=15,soft=True)
 for n in MD.M:
     if n in MD.CARS:
         for f in range(4): [sz(n,**{'sz:c':c,'sz:f':f}) for c in range(7)]

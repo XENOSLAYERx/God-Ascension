@@ -4,54 +4,53 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 from palette import *
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); BP,RP=ROOT+'/packs/BP',ROOT+'/packs/RP'; N=32
 R=np.random.RandomState(7); h2=lambda c:np.array([int(c[i:i+2],16) for i in(1,3,5)],float); yy,xx=np.mgrid[0:N,0:N]
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from figure import tone
 def soft(a,n=N,s=3): k=R.normal(0,1,(n//s+2,n//s+2)); im=Image.fromarray(((k-k.min())/(k.max()-k.min())*255).astype(np.uint8)).resize((n,n),Image.BICUBIC); return (np.array(im,float)/255-.5)[...,None]*a*2
-def base(c,a=4,b=5,n=N): return np.ones((n,n,3))*h2(c)+R.normal(0,a,(n,n,1))+soft(b,n)
-def shade(t,y0,y1,x0,x1,hi=1.12,lo=.8):   # a raised panel: light from above left
-    t[y0,x0:x1]*=hi; t[y0:y1,x0]*=hi; t[y1-1,x0:x1]*=lo; t[y0:y1,x1-1]*=lo; return t
+def T_(c,t): return tone(c,t)            # the seven tones of the character models, for walls and floors too
+def flat(c,n=N,v=.0): return np.full((n,n),3.)+(R.uniform(-v,v,(n,n)) if v else 0)
+def base(c,a=4,b=5,n=N): return T_(c,np.full((n,n),3.)+(R.random((n,n))<.06)*.5-(R.random((n,n))<.05)*.5)
+def shade(t,y0,y1,x0,x1,hi=1.12,lo=.8): t[y0,x0:x1]*=hi; t[y0:y1,x0]*=hi; t[y1-1,x0:x1]*=lo; t[y0:y1,x1-1]*=lo; return t
 def brick(c,old=0):
-    t=np.zeros((N,N,3)); m=h2(c)*.55+np.array([150,143,132.])*.32; t[:]=m+R.normal(0,4,(N,N,1))
+    """bricks one by one: each its own tone, a lit upper edge, a quiet joint"""
+    t=T_(c,np.full((N,N),1.7)); g=h2(c)*.5+np.array([140,134,124.])*.42; t[:]=g
     for r in range(8):
         for k in range(-1,5):
-            x0=k*8+(4 if r%2 else 0); f=1+R.normal(0,.075); f*=.8 if R.rand()<.06+old*.1 else 1; q=np.array([1,1+R.normal(0,.02),1+R.normal(0,.03)])
+            x0=k*8+(4 if r%2 else 0); v=3+R.choice([-.5,0,0,0,.5,.5]) - (1. if R.rand()<.05+old*.08 else 0)
             for y in range(r*4,r*4+3):
-                for x in range(max(0,x0),min(N,x0+7)): t[y,x]=h2(c)*f*q*(1.1 if y==r*4 else .9 if y==r*4+2 else 1)+R.normal(0,4)
-    if old: t*=1-.16*np.clip(soft(1),0,1); t[:,:]*=np.linspace(1.02,.94,N)[:,None,None]
+                for x in range(max(0,x0),min(N,x0+7)): t[y,x]=T_(c,np.array([v+(.6 if y==r*4 else -.5 if y==r*4+2 else 0)+(.3 if x==x0 else -.3 if x==x0+6 else 0)]))[0]
     return t
 def ashlar(c,old=0):
-    t=base(c,3,7)
-    for y0,y1,xs in((0,16,(0,)),(16,32,(16,))):
-        for x0 in xs:
-            for x in(x0,): t[y0:y1,x]*=.72; t[y0:y1,(x+1)%N]*=1.08
-        t[y1-1]*=.7; t[y0]*=1.1
-    if old: t*=.96; t[4:9,20:28]*=.94
-    return t
-def iron(c,old=0): t=base(c,2,3); shade(t,2,30,3,29,1.1,.78); shade(t,5,27,6,26,.82,1.12); t[:,0]*=.75; return t
-def conc(c,old=0):
-    t=base(c,5,9); t[0]*=.78; t[:,0]*=.86
-    for y,x in((8,8),(8,24),(24,8),(24,24)): t[y:y+2,x:x+2]*=.7
-    return t
-def smooth(c,old=0): t=base(c,3,8); t[31]*=.8; t[0]*=1.06; t[:,31]*=.92 if old else 1; return t
+    """dressed stone, four courses to the block, soft chamfers"""
+    q=np.full((N,N),3.1)
+    for r in range(2):
+        y0=r*16; o=8*r
+        for x0 in(o-16,o+16-0,o): pass
+        q[y0:y0+16]+=np.linspace(.25,-.2,16)[:,None]; q[y0]+=.6; q[y0+15]-=1.; q[y0:y0+16,(o+31)%N]-=.8; q[y0:y0+16,o%N]+=.4
+    q-=old*.5; return T_(c,q)
+def iron(c,old=0): 
+    q=np.full((N,N),3.2); q[2:30,2:30]=3.6; q[4:28,4:28]=2.6; q[5:27,5:27]=3.2; q[2,2:30]=4.4; q[29,2:30]=2.; q[4,4:28]=2.; q[27,4:28]=4.2; q[0]=2.2; return T_(c,q)
+def conc(c,old=0): q=np.full((N,N),3.); q[0]-=.9; q[1]+=.3; q[:,0]-=.4; [q.__setitem__((slice(y,y+2),slice(x,x+2)),1.6) for y,x in((8,8),(8,22),(22,8),(22,22))]; return T_(c,q)
+def smooth(c,old=0): q=np.full((N,N),3.)+np.linspace(.25,-.25,N)[:,None]; q[0]+=.6; q[31]-=.8; old and q.__isub__(.25); return T_(c,q)
 KIND=dict(lime=ashlar,stone=ashlar,conc=conc,brownst=smooth,iron=iron,marble=ashlar,terra=ashlar)
 wall=lambda k,o=0:(brick if k in BRICK else KIND[k])(WALLS[k],o)
 A4=lambda t,a: np.concatenate([np.clip(t,0,255),np.broadcast_to(np.asarray(a,float).reshape(N,N,1) if np.ndim(a) else np.full((N,N,1),a),(N,N,1))],-1)
-def pane(fr,bars,edge,al=118,tint='#5d7f93'):
-    """glass you can look through, with a frame that you cannot"""
-    t=np.ones((N,N,3))*h2(tint); d=(xx+yy*1.0)%41; t+=((d<5)*46+((d>8)&(d<10))*30)[...,None]; a=np.full((N,N),float(al)); a+=((d<5)*40); f=np.zeros((N,N),bool)
+def pane(fr,bars,edge,al=92,tint='#6f98ae'):
+    """clear glass in a solid frame; the only reflection is a faint light at the top"""
+    t=T_(tint,np.linspace(4.6,3.2,N)[:,None]*np.ones((1,N))); a=np.linspace(al*1.25,al*.8,N)[:,None]*np.ones((1,N)); f=np.zeros((N,N),bool)
     for s,w in edge.items(): f|={'l':xx<w,'r':xx>=N-w,'t':yy<w,'b':yy>=N-w}[s]
     for ax,p,w in bars: f|=((xx if ax=='x' else yy)>=p)&((xx if ax=='x' else yy)<p+w)
-    c=h2(fr); t[f]=c+R.normal(0,3,(f.sum(),1)); up=f&~np.roll(f,1,0); t[up]*=1.12; dn=f&~np.roll(f,-1,0); t[dn]*=.72; a[f]=255; return A4(t,a)
+    q=np.full((N,N),3.); up=f&~np.roll(f,1,0); dn=f&~np.roll(f,-1,0); lf=f&~np.roll(f,1,1); q[up|lf]=4.4; q[dn]=1.8; t[f]=T_(fr,q)[f]; a[f]=255; return A4(t,a)
 def cglass(k,s):
-    c=h2(GLASS[k]); m=c*.35+np.array([70,73,78])*.55
-    if s=='_s': t=np.ones((N,N,3))*c*.55+R.normal(0,2,(N,N,1)); t[0:3]*=1.6; t[28:]*=.7; t[:,0:2]=m; return A4(t,255)
-    t=np.ones((N,N,3))*c; d=(xx*1.4+yy)%67; t+=((d<9)*34)[...,None]; t*=np.linspace(1.12,.92,N)[:,None,None]; a=np.full((N,N),150. if k in('dark','black','bronze') else 132.); a+=(d<9)*36; f=(xx<2); t[f]=m*1.1; a[f]=255
-    if s=='_f': f=(yy<2)|(yy>29); t[f]=m; a[f]=255
+    c=GLASS[k]; m='#6a7078' if k!='bronze' else '#6a5644'
+    if s=='_s': q=np.full((N,N),1.8); q[0:3]=3.2; q[3]=1.2; q[28:]=1.3; t=T_(c,q); t[:,0:2]=T_(m,np.array([3.,2.])); return A4(t,255)
+    t=T_(c,np.linspace(4.2,3.0,N)[:,None]*np.ones((1,N))); a=np.full((N,N),138. if k in('dark','black','bronze') else 118.); f=xx<2; t[f]=T_(m,np.where(xx<1,4.,2.4))[f]; a[f]=255
+    if s=='_f': f=(yy<2)|(yy>29); t[f]=T_(m,np.where(yy%30<1,4.,2.4))[f]; a[f]=255
     return A4(t,a)
 def asphalt(k=0):
-    t=base('#404145',7,7)
-    for _ in range(26): y,x=R.randint(N,size=2); t[y,x]=h2('#6b6b70')*R.uniform(.7,1.1)
+    q=np.full((N,N),3.); q[R.random((N,N))<.07]+=.6; q[R.random((N,N))<.08]-=.7; t=T_('#4a4b50',q)
     if k:
-        x=R.randint(6,26)
-        for y in range(N): x=int(np.clip(x+R.randint(-1,2),1,30)); t[y,x]=[26,26,28]; t[y,x+1]*=.8
+        x=R.randint(8,24)
+        for y in range(N): x=int(np.clip(x+R.randint(-1,2),1,30)); t[y,x]=T_('#4a4b50',np.array([.6]))[0]; t[y,x+1]=T_('#4a4b50',np.array([2.]))[0]
     return t
 def lane(ns,yel):
     t=asphalt(); c=h2('#e2ab22') if yel else h2('#dedfd9')
@@ -79,50 +78,58 @@ def ad(n):
     return np.array(im,float)
 def png(a,p): os.makedirs(os.path.dirname(p),exist_ok=True); Image.fromarray(np.clip(a,0,255).astype(np.uint8)).save(p,optimize=True)
 def patch(n):
-    """one 16 x 16 patch of the sheet"""
-    c,p=MD.C[n]; q=np.ones((16,16,3))*h2(c); y,x=np.mgrid[0:16,0:16]; r=lambda a:R.normal(0,a,(16,16,1)); im=Image.new('RGB',(16,16),c); d=ImageDraw.Draw(im); pic=None; rc=lambda L:tuple(L[R.randint(len(L))]) if not isinstance(L[0],str) else L[R.randint(len(L))]
-    if p=='wood': q*=(1+.09*np.sin(y*1.7+np.sin(x/5.)*1.4))[...,None]; q[::8]*=.78; return q+r(4)
-    if p=='cloth': q*=np.where((x+y)%2,1.04,.96)[...,None]; return q+r(3)
-    if p=='leaf': q*=(1+R.uniform(-.34,.3,(16,16)))[...,None]; return q
-    if p=='glass': return q+(((x+y)%13<3)*40)[...,None]
-    if p=='grate': q[(x%3==0)|(y%3==0)]*=1.5; q[(x%3!=0)&(y%3!=0)]*=.6; return q
-    if p=='marble': return q-(np.abs(np.sin(x/3.+y/5.+np.sin(y/2.)))<.13)[...,None]*34+r(2)
-    if p=='stone': return q+r(8)
-    if p=='': q*=np.linspace(1.05,.95,16)[:,None,None]; return q+r(2.4)
-    if p in('books','goods','goods2','bottles','toys'):
-        im.paste('#2a2522' if p!='goods' else '#d9d6ce',(0,0,16,16)); X=0; L=dict(books=['#8c2f2a','#2f4f80','#3f6a3f','#c09a4a','#5a3a6a','#d8cdb4'],goods=['#d2402f','#f0b429','#2f7fc2','#3fa055','#f3efe6','#e2762a'],goods2=['#7a4ab0','#f3efe6','#e24f7f','#2fa7a0','#f0c040','#d2402f'],bottles=['#2f6b3a','#7a3a1a','#c9a040','#9a2030','#5fa0c0','#e8e4d8'],toys=['#ff5a4a','#ffd23f','#3fa7ff','#5fd35f','#c05fe0','#ff9f3f'])[p]
-        while X<16: w=R.randint(1,3) if p!='goods' else R.randint(2,5); h=R.randint(8,15); k=rc(L); d.rectangle((X,16-h,X+w-1,15),fill=k); p in('goods','goods2') and d.point((X+w//2,16-h//2),fill='#ffffff'); p=='bottles' and d.point((X,16-h),fill='#ffffff'); X+=w+(p!='books')
-    elif p=='screen': grad(d,16,16,'#1c4a78','#2f86c4'); [d.line((2,q_,R.randint(6,14),q_),fill='#cfeaff') for q_ in(3,6,9,12)]
-    elif p=='tv': grad(d,16,16,'#2b5fa8','#7ec4f0'); d.rectangle((0,11,16,16),fill='#3f8a45'); d.ellipse((9,2,13,6),fill='#ffe07a')
-    elif p=='clothes': [d.rectangle((i*2,0,i*2+1,R.randint(10,15)),fill=rc(['#a83a3a','#2f4f7f','#d8d0c0','#3a3a44','#6a8f5a','#c79a4a'])) for i in range(8)]
-    elif p=='shoes': im.paste('#e4e0d6',(0,0,16,16)); [d.rectangle((i*4,9,i*4+2,13),fill=rc(['#222','#a83a3a','#2f4f7f','#7a4a2a','#f5f5f5'])) for i in range(4)]
-    elif p=='pizza': im.paste('#e0a84a',(0,0,16,16)); [d.ellipse((a,b,a+2,b+2),fill='#b3261c') for a,b in((2,2),(8,1),(12,6),(4,8),(9,10),(1,12),(13,12))]
-    elif p=='bread': im.paste('#efe3c8',(0,0,16,16)); [d.ellipse((a,b,a+4,b+3),fill=k) for a,b,k in((1,1,'#c98a3f'),(7,2,'#7a4422'),(12,1,'#e2a0b0'),(2,7,'#d9a24f'),(8,8,'#c98a3f'),(2,12,'#e2a0b0'),(10,12,'#7a4422'))]
-    elif p=='fruit': im.paste('#5a3a22',(0,0,16,16)); [d.ellipse((a%16,b,a%16+3,b+3),fill=['#d23a2a','#f0a020','#5faa3a','#f0d040'][(a//4+b//4)%4]) for a in range(0,16,4) for b in range(0,16,4)]
-    elif p=='keys': im.paste('#24262b',(0,0,16,16)); [d.point((a,b),fill='#d6d8dc') for a in range(1,16,2) for b in range(2,15,3)]
-    elif p=='paint1': grad(d,16,16,'#7db7e0','#e8d9a8'); d.polygon([(0,12),(6,5),(12,12)],fill='#4d6a7a'); d.rectangle((0,12,16,16),fill='#4f7a40')
-    elif p=='paint2': im.paste('#e8e0cc',(0,0,16,16)); d.rectangle((1,1,8,9),fill='#c23a2a'); d.rectangle((10,3,15,14),fill='#23508f'); d.rectangle((2,11,8,15),fill='#e0b030')
-    elif p=='news': im.paste('#e4dfd0',(0,0,16,16)); d.rectangle((1,1,14,3),fill='#222'); d.rectangle((1,5,7,10),fill='#777'); [d.line((9,b,14,b),fill='#888') for b in range(5,15,2)]; d.line((1,12,7,12),fill='#888'); d.line((1,14,7,14),fill='#888')
-    elif p=='menu': im.paste('#b3231d',(0,0,16,16)); d.rectangle((1,1,14,5),fill='#ffe07a'); [d.line((2,b,12,b),fill='#fff') for b in(8,11,14)]
-    elif p=='guns': im.paste('#5a4028',(0,0,16,16)); [(d.rectangle((2,b,12,b+1),fill='#1d1e22'),d.rectangle((2,b+1,4,b+3),fill='#1d1e22')) for b in(1,6,11)]
-    elif p=='washer': im.paste('#cfd4d8',(0,0,16,16)); d.ellipse((1,1,14,14),fill='#6a7278'); d.ellipse((3,3,12,12),fill='#28455c'); d.arc((4,4,11,11),200,300,fill='#a9d4f0')
-    elif p=='dial': im.paste('#08130f',(0,0,16,16)); d.line([(0,9),(4,9),(5,3),(7,14),(9,9),(15,9)],fill='#4fff9a')
-    elif p=='plate': im.paste('#f3c321',(0,0,16,16)); [d.rectangle((2+i*4,4,3+i*4,11),fill='#1d2c55') for i in range(4)]
-    elif p=='headl': im.paste('#fdf8e2',(0,0,16,16)); d.ellipse((4,4,11,11),fill='#ffffff')
-    elif p=='taill': im.paste('#c21d17',(0,0,16,16)); d.rectangle((10,0,16,16),fill='#ff7a3a')
-    elif p=='grill': im.paste('#1b1c1f',(0,0,16,16)); [d.line((0,b,16,b),fill='#9aa0a5') for b in range(1,16,4)]
-    elif p=='buttons': im.paste('#26282d',(0,0,16,16)); [d.rectangle((a,b,a+1,b+1),fill=['#4fff7a','#ff5a4a','#ffd23f','#8fd4ff'][(a+b*2)//3%4]) for a in range(1,15,4) for b in range(2,14,5)]
-    elif p=='cash': im.paste('#3f7a4a',(0,0,16,16)); d.ellipse((5,4,10,11),fill='#cfe2c4')
-    elif p in('light','lightc'): im.paste('#fff3cf' if p=='light' else '#eafaff',(0,0,16,16))
-    elif p=='neonr': im.paste('#ff4a3d',(0,0,16,16)); d.rectangle((3,3,12,12),fill='#ffb3a8')
-    elif p=='neonb': im.paste('#2fb8ff',(0,0,16,16)); d.rectangle((3,3,12,12),fill='#c4efff')
-    elif p=='flower': im.paste('#3e7a34',(0,0,16,16)); [d.rectangle((a,b,a+1,b+1),fill=rc(['#ff6f91','#ffd23f','#ffffff','#c05fe0'])) for a in range(1,16,4) for b in range(1,16,4)]
-    elif p=='tiles': im.paste('#e4e8e8',(0,0,16,16)); [d.line((0,b,16,b),fill='#aab4b4') for b in(0,8)]; [d.line((b,0,b,16),fill='#aab4b4') for b in(0,8)]
-    elif p=='map': im.paste('#eef0e6',(0,0,16,16)); d.line([(3,0),(3,9),(10,15)],fill='#e23b3b',width=1); d.line([(0,5),(16,5)],fill='#2f7fc2'); d.line([(12,0),(12,16)],fill='#3fa055'); d.line([(6,0),(6,7),(16,12)],fill='#f0a020')
-    elif p=='vault': im.paste('#8b9298',(0,0,16,16)); d.ellipse((1,1,14,14),fill='#c4ccd2',outline='#50565c'); d.ellipse((5,5,10,10),outline='#50565c'); d.line((7,1,7,14),fill='#50565c'); d.line((1,7,14,7),fill='#50565c')
+    """one patch of the sheet, 32 x 32 on the picture for 16 x 16 on the model"""
+    c,p=MD.C[n]; y,x=np.mgrid[0:32,0:32]; q=np.full((32,32),3.); im=Image.new('RGB',(32,32),c); d=ImageDraw.Draw(im); r=lambda L:L[R.randint(len(L))]
+    if p=='wood': q+=np.sin(y*1.05+np.sin(x/7.)*1.8)*.35+np.sin(y*.33)*.25; q[::16]-=1.2; q[1::16]+=.4; return T_(c,q)
+    if p=='cloth': q+=np.where((x+y)%2,.15,-.15)+np.linspace(.4,-.4,32)[:,None]; return T_(c,q)
+    if p=='leaf': q+=np.sin(x*1.1+np.sin(y*.8)*2)*.9+np.cos(y*1.3+x*.4)*.7; return T_(c,q)
+    if p=='glass': return T_(c,np.linspace(4.8,3,32)[:,None]*np.ones((1,32)))
+    if p=='grate': g=(x%6<2)|(y%6<2); return T_(c,np.where(g,np.where((x%6==0)|(y%6==0),4.6,3.4),.6))
+    if p=='marble': q+=.4; q-=(np.abs(np.sin(x/9.+y/14.+np.sin(y/6.)*1.2))<.05)*1.; return T_(c,q)
+    if p=='stone': return T_(c,q+soft(.6,32,5)[...,0]+(R.random((32,32))<.08)*.6)
+    if p=='': q+=np.linspace(.5,-.4,32)[:,None]; return T_(c,q)
+    cyl=lambda X,Y,w,h,k,lab='#f6f2e6':(d.rectangle((X,Y,X+w-1,Y+h-1),fill=k),d.line((X,Y,X,Y+h-1),fill=tuple(int(v) for v in np.clip(h2(k)*1.35,0,255))),d.line((X+w-1,Y,X+w-1,Y+h-1),fill=tuple(int(v) for v in h2(k)*.6)),d.rectangle((X,Y+h//3,X+w-1,Y+h*2//3),fill=lab))
+    if p=='books':
+        im.paste('#241a14',(0,0,32,32)); X=0
+        while X<32: w=R.randint(2,5); h=R.randint(22,31); k=r(['#8c2f2a','#2f4f80','#3f6a3f','#c09a4a','#5a3a6a','#d8cdb4','#23605a','#a8582a']); d.rectangle((X,32-h,X+w-1,31),fill=k); d.line((X,32-h,X,31),fill=tuple(int(v) for v in np.clip(h2(k)*1.3,0,255))); w>2 and (d.line((X+1,32-h+4,X+w-2,32-h+4),fill='#e8d08a'),d.line((X+1,27,X+w-2,27),fill='#e8d08a')); X+=w
+    elif p=='goods':   # tins and packets
+        im.paste('#3a3632',(0,0,32,32)); [cyl(i*8,10,7,22,k,l) for i,(k,l) in enumerate((('#d2402f','#fbf2d8'),('#2f7fc2','#ffffff'),('#f0b429','#d2402f'),('#3fa055','#fbf2d8')))]
+    elif p=='goods2':  # boxes
+        im.paste('#3a3632',(0,0,32,32)); [(d.rectangle((X,Y,X+w,31),fill=k),d.line((X,Y,X+w,Y),fill='#ffffff'),d.ellipse((X+2,Y+6,X+w-2,Y+6+w-4),fill=l)) for X,Y,w,k,l in((0,6,9,'#7a4ab0','#ffd23f'),(11,3,9,'#e24f7f','#ffffff'),(22,8,9,'#2fa7a0','#fbe6b8'))]
+    elif p=='bottles':
+        im.paste('#1f2a2e',(0,0,32,32)); [(d.rectangle((X+2,4,X+3,10),fill=k),d.rectangle((X,10,X+5,31),fill=k),d.line((X+1,11,X+1,30),fill=tuple(int(v) for v in np.clip(h2(k)*1.6,0,255))),d.rectangle((X,18,X+5,24),fill=l),d.rectangle((X+2,2,X+3,4),fill='#e8c04a')) for X,k,l in((0,'#2f6b3a','#f2ead0'),(7,'#8a4a1a','#f0c040'),(14,'#9a2030','#f2ead0'),(21,'#3f7fb0','#ffffff'),(27,'#c9a040','#7a2a1a'))]
+    elif p=='toys': im.paste('#dfeaf4',(0,0,32,32)); d.ellipse((1,16,14,29),fill='#8a5a34'); d.ellipse((3,9,12,18),fill='#a06a3c'); d.ellipse((1,7,5,11),fill='#8a5a34'); d.ellipse((10,7,14,11),fill='#8a5a34'); d.point((6,13),fill='#111'); d.point((9,13),fill='#111'); d.ellipse((17,18,30,31),fill='#ff4a4a'); d.pieslice((17,18,30,31),30,150,fill='#ffffff'); d.rectangle((18,5,29,12),fill='#3fa7ff'); d.rectangle((20,2,26,6),fill='#ffd23f'); [d.ellipse((a,11,a+3,14),fill='#222') for a in(19,25)]
+    elif p=='screen': grad(d,32,32,'#123a63','#2a78b8'); d.rectangle((0,0,31,5),fill='#0c2844'); [d.rectangle((3,b,R.randint(12,28),b+1),fill='#bfe4ff') for b in(9,14,19,24)]
+    elif p=='tv': grad(d,32,32,'#3a78c8','#9fd8f4'); d.ellipse((19,4,27,12),fill='#ffe88a'); d.polygon([(0,24),(10,12),(18,24)],fill='#5a7a94'); d.polygon([(12,24),(22,15),(32,24)],fill='#48687f'); d.rectangle((0,23,32,32),fill='#4f9a50')
+    elif p=='clothes': im.paste('#2a2624',(0,0,32,32)); [(d.polygon([(i*8,3),(i*8+7,3),(i*8+7,29),(i*8,29)],fill=k),d.line((i*8,3,i*8,29),fill=tuple(int(v) for v in np.clip(h2(k)*1.3,0,255))),d.line((i*8+4,6,i*8+4,28),fill=tuple(int(v) for v in h2(k)*.75))) for i,k in enumerate(('#a83a3a','#2f4f7f','#d8c8a8','#4f7a5a'))]
+    elif p=='shoes': im.paste('#efe9dc',(0,0,32,32)); [(d.polygon([(X,Y+8),(X,Y+1),(X+5,Y),(X+7,Y+4),(X+13,Y+5),(X+13,Y+8)],fill=k),d.line((X,Y+9,X+13,Y+9),fill='#ffffff')) for X,Y,k in((1,4,'#c23b3b'),(17,4,'#2f4f7f'),(1,20,'#7a4a2a'),(17,20,'#23252c'))]
+    elif p=='pizza': im.paste('#e8b050',(0,0,32,32)); d.rectangle((0,0,31,31),outline='#c07a2a',width=2); [d.ellipse((a,b,a+5,b+5),fill='#b8281e',outline='#8a1a14') for a,b in((4,4),(14,3),(23,7),(7,14),(18,14),(3,23),(14,24),(24,22))]; [d.point((R.randint(3,29),R.randint(3,29)),fill='#3f8a3a') for _ in range(14)]
+    elif p=='bread': im.paste('#f4ead2',(0,0,32,32)); [d.ellipse((a,b,a+8,b+7),fill=k,outline=tuple(int(v) for v in h2(k)*.75)) for a,b,k in((2,2,'#d2974a'),(12,2,'#7a4422'),(22,2,'#f0a8b8'),(2,12,'#e2b05a'),(12,12,'#d2974a'),(22,12,'#7a4422'),(2,22,'#f0a8b8'),(12,22,'#e2b05a'),(22,22,'#d2974a'))]; [d.ellipse((a+3,b+2,a+5,b+4),fill='#f4ead2') for a,b in((12,2),(22,2),(22,12),(2,22))]
+    elif p=='fruit': im.paste('#4a2f1c',(0,0,32,32)); [(d.ellipse((a,b,a+7,b+7),fill=k),d.point((a+2,b+2),fill='#ffffff')) for j_,b in enumerate((0,8,16,24)) for i,a in enumerate((0,8,16,24)) for k in(['#d63a2c','#f2a024','#6ab23c','#f2d23c'][(i//2+j_//2*2)%4],)]
+    elif p=='keys': im.paste('#2a2c32',(0,0,32,32)); [d.rectangle((a,b,a+2,b+3),fill='#dfe2e6') for a in range(2,30,4) for b in range(3,28,6)]
+    elif p=='paint1': grad(d,32,32,'#7db7e0','#f0dcae'); d.polygon([(0,24),(12,9),(24,24)],fill='#4d6a7a'); d.polygon([(8,14),(12,9),(16,14),(12,13)],fill='#f2f6f8'); d.rectangle((0,23,32,32),fill='#5a8a48'); d.ellipse((23,4,28,9),fill='#fff2b8')
+    elif p=='paint2': im.paste('#efe7d2',(0,0,32,32)); d.rectangle((2,3,17,18),fill='#c23a2a'); d.rectangle((20,6,30,27),fill='#23508f'); d.rectangle((4,21,16,30),fill='#e0b030'); d.line((18,0,18,32),fill='#1c1a1a',width=2); d.line((0,19,32,19),fill='#1c1a1a',width=2)
+    elif p=='news': im.paste('#ebe6d8',(0,0,32,32)); d.rectangle((2,2,29,6),fill='#23211f'); d.rectangle((2,9,15,20),fill='#8a8880'); d.ellipse((5,11,11,17),fill='#5a5852'); [d.line((18,b,29,b),fill='#8a867c') for b in range(9,30,3)]; [d.line((2,b,15,b),fill='#8a867c') for b in(23,26,29)]
+    elif p=='menu': im.paste('#b8281f',(0,0,32,32)); d.rectangle((2,2,29,10),fill='#ffe27a'); put(d,(16,6),'HOT DOG',7,'#8a1a14',26); [d.line((4,b,22,b),fill='#ffffff') for b in(15,20,25)]; [d.rectangle((25,b-1,28,b+1),fill='#ffe27a') for b in(15,20,25)]
+    elif p=='guns': im.paste('#6a4a2c',(0,0,32,32)); [d.line((0,b,31,b),fill='#523820') for b in(10,21)]; [(d.rectangle((4,b,27,b+1),fill='#24262b'),d.rectangle((4,b+1,12,b+3),fill='#24262b'),d.rectangle((8,b+3,10,b+6),fill='#24262b'),d.rectangle((2,b,5,b+4),fill='#7a4a28')) for b in(2,13,24)]
+    elif p=='washer': im.paste('#e4e8ea',(0,0,32,32)); d.ellipse((2,2,29,29),fill='#8a949a'); d.ellipse((5,5,26,26),fill='#1f3a50'); d.pieslice((5,5,26,26),10,170,fill='#3f7fa8'); d.arc((8,8,23,23),200,290,fill='#d8f0ff',width=2)
+    elif p=='dial': im.paste('#07140f',(0,0,32,32)); [d.line((0,b,31,b),fill='#0f2a20') for b in range(4,32,6)]; d.line([(0,18),(8,18),(11,6),(15,27),(19,18),(31,18)],fill='#5affa8',width=1)
+    elif p=='plate': im.paste('#f3c321',(0,0,32,32)); d.rectangle((0,0,31,31),outline='#1d2c55',width=2); [d.rectangle((5+i*6,9,8+i*6,22),fill='#1d2c55') for i in range(4)]
+    elif p=='headl': im.paste('#dfe6ea',(0,0,32,32)); d.ellipse((4,4,27,27),fill='#fff6d8'); d.ellipse((10,10,21,21),fill='#ffffff')
+    elif p=='taill': im.paste('#c21d17',(0,0,32,32)); [d.line((0,b,31,b),fill='#e8453a') for b in range(3,32,6)]; d.rectangle((22,0,32,32),fill='#ff9a3a')
+    elif p=='grill': im.paste('#17181b',(0,0,32,32)); [d.rectangle((0,b,31,b+1),fill='#aab0b6') for b in range(3,32,6)]
+    elif p=='buttons': im.paste('#2a2d33',(0,0,32,32)); [d.ellipse((a,b,a+3,b+3),fill=['#4fff8a','#ff5a4a','#ffd23f','#8fd4ff'][(i+j_*2)%4]) for i,a in enumerate(range(4,30,8)) for j_,b in enumerate(range(5,28,9))]
+    elif p=='cash': im.paste('#4a8a58',(0,0,32,32)); d.rectangle((2,2,29,29),outline='#cfe8c8'); d.ellipse((9,8,22,23),fill='#cfe8c8'); put(d,(16,16),'$',14,'#2f6a3c')
+    elif p in('light','lightc'): im.paste('#fff0c4' if p=='light' else '#e6f8ff',(0,0,32,32)); d.rectangle((3,3,28,28),fill='#fffaf0' if p=='light' else '#ffffff')
+    elif p=='neonr': im.paste('#ff4438',(0,0,32,32)); d.rounded_rectangle((5,5,26,26),5,fill='#ff9a8a'); d.rounded_rectangle((9,9,22,22),4,fill='#ffe8e0')
+    elif p=='neonb': im.paste('#24a8ff',(0,0,32,32)); d.rounded_rectangle((5,5,26,26),5,fill='#8adaff'); d.rounded_rectangle((9,9,22,22),4,fill='#f0fbff')
+    elif p=='flower': a=T_('#4a8a3c',3+np.sin(x*1.1+y)*.8); im=Image.fromarray(a.astype(np.uint8)); d=ImageDraw.Draw(im); [(d.ellipse((a_,b,a_+4,b+4),fill=k),d.point((a_+2,b+2),fill='#ffe27a')) for a_,b,k in((2,3,'#ff6f91'),(12,1,'#ffffff'),(22,4,'#ffb03a'),(6,13,'#c878f0'),(17,12,'#ff6f91'),(26,15,'#ffffff'),(2,23,'#ffb03a'),(12,24,'#ffffff'),(22,23,'#c878f0'))]
+    elif p=='tiles': im.paste('#eef1f1',(0,0,32,32)); [d.line((0,b,32,b),fill='#bcc6c6') for b in(0,16)]; [d.line((b,0,b,32),fill='#bcc6c6') for b in(0,16)]
+    elif p=='map': im.paste('#f4f5ee',(0,0,32,32)); [d.line(L,fill=k,width=2) for L,k in(([(6,0),(6,18),(20,31)],'#e23b3b'),([(0,10),(32,10)],'#2f7fc2'),([(24,0),(24,32)],'#3fa055'),([(12,0),(12,14),(32,24)],'#f0a020'))]; [d.ellipse((a,b,a+3,b+3),fill='#ffffff',outline='#222') for a,b in((5,9),(11,9),(23,9),(23,19))]
+    elif p=='vault': im.paste('#8b9298',(0,0,32,32)); d.ellipse((2,2,29,29),fill='#c4ccd2',outline='#50565c',width=2); d.ellipse((10,10,21,21),outline='#50565c',width=2); [d.line((16,16,16+13*np.cos(a),16+13*np.sin(a)),fill='#50565c',width=2) for a in np.arange(0,6.28,1.257)]
     return np.array(im,float)
 PICS={n for n in MD.C if MD.C[n][1] not in('','wood','cloth','leaf','glass','grate','marble','stone')}; SHEET=256; SW=lambda n:((MD.CN.index(n)%16)*16,(MD.CN.index(n)//16)*16)
-def sheet(): s=np.zeros((SHEET,SHEET,3)); [s.__setitem__((slice(SW(n)[1],SW(n)[1]+16),slice(SW(n)[0],SW(n)[0]+16)),patch(n)) for n in MD.CN]; return np.clip(s,0,255)
+def sheet(): s=np.zeros((SHEET*2,SHEET*2,3)); [s.__setitem__((slice(SW(n)[1]*2,SW(n)[1]*2+32),slice(SW(n)[0]*2,SW(n)[0]*2+32)),patch(n)) for n in MD.CN]; return np.clip(s,0,255)   # twice as fine as the numbers in the models
 def textures():
     T={}
     for k in WALLS: T['w_'+k]=wall(k); T[f'w_{k}_2']=wall(k,1)
@@ -131,27 +138,31 @@ def textures():
     T['wn_loft']=pane('#2e3a36',[('x',10,2),('x',20,2),('y',15,2)],dict(l=2,r=2,t=2,b=2)); T['wn_plate_d']=pane('#2b2d31',[],dict(l=2,r=2,t=2,b=2)); T['wn_plate_s']=pane('#a9b0b5',[],dict(l=2,r=2,t=2,b=2)); T['wn_shop']=pane('#26272a',[],dict(l=1,r=1,t=2),70,'#9fc0cc'); T['wn_shopb']=pane('#26272a',[],dict(l=1,r=1,b=9),70,'#9fc0cc')
     for g in GLASS: [T.__setitem__(f'g_{g}{s}',cglass(g,s)) for s in('','_s','_f')]
     def fl(k,c):
-        t=base(c,3,4)
+        q=np.full((N,N),3.)
         if k=='oak':
-            for r in range(4): t[r*8:r*8+8]*=1+R.normal(0,.07); t[r*8]*=.72; t[r*8:r*8+8,(r*13+5)%32]*=.72; t[r*8+3]*=.95
-        elif k=='check':
-            q=((xx//16+yy//16)%2)[...,None]; t=np.where(q,t,base('#2b2b2e',2,3)); t[15]*=.9; t[:,15]*=.9
-        elif k in('tile','marble','lino'): t[::16]*=.82; t[:,::16]*=.82; k=='marble' and t.__isub__((np.abs(np.sin(xx/6.+yy/9.+np.sin(yy/4.)))<.08)[...,None]*30)
-        elif k.startswith('carpet') or k=='office': t+=np.where((xx+yy)%2,5,-5)[...,None]; k=='carpetr' and t.__setitem__((xx-yy)%16<2,h2('#b98a3f'))
-        elif k=='conc': t[0]*=.9
-        return t
+            for r in range(4): q[r*8:r*8+8]+=R.choice([-.4,0,0,.4]); q[r*8]-=1.1; q[r*8+1]+=.4; q[r*8:r*8+8,(r*13+5)%32]-=1.1
+            q+=np.sin(yy*1.7+np.sin(xx*.35)*.9)*.18; return T_(c,q)
+        if k=='check': g=((xx//16+yy//16)%2)[...,None]; e=np.where((yy%16==0)|(xx%16==0),4.,np.where((yy%16==15)|(xx%16==15),2.2,3.2)); return np.where(g,T_(c,e),T_('#33343a',e))
+        if k in('tile','lino'): q[yy%16==0]=2; q[xx%16==0]=2; q[(yy%16==1)&(xx%16>0)]=3.7; return T_(c,q)
+        if k=='marble':
+            g=((xx//16+yy//16)%2); q=np.where(g,3.2,2.7); q=q-(np.abs(np.sin(xx/11.+yy/17.+np.sin(yy/7.)*1.1))<.035)*.8; q[(yy%16==0)|(xx%16==0)]=2.; return T_(c,q)
+        if k in('carpet','office'): return T_(c,q+np.where((xx+yy)%2,.2,-.2)+(np.sin(xx*.8)*np.sin(yy*.8)>.75)*.5)
+        if k=='carpetr': t=T_(c,q+np.where((xx+yy)%2,.2,-.2)); g=(abs((xx%16)-8)+abs((yy%16)-8)); t[(g==6)|(g==1)]=T_('#d0a04a',np.array([3.]))[0]; return t
+        return T_(c,q+soft(.3,N,8)[...,0]-(yy==0)*.6)
     for k,c in FLOORS.items(): T['fl_'+k]=fl(k,c)
     ce=base('#efece4',2,2); ce[::16]*=.9; ce[:,::16]*=.9; T['ceil']=ce
     for k,c in INNER.items():
-        t=base(c,2,3); 
-        if k=='wood': t[:,::8]*=.72; t[:,1::8]*=1.1; t*=(1+.04*np.sin(yy/2.+xx//8))[...,None]
-        elif k=='tiles': t[::8]*=.86; t[:,::8]*=.86
+        q=np.full((N,N),3.)
+        if k=='wood': q=np.full((N,N),3.)+np.sin(xx*.9+np.sin(yy*.25)*1.4)*.25; q[:,::16]=1.4; q[:,1::16]=4.2; q[0]=4; q[31]=1.6
+        elif k=='tiles': q[:]=3.4; q[yy%8==0]=2.; q[xx%8==0]=2.; q[(yy%8==1)&(xx%8>0)]=4.2
+        elif k in('cream','blue','green','redw'): q+=np.where(xx%16<8,.22,-.12); g=abs(xx%16-4)+abs(yy%16-8); q[g==3]+=.5; q[g==0]+=.8
+        t=T_(c,q)
         T['in_'+k]=t
     T['asphalt']=asphalt(); T['asphalt2']=asphalt(1); z=base('#dcdcd6',7,10); z[R.rand(N,N)<.06]=h2('#4a4b4f'); T['zebra']=z
     for a,b,q in(('lane_ns',1,0),('lane_ew',0,0),('yel_ns',1,1),('yel_ew',0,1)): T[a]=lane(b,q)
-    k=base('#c2beb4',4,5); k[:3]*=1.06; k[29:]*=.8; k[:,:2]*=.85; T['kerb']=k; w=base('#a9a59b',4,6); w[0]*=.72; w[:,0]*=.72; w[1]*=1.05; T['walk']=w; w=base('#a39f96',4,8); w[0]*=.72; w[:,0]*=.72
+    k=base('#c2beb4',4,5); k[:3]*=1.06; k[29:]*=.8; k[:,:2]*=.85; T['kerb']=T_('#c6c2b8',np.where(yy<2,4.4,np.where(yy>29,2.,3.1))-(xx<1)*.8); w=base('#a9a59b',4,6); w[0]*=.72; w[:,0]*=.72; w[1]*=1.05; T['walk']=T_('#aeaaa1',np.full((N,N),3.1)-(yy==0)*1.1-(xx==0)*1.1+(yy==1)*.4+(R.random((N,N))<.03)*.5-(R.random((N,N))<.03)*.5); w=base('#a39f96',4,8); w[0]*=.72; w[:,0]*=.72
     for _ in range(5): y,x=R.randint(3,28,2); w[y:y+2,x:x+2]*=.62
-    T['walk2']=w; p=base('#b48f77',4,5); p[::8]*=.78; [p.__setitem__((slice(r*8,r*8+8),(8 if r%2 else 0)+c_*16),p[r*8:r*8+8,(8 if r%2 else 0)+c_*16]*.78) for r in range(4) for c_ in range(2)]; T['plaza']=p
+    T['walk2']=T_('#aaa69d',np.full((N,N),3.)-(yy==0)*1.1-(xx==0)*1.1-((np.abs(xx-yy*.6-6-np.sin(yy*.7)*1.6)<.8)&(yy>5)&(yy<27))*1.2); p=base('#b48f77',4,5); p[::8]*=.78; [p.__setitem__((slice(r*8,r*8+8),(8 if r%2 else 0)+c_*16),p[r*8:r*8+8,(8 if r%2 else 0)+c_*16]*.78) for r in range(4) for c_ in range(2)]; T['plaza']=p
     p=base('#8f8d88',4,5); 
     for y in range(N):
         for x in range(N): 

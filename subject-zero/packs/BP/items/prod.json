@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:prod","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"sz_prod","minecraft:display_name":{"value":"item.sz:prod"},"minecraft:max_stack_size":1,"minecraft:hand_equipped":true,"minecraft:can_destroy_in_creative":false,"minecraft:damage":4,"minecraft:should_despawn":false}}}

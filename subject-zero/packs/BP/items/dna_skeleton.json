@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:dna_skeleton","menu_category":{"category":"items"}},"components":{"minecraft:icon":"sz_dna_skeleton","minecraft:display_name":{"value":"item.sz:dna_skeleton"},"minecraft:max_stack_size":16,"minecraft:rarity":"uncommon"}}}
