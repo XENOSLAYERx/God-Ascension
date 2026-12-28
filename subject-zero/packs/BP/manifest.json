@@ -1,0 +1,64 @@
+{
+ "format_version": 2,
+ "header": {
+  "name": "Subject Zero",
+  "description": "A free city adventure: science, revenge and very strange friends.",
+  "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec01",
+  "version": [
+   0,
+   1,
+   0
+  ],
+  "min_engine_version": [
+   1,
+   26,
+   70
+  ]
+ },
+ "modules": [
+  {
+   "type": "data",
+   "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec02",
+   "version": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "type": "script",
+   "language": "javascript",
+   "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec03",
+   "version": [
+    0,
+    1,
+    0
+   ],
+   "entry": "scripts/main.js"
+  }
+ ],
+ "dependencies": [
+  {
+   "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec11",
+   "version": [
+    0,
+    1,
+    0
+   ]
+  },
+  {
+   "module_name": "@minecraft/server",
+   "version": "2.12.0"
+  },
+  {
+   "module_name": "@minecraft/server-ui",
+   "version": "2.4.0"
+  }
+ ],
+ "metadata": {
+  "authors": [
+   "Subject Zero"
+  ],
+  "license": "Map data (c) OpenStreetMap contributors (ODbL), Overture Maps Foundation"
+ }
+}
