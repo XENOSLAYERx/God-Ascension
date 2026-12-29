@@ -5,8 +5,8 @@
   "description": "A free city adventure: science, revenge and very strange friends.",
   "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec01",
   "version": [
-   0,
    1,
+   0,
    0
   ],
   "min_engine_version": [
@@ -20,8 +20,8 @@
    "type": "data",
    "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec02",
    "version": [
-    0,
     1,
+    0,
     0
    ]
   },
@@ -30,8 +30,8 @@
    "language": "javascript",
    "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec03",
    "version": [
-    0,
     1,
+    0,
     0
    ],
    "entry": "scripts/main.js"
@@ -41,8 +41,8 @@
   {
    "uuid": "5b1e0f00-7c3a-4d19-8e21-00005ab2ec11",
    "version": [
-    0,
     1,
+    0,
     0
    ]
   },

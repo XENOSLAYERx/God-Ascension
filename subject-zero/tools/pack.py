@@ -2,7 +2,7 @@
 """Manifests, world file and the .mcworld people tap to play. usage: pack.py [db] [zip]"""
 import json, os, sys, shutil, subprocess, time, zipfile, glob
 ROOT=os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)),'..')); sys.path.insert(0,ROOT+'/../tools'); import nbt
-BP,RP=ROOT+'/packs/BP',ROOT+'/packs/RP'; V=[0,1,0]; U='5b1e0f00-7c3a-4d19-8e21-00005ab2ec%02x'; NAME='Subject Zero'; WORLD='/opt/sz/world'; TPL='/opt/gd/run/sample/worlds/w/level.dat'
+BP,RP=ROOT+'/packs/BP',ROOT+'/packs/RP'; V=[1,0,0]; U='5b1e0f00-7c3a-4d19-8e21-00005ab2ec%02x'; NAME='Subject Zero'; WORLD='/opt/sz/world'; TPL='/opt/gd/run/sample/worlds/w/level.dat'
 def j(p,o): os.makedirs(os.path.dirname(p),exist_ok=True); open(p,'w').write(json.dumps(o,indent=1))
 def manifests():
     h=lambda n,u,d:{'name':n,'description':d,'uuid':U%u,'version':V,'min_engine_version':[1,26,70]}; m={'authors':['Subject Zero'],'license':'Map data (c) OpenStreetMap contributors (ODbL), Overture Maps Foundation'}
