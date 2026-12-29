@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:mut_turtle","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"sz_mut_turtle","minecraft:display_name":{"value":"item.sz:mut_turtle"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.chest","protection":3}}}}

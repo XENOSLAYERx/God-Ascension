@@ -8,7 +8,7 @@ import { menu, slider, note, big, fade } from '../core/ui.js';
 const OUT = [[0, -1], [0, 1], [-1, 0], [1, 0]], YAW = [180, 0, 90, -90];
 /** Moves somebody while the screen is dark. Whoever is carried and whoever follows comes along. */
 export const movers = [];
-export async function warp(p, x, y, z, yaw) { fade(p); const from = { ...p.location }; await wait(7); if (!p.isValid) return; safe(() => { p.addEffect('slow_falling', 60, { showParticles: false }); p.addEffect('resistance', 60, { amplifier: 250, showParticles: false }); }); const at = V(x + .5, y + .05, z + .5); p.teleport(at, { dimension: dim(), rotation: { x: 0, y: yaw ?? p.getRotation().y } }); for (const f of movers) safe(() => f(p, from, at)); await wait(4); }
+export async function warp(p, x, y, z, yaw) { fade(p); const from = { ...p.location }; await wait(7); if (!p.isValid) return; safe(() => { p.addEffect('slow_falling', 60, { showParticles: false }); p.addEffect('resistance', 60, { amplifier: 250, showParticles: false }); }); const at = V(x + .5, y + .05, z + .5); p.teleport(at, { dimension: dim(), rotation: { x: 0, y: yaw ?? p.getRotation().y } }); for (let i = 0; i < 12 && p.isValid && !safe(() => dim().getBlock(V(x, Math.max(-63, y - 1), z))); i++) { fade(p, .8, .5, 0); await wait(8); } for (const f of movers) safe(() => f(p, from, at)); await wait(4); }
 export function street(x, z) { const i = Math.floor((x - X0) / C), j = Math.floor((z - Z0) / C); if (i < 0 || j < 0 || i >= GX || j >= GZ) return ''; const k = i * GZ + j, a = NAMES[AV[k]], b = NAMES[ST[k]]; return a && b ? `${b} & ${a}` : a ?? b ?? ''; }
 export const under = l => l.y < -4, inLab = l => l.x > 38 && l.x < 86 && l.z > -2 && l.z < 36 && l.y < -28 && l.y > -42, inMarket = l => l.x > -24 && l.x < 28 && l.z > -608 && l.z < -572 && l.y < -14;
 export const where = l => inLab(l) ? 'Your laboratory' : inMarket(l) ? 'The Black Market' : l.y < -15 ? 'Subway' : under(l) ? 'Sewers' : street(l.x, l.z);
@@ -28,7 +28,7 @@ export function takeCar(p, b) {
   if (!n) return; const car = spawn('car', V(sx / n, q.y, sz / n), YAW[f]); if (!car) return; prop(car, 'look', c); later(3, () => { if (!car.isValid || !p.isValid) return; car.setRotation({ x: 0, y: YAW[f] }); car.getComponent('minecraft:rideable').addRider(p); snd('door', car.location, .6); }); return car;
 }
 // People ---------------------------------------------------------------------------------------------------------------------
-const CIT = 22, STREET = ['dog', 'dog', 'cat', 'cat', 'pigeon', 'pigeon', 'pigeon', 'rat'], BELOW = ['rat', 'rat', 'rat', 'croc', 'slime', 'spider', 'zombie', 'bat', 'frog'];
+const CIT = 21, STREET = ['dog', 'dog', 'cat', 'cat', 'pigeon', 'pigeon', 'pigeon', 'rat'], BELOW = ['rat', 'rat', 'rat', 'croc', 'slime', 'spider', 'zombie', 'bat', 'frog'];
 export const animals = { make: null }; // lab.js knows how a creature is put together
 export function crowd(p) {
   const l = p.location; if (inLab(l) || inMarket(l)) return; const r = run(p), up_ = l.y > -4 && l.y < 40, hot = r.stars > 2;
@@ -42,6 +42,11 @@ export function keepers(p) { const l = p.location; if (l.y < 0 || l.y > 8) retur
 system.runInterval(() => { for (const p of players()) { safe(() => crowd(p)); safe(() => keepers(p)); } }, 40);
 // Now and then a citizen stops for a call, and goes on.
 system.runInterval(() => { for (const p of players()) for (const e of near(p.location, 40, { type: 'sz:citizen' })) { const v = get(e, 'pose'); if (v === 7 && !e.hasTag('sz_calling') && Math.random() < .3) prop(e, 'pose', 0); else if (v === 0 && Math.random() < .02) prop(e, 'pose', 7); } }, 100);
+// Who nobody needs any more goes away: far from everybody, or left behind when somebody travels.
+const FAR = { citizen: 78, animal: 78, cop: 90, swat: 90, soldier: 90, heavy: 95, hunter: 95, drone: 80, cruiser: 100, swatvan: 100, tank: 110, car: 100 }, LAW = new Set(['cop', 'swat', 'soldier', 'heavy']);
+const keep = e => e.hasTag('sz_cell') || e.hasTag('sz_post') || e.hasTag('sz_carried') || e.hasTag('sz_actor');
+export function tidy(l, r) { const P = players(), w = l ? { location: l, maxDistance: r } : {}; for (const t in FAR) for (const e of safe(() => dim().getEntities({ type: 'sz:' + t, ...w }), [])) safe(() => { if (keep(e)) return; const d = Math.min(...P.map(p => dist(p.location, e.location))); if (d > FAR[t] || LAW.has(t) && d > 32 && !P.some(p => run(p).stars)) e.remove(); }); for (const e of safe(() => dim().getEntities({ type: 'sz:creation', tags: ['sz_loose'], ...w }), [])) if (!P.some(p => dist(p.location, e.location) < 110)) e.remove(); }
+system.runInterval(() => tidy(), 50); movers.push((p, a, b) => { if (dist(a, b) > 80) later(1, () => tidy(a, 128)); });
 /** What a touch on a block does. Other parts of the game add theirs. */
 export const TOUCH = { 'sz:lift': lift, 'sz:liftb': lift, 'sz:mapsign': (p, b) => p.location.y < -10 && subway(p), 'sz:machine': (p, b) => p.location.y < -10 ? subway(p) : note(p, '§7Tickets are free tonight. The trains are downstairs.'), 'sz:manhole': (p, b) => { snd('door', p.location, .5, 1.3); return p.location.y > -2 ? warp(p, b.x, -11, b.z) : warp(p, b.x, 1, b.z); } };
 export { LANDMARKS, PLACES, STATIONS };

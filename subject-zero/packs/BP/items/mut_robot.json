@@ -1,0 +1,1 @@
+{"format_version":"1.21.90","minecraft:item":{"description":{"identifier":"sz:mut_robot","menu_category":{"category":"equipment"}},"components":{"minecraft:icon":"sz_mut_robot","minecraft:display_name":{"value":"item.sz:mut_robot"},"minecraft:max_stack_size":1,"minecraft:wearable":{"slot":"slot.armor.chest","protection":3}}}}

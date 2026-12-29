@@ -207,6 +207,18 @@ def front_plan(d):
     nx,nz=d['b'][2:]; fx=d['front']<2; core=d['core']; FL=(nx if fx else nz)-3; un=max(8,FL//max(1,round(FL/17))); off=1; mid=un//2; lob=-99
     if core: ca=((core[1]+(3 if core[0]==0 else 2)) if fx else (core[2]+(2 if core[0]==0 else 3))); off=(ca-mid)%un; lob=(ca-off)//un
     depth=nz if fx else nx; DS=min(17,max(5,depth-4)) if depth<24 or not core else 15; return un,off,mid,lob,DS,(FL+un-off)//un
+def doors(d):
+    """for each spot along the front: 1 if a shop door is there, 2 if it is not in the middle of its shop. A door needs a straight piece of wall"""
+    if '_d' in d: return d['_d']
+    un,off,mid,lob,DS,n=front_plan(d); bx,bz,nx,nz=d['b']; fr=d['front']; q=np.zeros((nx,nz),bool)
+    for v in d['vs']:
+        if v['lo']==0 and not v['thin']: q|=mask(v['g'],bx,bz,nx,nz)
+    k=q if fr<2 else q.T; ex=k.any(1); c=np.where(ex,k.argmax(1) if fr in(0,2) else k.shape[1]-1-k[:,::-1].argmax(1),-9); D=np.zeros(len(ex),np.int8); dep=k.sum(1); good=lambda s:s>=2 and s+3<len(c) and ex[s-1:s+3].all() and (c[s-1:s+3]==c[s]).all() and dep[s]>=5
+    for i in range(-1,n+1):
+        if i==lob: continue
+        o=off+i*un; s0=o+(un-1)//2; L=[s for s in range(o+2,o+un-2) if good(s)]
+        if L: s=min(L,key=lambda s:abs(s-s0)); D[s]=D[s+1]=1 if s==s0 else 2
+    d['_d']=D; d['_c']=c; return D
 def shop_list(L):
     """kind, where one stands inside the door, which way the counter is, how deep"""
     out=[]
@@ -215,9 +227,11 @@ def shop_list(L):
         un,off,mid,lob,DS,n=front_plan(d); fr=d['front']; fx=fr<2; bx,bz,nx,nz=d['b']; seed=d['seed']; q=np.zeros((nx,nz),bool)
         for v in d['vs']:
             if v['lo']==0 and not v['thin']: q|=mask(v['g'],bx,bz,nx,nz)
-        for i in range(0,n+1):
-            a=off+i*un+mid
-            if i==lob or a<2 or a>=(nx if fx else nz)-2: continue
+        D=doors(d)
+        for i in range(-1,n+1):
+            o=off+i*un; w_=[a for a in range(max(0,o),min(len(D),o+un)) if D[a]]
+            if i==lob or not w_: continue
+            a=w_[0]
             ln=q[a] if fx else q[:,a]; w=np.where(ln)[0]
             if len(w)<DS+2: continue
             b0=w[0] if fr in(0,2) else w[-1]; s=1 if fr in(0,2) else -1; k=int(hv(i,seed%977,3,seed)%len(SIGNS)); x,z=(bx+a,bz+b0+s*2) if fx else (bx+b0+s*2,bz+a); x2,z2=(bx+a,bz+b0+s*(DS-1)) if fx else (bx+b0+s*(DS-1),bz+a); out.append([k,int(x),int(z),int(x2),int(z2)])
@@ -236,6 +250,7 @@ def ground(T,d,m,ins,edge,ed,corner,face,u,wx,wz,P,fl,inn,wall,basew,shops,PL,Q,
             for y in range(4): k=V[:,y]; ok=k>=0; O[X[ok],Z[ok],y+1]=k[ok]
         wl=ins&((l==0)|((b==DS+1)&(i!=lob)))&(b<=DS+1)
         for y in(1,2,3,4): O[wl,y]=np.where(shops,np.array([a_('sz:in_'+q) for q in('white','cream','redw','wood','blue','tiles')])[(kn+seed)%6],inn)[wl]
+        dv=doors(d)[np.clip(a,0,len(doors(d))-1)]; q=ins&(dv==2)&(b>=1)&(b<=3)&(i!=lob); O[q,1]=O[q,2]=O[q,3]=0; q=ins&np.isin(i,np.unique(i[ins&(dv==2)]))&(i!=lob)&(l>1)&(b==2)&(b<=DS); O[q,1]=O[q,2]=0
         O[ins&(b==1)&(i!=lob),4]=inn; bd=ins&(b==DS+1)&(l==mid_+3)&(i!=lob); O[bd,1]=O[bd,2]=0; back=ins&(b>DS+1); O[back,1:4]=PL[back][:,1:4]; q=back&np.isin(PL[:,:,2],(inn,)); O[q,4]=inn; O[back&(PL[:,:,3]==a_('sz:clight')),3]=0; O[back&(PL[:,:,3]==a_('sz:clight')),4]=a_('sz:clight')
         c=ins&(l%5==2)&(b%5==3); O[c&(O[:,:,4]<=0),4]=a_('sz:clight'); c=ins&(l%5==4)&(b%5==0); O[c&(O[:,:,4]<=0),4]=LB
     else:
@@ -248,7 +263,7 @@ def ground(T,d,m,ins,edge,ed,corner,face,u,wx,wz,P,fl,inn,wall,basew,shops,PL,Q,
     side=(f!=fr); wins=street&~co&(al!=0); 
     if shops:
         sp=wins&~lobby&(~side|(np.array(d['E'])[f]>0)); V[sp,1]=fac('wn_shopb')[f[sp]]; V[sp,2]=V[sp,3]=fac('wn_shop')[f[sp]]; pos=np.where(rev,un-al,al)-(mid_-1); sg=np.array([[a_(f'sz:sign_{q}_{j}') for j in range(3)] for q in range(len(SIGNS))]); c=sp&~side&(pos>=0)&(pos<=2); V[c,4]=sg[kk[c],pos[c]]
-        dr=sp&~side&((al==(un-1)//2)|(al==(un-1)//2+1)); V[dr,1:3]=0; V[dr,3]=fac('wn_shop')[f[dr]]
+        dr=sp&~side&(doors(d)[np.clip(a[X,Z],0,len(doors(d))-1)]>0); V[dr,1:3]=0; V[dr,3]=fac('wn_shop')[f[dr]]
         aw=np.array([fac('awn_'+q) for q in AWN]); q=sp&(hv(ui,f,8,seed)%3>0)&~co; deco.append((ex[q]+ax0,ez[q]+az0,3,f[q],aw[hv(ui,f,9,seed)[q]%6,f[q]],1)); q=sp&~side&(al==un-1)&(hv(ui,f,12,seed)%5<2); deco.append((ex[q]+ax0,ez[q]+az0,5,f[q],np.array([fac({0:'blade_bar',1:'blade_open',2:'blade_cafe'}[j]) for j in range(3)])[hv(ui,1,4,seed)[q]%3,(f[q]+2)%4 if False else f[q]],1))
     else:
         q=wins&(al%3==1); V[q,2]=fac('wn_sash_d_b')[f[q]]; V[q,3]=fac('wn_sash_d_a')[f[q]]
